@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>研究方法论 · 技术路线与传统叙事对比</title>
+<style>
+:root{--bg:#0d1117;--surface:#161b22;--border:#30363d;--text:#e6edf3;--t2:#8b949e;--t3:#6e7681;--a:#539bf5;--g:#3fb950;--o:#d29922;--r:#f85149;--code:#1a1a2e}
+:root{--c1:#4A8AC9;--c2:#5A9ABF;--c3:#6A8AAF;--c4:#C94C2C;--c5:#8B4CC9;--gold:#C9A84C}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans SC',sans-serif;background:var(--bg);color:var(--text);padding:40px 24px}
+.w{max-width:1100px;margin:0 auto}
+h1{text-align:center;font-size:1.5rem;margin-bottom:6px}h1 span{color:var(--gold)}
+.sub{text-align:center;color:var(--t2);font-size:.82rem;margin-bottom:40px}
+h2{font-size:1rem;padding-left:12px;border-left:3px solid var(--gold);margin:44px 0 18px}
+h3{font-size:.85rem;color:var(--gold);margin:20px 0 10px}
+h4{font-size:.78rem;margin:12px 0 6px}
+p{font-size:.78rem;color:var(--t2);line-height:1.8;margin-bottom:10px;text-indent:2em}
+
+.row{display:flex;gap:14px;flex-wrap:wrap;margin:10px 0}
+.col2{flex:1;min-width:300px}.col3{flex:1;min-width:200px}
+
+.card{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:16px 20px;margin:6px 0;text-align:center}
+.card h4{font-size:.76rem;margin-bottom:6px}
+.card p{font-size:.66rem;color:var(--t2);line-height:1.5;text-indent:0}
+.card.accent{border-left:3px solid var(--gold)}.card.g{border-left:3px solid var(--g)}
+.card.c1{border-left:3px solid var(--c1)}.card.c3{border-left:3px solid var(--c3)}
+.card.c4{border-left:3px solid var(--c4)}.card.c5{border-left:3px solid var(--c5)}
+
+.flow-h{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;margin:12px 0}
+.flow-v{display:flex;flex-direction:column;align-items:center;gap:4px}
+.arrow-r{color:var(--gold);font-size:.9rem;padding:0 4px}
+.arrow-d{color:var(--gold);font-size:.9rem;text-align:center;padding:2px 0}
+
+.bb{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:10px 14px;font-size:.68rem;text-align:center;min-width:72px}
+.bb.accent{border-color:var(--gold)}.bb.g{border-color:var(--g)}.bb.o{border-color:var(--o)}
+.bb.c1{border-color:var(--c1)}.bb.c4{border-color:var(--c4)}.bb.c5{border-color:var(--c5)}
+.bb .l{font-weight:600;font-size:.7rem}.bb .s{font-size:.58rem;color:var(--t3);margin-top:2px}
+
+.pill{display:inline-block;padding:2px 8px;border-radius:4px;font-size:.62rem;font-weight:600;margin:1px}
+.pill.gold{background:var(--gold);color:#000}.pill.g{background:var(--g);color:#000}
+.pill.o{background:var(--o);color:#000}.pill.r{background:var(--r);color:#fff}
+.pill.c1{background:var(--c1);color:#fff}.pill.c4{background:var(--c4);color:#fff}.pill.c5{background:var(--c5);color:#fff}
+
+table{width:100%;border-collapse:collapse;font-size:.7rem;margin:12px 0}
+th{background:var(--surface);padding:8px 10px;text-align:left;border:1px solid var(--border);font-weight:600;font-size:.68rem}
+td{padding:7px 10px;border:1px solid var(--border);color:var(--t2);vertical-align:top;line-height:1.6}
+td strong{color:var(--text)}td.yes{color:var(--g)}td.mid{color:var(--o)}td.no{color:var(--r)}
+
+.box{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:16px 20px;margin:10px 0}
+.box.accent{border-color:var(--gold)}.box p{text-indent:0;line-height:1.7}
+
+.note{background:rgba(201,168,76,.06);border-left:3px solid var(--gold);border-radius:0 6px 6px 0;padding:10px 14px;margin:10px 0;font-size:.68rem;color:var(--t2);line-height:1.6}
+.note strong{color:var(--gold)}
+
+.divider{width:1px;background:var(--border);align-self:stretch}
+
+.stage-bar{display:flex;height:8px;border-radius:4px;overflow:hidden;margin:6px 0}
+.stage-bar .s1{background:var(--c1)}.stage-bar .s2{background:var(--c2)}
+.stage-bar .s3{background:var(--c3)}.stage-bar .s4{background:var(--c4)}.stage-bar .s5{background:var(--c5)}
+
+.compare-table td:first-child{font-weight:600;color:var(--text)}
+.compare-table .trad{background:rgba(248,81,73,.04)}
+.compare-table .digi{background:rgba(63,185,80,.04)}
+
+.vs-box{display:grid;grid-template-columns:1fr 50px 1fr;gap:10px;align-items:center;margin:14px 0}
+.vs-box .divider-text{text-align:center;font-size:1rem;font-weight:700;color:var(--r)}
+.vs-box .left{background:rgba(248,81,73,.05);border:1px solid rgba(248,81,73,.2);border-radius:10px;padding:14px}
+.vs-box .right{background:rgba(63,185,80,.05);border:1px solid rgba(63,185,80,.2);border-radius:10px;padding:14px}
+.vs-box h4{font-size:.74rem;margin-bottom:6px;text-indent:0}
+.vs-box p{font-size:.64rem;color:var(--t2);line-height:1.6;text-indent:0}
+</style>
+</head>
+<body>
+<div class="w">
+
+<h1><span>研究方法论</span> · 技术路线与传统叙事对比</h1>
+<p class="sub">面向学术研究的技术路线阐述 — 为什么这样做 · 与传统质性研究呈现有何不同 · 创新在哪里</p>
+
+<!-- ====== PART 1: Research Question to Technical Design ====== -->
+<h2>一、从研究问题到技术设计：思路全链路</h2>
+
+<h3>1.1 研究问题的三个层次</h3>
+
+<div class="row">
+  <div class="card c1"><h4>What</h4><p>外高桥造船26年数字化转型<br>经历了哪些阶段？<br>每个阶段有什么特征？</p></div>
+  <div class="card c3"><h4>Why</h4><p>什么因素驱动了<br>阶段间的跃迁？<br>动因→行为→结果链路是什么？</p></div>
+  <div class="card c5"><h4>How</h4><p>如何以一种既严谨<br>又生动的方式<br>呈现这些发现？</p></div>
+</div>
+
+<div class="note">
+<strong>关键洞察：</strong>传统研究只回答 What 和 Why（得出阶段模型和因果命题，写成论文）。本项目增加了 How 这一层——即<strong style="color:var(--gold)">呈现方式本身也是研究贡献</strong>：是否可以设计一种新的学术表达形式，让编码证据与叙事文本不再分离？
+</div>
+
+<h3>1.2 从研究问题到技术选型的映射</h3>
+
+<table>
+<tr><th style="width:12%">研究需求</th><th style="width:28%">技术约束</th><th style="width:28%">方案选择</th><th style="width:32%">设计依据</th></tr>
+<tr><td><strong>数据长期保存</strong></td><td>50年后仍可读取、不依赖特定软件</td><td><strong>JSON纯文本</strong></td><td>JSON是纯文本格式，不受商业软件生命周期限制；UTF-8编码全球通用</td></tr>
+<tr><td><strong>证据可追溯</strong></td><td>从网站上的每一句话追溯到原始数据</td><td><strong>数据与渲染分离</strong></td><td>JSON中的 groundedTheory.source字段 → AcademicView组件渲染为可点击的来源链接</td></tr>
+<tr><td><strong>双读者需求</strong></td><td>同一份内容服务公众（故事）和同行（证据）</td><td><strong>双模式切换</strong></td><td>StageData同时含 narrative 和 groundedTheory 字段，ViewToggle控制渲染路径</td></tr>
+<tr><td><strong>无服务器依赖</strong></td><td>网站不依赖后端，离线可访问</td><td><strong>Next.js Static Export</strong></td><td>output: "export" · 相对路径 · file://协议 · 零运行时依赖</td></tr>
+<tr><td><strong>可复用到其他案例</strong></td><td>下一项同类研究快速复现</td><td><strong>SKILL生成器</strong></td><td>数据模板化、组件通用化、构建脚本标准化</td></tr>
+<tr><td><strong>人类可编辑</strong></td><td>非编程研究者能修改叙事文字</td><td><strong>纯JSON编辑</strong></td><td>编辑 public/data/stage-N.json → 刷新浏览器即时预览</td></tr>
+<tr><td><strong>视觉学术感</strong></td><td>设计应当庄重专业、不娱乐化</td><td><strong>工业蓝灰+东方金色</strong></td><td>深海蓝黑背景 + 羊皮纸暖白文字 + 金色点缀，思源宋体标题</td></tr>
+</table>
+
+<!-- ====== PART 2: Tech Route ====== -->
+<h2>二、技术路线详解</h2>
+
+<div class="flow-h">
+  <div class="bb"><div class="l">第一步</div><div class="s">597万字资料<br>三级人工编码</div></div>
+  <div class="arrow-r">→</div>
+  <div class="bb accent"><div class="l">第二步</div><div class="s">编码结果结构化<br>写为stage-N.json</div></div>
+  <div class="arrow-r">→</div>
+  <div class="bb"><div class="l">第三步</div><div class="s">TypeScript<br>编译时类型校验</div></div>
+  <div class="arrow-r">→</div>
+  <div class="bb accent"><div class="l">第四步</div><div class="s">React组件渲染<br>双模式分发</div></div>
+  <div class="arrow-r">→</div>
+  <div class="bb g"><div class="l">第五步</div><div class="s">Static Export<br>file://可用</div></div>
+</div>
+
+<h3>2.1 为什么是JSON而不是数据库？</h3>
+
+<div class="vs-box">
+  <div class="left"><h4 style="color:var(--r)">数据库方案（PostgreSQL/MySQL）</h4>
+  <p>• 需要服务器和数据库进程<br>• schema变更需要migration<br>• 数据备份和迁移复杂<br>• 10年后数据库版本可能不兼容<br>• 导出需要编写SQL查询</p></div>
+  <div class="divider-text">VS</div>
+  <div class="right"><h4 style="color:var(--g)">JSON方案（本项目）</h4>
+  <p>• 纯文本文件，任何编辑器可打开<br>• schema变更即修改TypeScript interface<br>• git直接追踪每次修改<br>• 50年后任何文本编辑器可读取<br>• 直接import使用，无需导出步骤</p></div>
+</div>
+
+<div class="note">
+<strong>决策原则：学术研究的"档案性"优于系统的"工程性"。</strong>一个研究型网站的使命不是服务百万用户，而是让内容在几十年后仍然可读、可验证、可复现。JSON纯文本满足这一要求，而任何数据库都会引入外部依赖。
+</div>
+
+<h3>2.2 为什么是Next.js Static Export而不是Vue/Svelte/纯HTML？</h3>
+
+<table>
+<tr><th>方案</th><th>优点</th><th>缺点</th><th>适用性</th></tr>
+<tr><td><strong>纯HTML+JS</strong></td><td>零依赖、最简单</td><td>组件复用差、类型安全弱、22个组件难以维护</td><td class="no">✗ 组件太多</td></tr>
+<tr><td><strong>Vue/Nuxt</strong></td><td>生态好、中文社区大</td><td>SSG不如Next.js成熟、静态导出方案不如Next.js直接</td><td class="mid">△ 可行但非最优</td></tr>
+<tr><td><strong>Svelte/SvelteKit</strong></td><td>性能好、代码量少</td><td>生态太小、学术项目需长期维护、社区支持不确定</td><td class="no">✗ 生态风险</td></tr>
+<tr><td><strong style="color:var(--g)">Next.js 14 Static Export ✅</strong></td><td>SSG成熟、TypeScript原生、App Router稳定、output:export开箱即用</td><td>放弃ISR/Server Components等高级特性</td><td class="yes">✅ 最优匹配</td></tr>
+</table>
+
+<h3>2.3 为什么是GSAP+Canvas 2D而不是CSS Animation/Three.js？</h3>
+
+<div class="row">
+  <div class="card col3"><h4>CSS Animation</h4><p>简单动画足够<br>但复杂时间线编排困难<br>缺乏ScrollTrigger能力</p><p style="color:var(--r);margin-top:4px">✗ 能力不足</p></div>
+  <div class="card col3"><h4>Three.js / WebGL</h4><p>3D视觉效果震撼<br>但过于"重"且像游戏<br>与学术调性不符</p><p style="color:var(--r);margin-top:4px">✗ 风格不符</p></div>
+  <div class="card col3"><h4 style="color:var(--g)">GSAP + Canvas 2D ✅</h4><p>ScrollTrigger滚动驱动<br>500粒子Canvas轻量<br>动画"服务叙事、不喧宾夺主"</p><p style="color:var(--g);margin-top:4px">✅ 最佳平衡</p></div>
+</div>
+
+<!-- ====== PART 3: vs Traditional ====== -->
+<h2>三、与传统质性研究呈现方式的系统对比</h2>
+
+<p style="text-indent:0">传统质性研究（扎根理论）的成果通常以<strong style="color:var(--text)">PDF论文</strong>的形式发表。数字叙事方案不是要取代论文，而是在论文之上增添一层<strong style="color:var(--gold)">可探索、可验证、可体验</strong>的呈现维度。以下是系统对比：</p>
+
+<h3>3.1 九个维度的差异</h3>
+
+<table class="compare-table">
+<tr><th style="width:18%">维度</th><th style="width:41%">传统质性研究呈现（PDF论文）</th><th style="width:41%">数字叙事方案（本项目）</th></tr>
+<tr><td><strong>阅读方式</strong></td><td class="trad">线性阅读：从引言到结论，顺序固定</td><td class="digi">自由探索：滚动浏览 · 导航跳转 · 模式切换 · 图表缩放</td></tr>
+<tr><td><strong>叙事与证据</strong></td><td class="trad">分离：正文叙事 + 附录编码表，读者需来回翻页对照</td><td class="digi">一体：同一页面双模式，学术模式下编码直接嵌入叙事语境</td></tr>
+<tr><td><strong>编码呈现</strong></td><td class="trad">打印为固定表格，受页面宽度限制，仅展示代表性条目</td><td class="digi">可滚动编码矩阵、逐条来源标注、按阶段/要素/概念层级展开</td></tr>
+<tr><td><strong>理论模型</strong></td><td class="trad">静态图示：手绘/PPT画的范式模型，箭头粗细无法表示程度</td><td class="digi">SVG贝塞尔连线：用曲线弧度表示关系强度、逻辑标签标注"驱动""达成"</td></tr>
+<tr><td><strong>数据溯源</strong></td><td class="trad">"（数据来源：N1内部档案）" 括号标注，无跳转能力</td><td class="digi">可点击来源标签：外部来源直接跳转URL，内部来源显示档案编号</td></tr>
+<tr><td><strong>时空表现</strong></td><td class="trad">文字描述时间线 + 单一静态图表</td><td class="digi">竖版时间线 + 全景总览图 + 范式跃迁对比图 + 阶段间过渡动画</td></tr>
+<tr><td><strong>更新方式</strong></td><td class="trad">修改→重新排版→导出PDF→替换文件，版本碎片化</td><td class="digi">编辑JSON→重新构建，git追踪变更历史，版本可对比</td></tr>
+<tr><td><strong>可复用性</strong></td><td class="trad">下一个案例：重新写论文、重新画图、重新排版</td><td class="digi">下一个案例：填写JSON模板 → 构建 → 部署，数天完成</td></tr>
+<tr><td><strong>长期保存</strong></td><td class="trad">PDF格式稳定但依赖阅读器；嵌入图表分辨率固定</td><td class="digi">纯文本JSON + 标准HTML/CSS/JS；SVG矢量图无损缩放；file://协议永久可用</td></tr>
+</table>
+
+<h3>3.2 一个核心差异：读者从"接受者"变为"探索者"</h3>
+
+<div class="box accent">
+<p><strong>传统论文：</strong>作者已经完成了所有分析，读者只能"阅读"结果——他们看到的是作者筛选后呈现的"代表性编码"，无法自己探索全部编码数据，也无法以不同路径（按阶段/按要素/按来源）重新组织信息。</p>
+<br>
+<p><strong>数字叙事：</strong>读者可以在叙事模式和学术模式之间自由切换——在叙事模式下像读杂志一样浏览故事，在学术模式下像查数据库一样追溯证据。他们看到的是<strong style="color:var(--gold)">同一份数据的两种视图</strong>，而非两份分离的内容。这是从"作者控制呈现"到"读者自主探索"的范式转变。</p>
+</div>
+
+<!-- ====== PART 4: Innovation Analysis ====== -->
+<h2>四、三个层次的创新</h2>
+
+<div class="row">
+  <div class="flow-v" style="flex:1;min-width:280px">
+    <div class="bb accent" style="width:100%"><div class="l">第一层 · 呈现创新</div><div class="s">叙事/学术双模式 · 滚动驱动动画<br>贝塞尔连线图 · 粒子背景</div></div>
+    <div class="arrow-d">│ 支撑</div>
+    <div class="bb" style="width:100%"><div class="l">第二层 · 架构创新</div><div class="s">数据与代码分离 · JSON驱动<br>类型安全 · 静态导出长期保存</div></div>
+    <div class="arrow-d">│ 支撑</div>
+    <div class="bb g" style="width:100%"><div class="l">第三层 · 方法论创新</div><div class="s">SKILL可复用生成器<br>从一次性项目到可迁移模板</div></div>
+  </div>
+  <div style="flex:1;min-width:300px;font-size:.68rem;color:var(--t2);line-height:1.8">
+    <p><strong style="color:var(--gold)">第一层</strong>是最直观的创新——网站"好看"。但这只是表层。</p>
+    <p><strong style="color:var(--gold)">第二层</strong>是架构创新——JSON数据与React渲染解耦。这意味着同一套组件可以渲染"外高桥造船"或"江南造船"或"宝钢"的数据，只需替换JSON文件。</p>
+    <p><strong style="color:var(--gold)">第三层</strong>是方法论创新——将架构提炼为SKILL生成器。数字化叙事SKILL和扎根理论SKILL是两套"生成器"，输入是JSON，输出是一个完整的网站。这是从"做项目"到"做工具"的跨越。</p>
+  </div>
+</div>
+
+<!-- ====== PART 5: Falsifiability ====== -->
+<h2>五、数字叙事如何增强（而非削弱）学术严谨性</h2>
+
+<p style="text-indent:0">一个常见的质疑是：把学术内容做成"好看的网站"是否会损害严谨性？我们的回答是：恰恰相反——<strong style="color:var(--gold)">数字格式提供了传统PDF无法实现的验证机制</strong>。</p>
+
+<table>
+<tr><th style="width:22%">学术严谨性要求</th><th style="width:39%">传统PDF的局限</th><th style="width:39%">数字叙事的增强</th></tr>
+<tr><td><strong>可验证性</strong><br><span style="font-size:.62rem;color:var(--t3)">他人能否独立验证编码结果？</span></td><td>附录只展示代表性编码，完整编码表通常不随论文发表</td><td>编码矩阵可展示全部条目，每条标注来源编号。外部来源附URL可点击跳转原文</td></tr>
+<tr><td><strong>可复现性</strong><br><span style="font-size:.62rem;color:var(--t3)">其他人能否复现分析过程？</span></td><td>编码过程依赖于研究者个人判断，文档中难以完整记录</td><td>groundedTheory JSON字段记录了从开放编码到选择性编码的完整映射路径</td></tr>
+<tr><td><strong>可证伪性</strong><br><span style="font-size:.62rem;color:var(--t3)">如果结论错了，如何发现？</span></td><td>读者只能看到作者选择呈现的证据，无法自行探索数据</td><td>同一数据支持双视图。如果叙事模式的某个结论在学术模式的编码表中找不到支撑，矛盾会暴露</td></tr>
+<tr><td><strong>数据的完整性</strong><br><span style="font-size:.62rem;color:var(--t3)">是否展示了所有相关证据？</span></td><td>受篇幅限制，只能选择性呈现</td><td>技术上可展示所有编码条目。597万字六类来源的覆盖范围公开透明</td></tr>
+</table>
+
+<div class="note">
+<strong>关键论点：</strong>数字叙事不是"学术娱乐化"，而是<strong style="color:var(--gold)">"学术透明化"</strong>。当一个研究的所有编码数据都以结构化JSON公开，且每条编码都可追溯到原始来源时，这个研究的<strong style="color:var(--gold)">可审计性</strong>实际上远高于传统PDF论文。批判者不再需要信任作者的"代表性编码"——他们可以直接检查全部编码数据。
+</div>
+
+<!-- ====== PART 6: Literature Positioning ====== -->
+<h2>六、在文献中的位置</h2>
+
+<table>
+<tr><th style="width:18%">研究传统</th><th style="width:28%">本研究的关系</th><th>创新贡献</th></tr>
+<tr><td><strong>企业数字化转型阶段理论</strong><br><span style="font-size:.62rem;color:var(--t3)">Nolan(1973), Venkatraman(1994)等</span></td><td>延续阶段模型的纵向分析传统，但聚焦于中国造船业这一特定情境</td><td>提出"内聚→外溢"的范式跃迁机制，补充了阶段理论中关于跃迁催化剂的情境化理解</td></tr>
+<tr><td><strong>扎根理论方法论</strong><br><span style="font-size:.62rem;color:var(--t3)">Strauss & Corbin, Charmaz等</span></td><td>严格遵循Strauss & Corbin三级编码程序</td><td>将扎根理论的编码成果从"文本附录"转化为"交互式数据层"，开创了扎根理论成果的数字化呈现范式</td></tr>
+<tr><td><strong>数字人文（Digital Humanities）</strong><br><span style="font-size:.62rem;color:var(--t3)">文本挖掘、远读、可视化等</span></td><td>与数字人文共享"用数字技术增强人文学术表达"的愿景</td><td>不同于文本挖掘的"远读"路径，本研究的数字化是"深度编码"的呈现，强调证据追溯而非模式识别</td></tr>
+<tr><td><strong>案例研究方法</strong><br><span style="font-size:.62rem;color:var(--t3)">Yin, Eisenhardt等</span></td><td>纵向单案例研究设计，通过时间维度构建"准实验"比较逻辑</td><td>将案例研究的"证据链"概念从方法论文本转化为可交互的技术架构</td></tr>
+</table>
+
+<!-- ====== PART 7: Why Not Others ====== -->
+<h2>七、为什么没有采用的其他方案</h2>
+
+<table>
+<tr><th>方案</th><th>为什么没有采用</th><th>对学术研究的影响</th></tr>
+<tr><td><strong>纯Word/PDF + 附录编码表</strong></td><td>传统方案。叙事与证据分离，无法实现双模式切换</td><td>读者无法从"叙事视图"一键切换到"证据视图"</td></tr>
+<tr><td><strong>Scrollytelling库（如Scrollama）</strong></td><td>专为叙事设计的JS库，但定制化程度低</td><td>无法集成SVG贝塞尔连线和编码矩阵等学术组件</td></tr>
+<tr><td><strong>Observable/Quarto</strong></td><td>适合数据驱动的学术叙事，但依赖在线服务</td><td>无法实现file://离线访问，不符合长期保存原则</td></tr>
+<tr><td><strong>WordPress/Drupal等CMS</strong></td><td>适合内容管理，但依赖PHP+MySQL服务器</td><td>无法静态导出，无法归档保存，有版本升级风险</td></tr>
+<tr><td><strong>Python Dash/Streamlit</strong></td><td>适合数据分析dashboard，但运行时依赖Python进程</td><td>无法输出纯静态HTML，部署需要服务器</td></tr>
+<tr><td><strong>Figma/Sketch原型</strong></td><td>高保真原型设计工具，但不可"运行"</td><td>无法从JSON数据动态生成内容</td></tr>
+</table>
+
+<!-- ====== PART 8: Lessons for Future Researchers ====== -->
+<h2>八、对未来同类研究的建议</h2>
+
+<div class="row">
+  <div class="card accent col2">
+    <h4>1. 编码阶段就考虑结构化</h4>
+    <p>不要先编码到Excel再"转录"到JSON——直接在结构化模板中编码。每一行编码包含：概念名、阶段归属、六要素分类、来源编号、原始文本片段。这样导出JSON时零损失。</p>
+  </div>
+  <div class="card accent col2">
+    <h4>2. 设计系统先行</h4>
+    <p>在写第一行React之前先定义设计Token（色彩、字体、间距）。本项目的"工业蓝灰+东方金色"体系支撑了全部22个组件的一致视觉。</p>
+  </div>
+  <div class="card accent col2">
+    <h4>3. 静态导出是第一原则</h4>
+    <p>从项目初期就以file://协议可访问为目标。这意味着：不用fetch()、不用SSR、图片用相对路径。这些约束反过来简化了架构决策。</p>
+  </div>
+  <div class="card accent col2">
+    <h4>4. 双模式是"锦上添花"不是"必需品"</h4>
+    <p>叙事模式足够先上线。学术模式（编码矩阵+范式模型）可以在编码数据完善后再添加。渐进增强的设计让项目不会因为编码不完整而卡住。</p>
+  </div>
+</div>
+
+<!-- ====== PART 9: Conclusion ====== -->
+<h2>九、结论：一种新的学术表达范式的可能性</h2>
+
+<div class="box accent">
+<p>本项目证明了一个核心命题：<strong style="color:var(--text)">扎根理论的三级编码成果不仅可以用PDF论文呈现，还可以——而且应该——用交互式数字叙事呈现。</strong></p>
+<br>
+<p>两者的关系不是替代而是互补：PDF论文提供<strong style="color:var(--gold)">权威性认证</strong>（经过同行评审的文本），数字叙事网站提供<strong style="color:var(--gold)">证据透明性</strong>（可探索、可验证、可追溯的数据层）。前者回答"这项研究是否可信"，后者回答"我可以亲眼验证这些结论"。</p>
+<br>
+<p>更重要的是，将项目提炼为<strong style="color:var(--gold)">可复用的SKILL生成器</strong>意味着这一范式不是一次性的示范——它可以被迁移到其他案例、其他行业、其他研究问题。当"做一个数字叙事网站"的成本从数周降低到数天时，学术成果的数字化呈现就从"奢侈品"变成了"标配"。</p>
+</div>
+
+<div style="text-align:center;margin-top:48px;font-size:.68rem;color:var(--t3)">
+外高桥造船数智化演进 · 研究方法论 · 技术路线与传统叙事对比 · 2026-05<br>
+关联：<a href="out_项目总结_外高桥造船数智化演进.html" style="color:var(--a)">项目总结</a> ·
+<a href="out_系统架构与设计全图_外高桥造船数智化演进.html" style="color:var(--a)">架构全图</a> ·
+<a href="out_客户展示_数字化叙事方案.html" style="color:var(--a)">客户展示</a><br>
+研究团队：江苏科技大学
+</div>
+
+</div>
+</body>
+</html>

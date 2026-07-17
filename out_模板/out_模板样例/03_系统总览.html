@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>计算扎根平台 · 系统总览</title>
+<style>
+:root{--bg:#0d1117;--surface:#161b22;--border:#30363d;--text:#e6edf3;--t2:#8b949e;--t3:#6e7681;--a:#539bf5;--g:#3fb950;--o:#d29922;--r:#f85149;--gold:#C9A84C;--c1:#4A8AC9;--c2:#5A9ABF;--c3:#6A8AAF;--c4:#C94C2C;--c5:#8B4CC9}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans SC',sans-serif;background:var(--bg);color:var(--text);padding:40px 24px}
+.w{max-width:1100px;margin:0 auto}
+h1{text-align:center;font-size:1.6rem;margin-bottom:6px}h1 span{color:var(--gold)}
+.sub{text-align:center;color:var(--t2);font-size:.82rem;margin-bottom:40px}
+h2{font-size:1rem;padding-left:12px;border-left:3px solid var(--gold);margin:44px 0 18px}
+h3{font-size:.85rem;color:var(--gold);margin:20px 0 10px}
+p{font-size:.78rem;color:var(--t2);line-height:1.8;margin-bottom:10px;text-indent:2em}
+.row{display:flex;gap:14px;flex-wrap:wrap;margin:10px 0}
+.col3{flex:1;min-width:200px}.col2{flex:1;min-width:320px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:16px 20px;margin:6px 0;text-align:center}
+.card h4{font-size:.76rem;margin-bottom:6px}
+.card p{font-size:.66rem;color:var(--t2);line-height:1.5;text-indent:0}
+.card.accent{border-left:3px solid var(--gold)}.card.g{border-left:3px solid var(--g)}
+.flow-h{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;margin:12px 0}
+.arrow-r{color:var(--gold);font-size:.9rem;padding:0 4px}
+.arrow-d{color:var(--gold);font-size:.9rem;text-align:center;padding:2px 0}
+.pill{display:inline-block;padding:2px 8px;border-radius:4px;font-size:.62rem;font-weight:600;margin:1px}
+.pill.gold{background:var(--gold);color:#000}.pill.g{background:var(--g);color:#000}.pill.o{background:var(--o);color:#000}
+.pill.c1{background:var(--c1);color:#fff}.pill.c4{background:var(--c4);color:#fff}.pill.c5{background:var(--c5);color:#fff}
+.pipe{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;margin:14px 0}
+.pipe .stage{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:12px 18px;text-align:center;font-size:.7rem;min-width:98px}
+.pipe .stage .sn{font-size:.58rem;color:var(--t3);margin-bottom:3px}
+.pipe .stage .sl{font-weight:600;font-size:.75rem;margin-bottom:2px}
+.pipe .stage .ss{font-size:.6rem;color:var(--t2);line-height:1.5}
+.pipe .arrow{color:var(--gold);font-size:1rem}
+.step-num{display:inline-flex;width:22px;height:22px;border-radius:50%;background:var(--gold);color:#000;align-items:center;justify-content:center;font-size:.62rem;font-weight:700;margin-right:6px}
+.page-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:12px 0}
+.page-grid .pg{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:16px;text-align:center}
+.page-grid .pg .pg-num{font-size:.56rem;color:var(--t3);margin-bottom:4px}
+.page-grid .pg .pg-icon{font-size:1.3rem;margin-bottom:6px}
+.page-grid .pg .pg-title{font-weight:600;font-size:.76rem;margin-bottom:4px}
+.page-grid .pg .pg-desc{font-size:.62rem;color:var(--t2);line-height:1.6}
+.note{background:rgba(201,168,76,.06);border-left:3px solid var(--gold);border-radius:0 6px 6px 0;padding:10px 14px;margin:10px 0;font-size:.68rem;color:var(--t2);line-height:1.6}
+.note strong{color:var(--gold)}
+.tag{font-size:.6rem;padding:1px 6px;border-radius:3px;margin:2px}
+.tag.g{background:var(--g);color:#000}.tag.w{background:var(--t3);color:#fff}
+</style>
+</head>
+<body>
+<div class="w">
+
+<h1><span>计算扎根平台</span> · 系统总览</h1>
+<p class="sub">Computational Grounded Theory Platform — 全功能人机协同质性数据分析环境</p>
+
+<h2>项目定位</h2>
+<p>计算扎根平台是一套<span style="color:var(--gold)">开源的、全功能的计算扎根理论（CGT）</span>研究工具，将自然语言处理（BERTopic/LDA/QDTM 主题建模）、大语言模型（LLM 辅助编码）与经典扎根理论三级编码流程整合为<span style="color:var(--gold)">单一、可复现的分析环境</span>。</p>
+
+<div class="row">
+<div class="col2"><div class="card accent"><h4>🎯 研究问题</h4><p>如何将计算方法系统性地整合到扎根理论流程中，在保持方法论严谨性的前提下，实现对大规模文本数据的有效质性分析？</p></div></div>
+<div class="col2"><div class="card g"><h4>✨ 核心贡献</h4><p>确立"计算模式发现 → 人工编码细化 → 计算验证确认"的 CGT 三阶段操作化流程，提供完整开源工具链</p></div></div>
+</div>
+
+<h2>CGT 三阶段工作流</h2>
+
+<div class="pipe">
+<div class="stage"><div class="sn">阶段一</div><div class="sl">计算模式发现</div><div class="ss">主题建模 · UMAP+HDBSCAN<br>聚类模式识别 · 种子引导</div></div>
+<div class="arrow">→</div>
+<div class="stage"><div class="sn">阶段二</div><div class="sl">人工编码细化</div><div class="ss">开放→轴心→选择性编码<br>LLM 辅助 · 编码本管理</div></div>
+<div class="arrow">→</div>
+<div class="stage"><div class="sn">阶段三</div><div class="sl">计算验证确认</div><div class="ss">信度检验 · TextCNN 验证<br>理论饱和度评估</div></div>
+</div>
+
+<h3>HITL 原则</h3>
+<div class="row">
+<div class="col2"><div class="card"><h4>🧑 人（Human）</h4><p>编码决策 · 范畴抽象 · 理论解释<br><span class="tag g">最终裁决权</span></p></div></div>
+<div class="col2"><div class="card"><h4>🤖 计算（Compute）</h4><p>模式提示 · 去重建议 · 信度统计<br><span class="tag w">辅助增强</span></p></div></div>
+</div>
+
+<h2>五页交互工作台</h2>
+
+<div class="page-grid">
+<div class="pg"><div class="pg-num">PAGE 1</div><div class="pg-icon">🏭</div><div class="pg-title">数据工厂</div><div class="pg-desc">多文档上传·自动分句<br>白/黑/停用词管理<br>时序锚定（可选）</div></div>
+<div class="pg"><div class="pg-num">PAGE 2</div><div class="pg-icon">🔍</div><div class="pg-title">模式发现</div><div class="pg-desc">BERTopic/LDA/QDTM<br>参数全量可调·实时预览<br>主题可视化·种子引导</div></div>
+<div class="pg"><div class="pg-num">PAGE 3</div><div class="pg-icon">📝</div><div class="pg-title">编码工坊</div><div class="pg-desc">逐句三级编码<br>LLM 辅助·编码去重<br>范式模型·编码本管理</div></div>
+<div class="pg"><div class="pg-num">PAGE 4</div><div class="pg-icon">✅</div><div class="pg-title">模式验证</div><div class="pg-desc">K-Alpha / Kappa 信度<br>TextCNN 分类验证<br>多编码员对比</div></div>
+<div class="pg"><div class="pg-num">PAGE 5</div><div class="pg-icon">📊</div><div class="pg-title">报告导出</div><div class="pg-desc">扎根底表·编码本<br>可视化图表<br>方法摘要报告</div></div>
+</div>
+
+<h2>关键指标</h2>
+<div class="row">
+<div class="col3"><div class="card g"><h4>3</h4><p>主题建模引擎<br><span class="tag g">BERTopic · LDA · QDTM</span></p></div></div>
+<div class="col3"><div class="card accent"><h4>5</h4><p>分析页面<br><span class="tag w">数据→模式→编码→验证→导出</span></p></div></div>
+<div class="col3"><div class="card"><h4>8</h4><p>引擎模块<br><span class="tag w">LLM · 嵌入 · 主题 · 文本 · 编码本 · 信度 · 验证 · DB</span></p></div></div>
+</div>
+
+<div class="note"><strong>适用场景：</strong> 企业数字化历程分析 · 教育/管理/社会学质性研究 · 大规模访谈/文档数据 · 需要可复现编码流程的研究项目</div>
+
+</div>
+</body>
+</html>

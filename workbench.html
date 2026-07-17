@@ -1,0 +1,2502 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>WZC Platform — 个人超级工作台</title>
+<style>
+:root {
+  --bg-wood: #2f3e3e;
+  --bg-journal: #2f3e3e;
+  --bg-shelf: #374848;
+  --card: #2f3e3e;
+  --text: #e6dcc8;
+  --text-secondary: rgba(230,220,200,.85);
+  --text-tertiary: rgba(230,220,200,.6);
+  --brass: #8ab4f8;
+  --copper: #81c995;
+  --patina: rgba(230,220,200,.7);
+  --rust: #f28b82;
+  --ink: rgba(230,220,200,.18);
+  --font-display: Georgia, Charter, serif;
+  --font-sans: Georgia, Charter, "PingFang SC", "Microsoft YaHei", sans-serif;
+  --font-mono: "JetBrains Mono", "SF Mono", Consolas, monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{font-size:17px;-webkit-font-smoothing:antialiased}
+body{background:#2f3e3e;font-family:var(--font-sans);color:var(--text);min-height:100vh;display:flex;flex-direction:column;height:100vh;
+  background-color:var(--bg-wood);
+  background-image:radial-gradient(ellipse at 30% 20%, rgba(250,245,235,0.45) 0%, transparent 60%),
+    radial-gradient(ellipse at 70% 60%, rgba(215,200,175,0.09) 0%, transparent 50%),
+    radial-gradient(ellipse at 50% 80%, rgba(205,185,155,0.07) 0%, transparent 40%);
+  background-attachment:fixed;}
+
+body::before{display:none}
+body::after{display:none}
+
+.topbar{display:flex;align-items:center;justify-content:space-between;padding:11px 36px 12px;
+  background:#d8ceba;position:relative;z-index:3}
+.topbar-left{display:flex;align-items:baseline;gap:14px}
+.topbar-day{font-size:0.82rem;color:var(--text-secondary)}
+.topbar-date{font-family:var(--font-display);font-size:1.25rem;font-weight:600;color:var(--text);letter-spacing:-0.01em}
+.topbar-right{display:flex;align-items:center;gap:18px}
+/* ── Quote Slip ── */
+.quote-slip{display:flex;align-items:center;gap:10px;padding:6px 18px;cursor:pointer;user-select:none;
+  background:#efe7d8;
+  border:1px solid rgba(21,19,15,0.10);border-radius:2px 6px 2px 4px;
+  box-shadow:0 2px 8px rgba(0,0,0,0.08),inset 0 1px 0 rgba(255,255,255,0.45);
+  position:relative;max-width:380px;
+  transition:all 0.2s}
+.quote-slip::before{content:'';position:absolute;left:0;top:10%;bottom:10%;width:3px;
+  border-radius:0 1px 1px 0;background:rgba(21,19,15,0.14)}
+.quote-slip:hover{background:#f2ecdd;
+  box-shadow:0 3px 12px rgba(0,0,0,0.12),inset 0 1px 0 rgba(255,255,255,0.55);transform:translateY(-1px)}
+.quote-slip-text{font-size:0.74rem;color:#3a3228;line-height:1.55;flex:1;
+  font-family:var(--font-display);letter-spacing:0.03em}
+.quote-slip-next{font-size:0.72rem;color:#6b6358;opacity:0.55;flex-shrink:0;
+  transition:all 0.2s}
+.quote-slip:hover .quote-slip-next{opacity:1;color:#c0392b}
+.asset-links{display:flex;gap:4px}
+.asset-link{font-size:0.8rem;font-weight:500;color:var(--text-secondary);padding:5px 14px;border-radius:4px;cursor:pointer;transition:all 0.2s;text-decoration:none}
+.asset-link:hover{color:var(--text);background:rgba(0,0,0,0.03)}
+.topbar-btn{font-family:var(--font-display);font-size:0.78rem;font-weight:600;color:#6b6358;padding:6px 16px;border-radius:4px;cursor:pointer;transition:all 0.2s;border:1px solid rgba(0,0,0,0.12);background:transparent;letter-spacing:0.03em}
+.topbar-btn:hover{background:rgba(0,0,0,0.04);border-color:rgba(0,0,0,0.2);color:#2f3e3e}
+.topbar-btn.active{background:#2f3e3e;color:#e8e0d2;border-color:#2f3e3e}
+
+
+.main{flex:1;display:flex;overflow:visible;position:relative;z-index:2}
+
+.daily-loop{width:34%;min-width:340px;max-width:460px;padding:28px 32px;overflow-y:auto;overflow-x:hidden;
+  background:var(--bg-journal);position:relative;overflow-x:visible;}
+.daily-loop::after{content:'';position:absolute;right:-16px;top:-12px;bottom:-12px;width:32px;z-index:5;pointer-events:none;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='1200' viewBox='0 0 32 1200'%3E%3Cfilter id='stroke'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.02 0.25' numOctaves='5' seed='3' stitchTiles='stitch'/%3E%3CfeDisplacementMap in='SourceGraphic' in2='noise' scale='8' xChannelSelector='R' yChannelSelector='G'/%3E%3C/filter%3E%3Cfilter id='rough'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.03 0.6' numOctaves='3' seed='5' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='linear' slope='0.35'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Cpath d='M16,30 C14,30 12,100 13,200 C14,300 15,400 14,500 C13,600 16,700 17,800 C18,900 13,1000 15,1100 C16,1150 14,1170 16,1170' stroke='%231a1612' stroke-width='5' fill='none' opacity='0.55' stroke-linecap='round'/%3E%3Cpath d='M18,20 C20,80 17,250 19,400 C21,550 16,700 20,850 C22,950 17,1050 19,1180' stroke='%231a1612' stroke-width='2' fill='none' opacity='0.20' stroke-linecap='round'/%3E%3Ccircle cx='12' cy='220' r='2.5' fill='%231a1612' opacity='0.15' filter='url(%23rough)'/%3E%3Ccircle cx='22' cy='550' r='1.8' fill='%231a1612' opacity='0.1' filter='url(%23rough)'/%3E%3Ccircle cx='10' cy='780' r='2' fill='%231a1612' opacity='0.12' filter='url(%23rough)'/%3E%3Ccircle cx='21' cy='1050' r='1.5' fill='%231a1612' opacity='0.08' filter='url(%23rough)'/%3E%3C/svg%3E") 0 0 / 32px 600px repeat-y;}
+
+.section{margin-bottom:24px}
+.section-review{margin-bottom:20px}
+.section-label{font-family:var(--font-display);font-size:0.82rem;font-weight:700;
+  color:var(--text);margin-bottom:14px;display:flex;align-items:center;gap:14px;letter-spacing:0.04em}
+.section-label-date{font-size:0.6rem;font-weight:400;color:var(--text-tertiary)}
+.section-label::after{content:'';flex:1;height:1px;background:linear-gradient(to right,var(--brass),transparent 60%)}
+.focus-chips{display:flex;flex-wrap:wrap;gap:10px}
+.focus-chip{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:16px;font-size:0.82rem;font-weight:500;border:1px solid var(--border);background:var(--card);box-shadow:0 1px 2px rgba(0,0,0,0.03)}
+.focus-chip .dot{width:7px;height:7px;border-radius:50%}
+.dot.eng{background:var(--copper)}.dot.res{background:var(--patina)}
+.focus-why{font-size:0.62rem;color:var(--text-tertiary);font-weight:400}
+.evo-item{padding:3px 0;font-size:0.76rem;display:flex;align-items:baseline;gap:4px}
+.evo-date{font-family:var(--font-mono);font-size:0.64rem;color:var(--text-tertiary);flex-shrink:0}
+.evo-driver{font-size:0.64rem;color:var(--text-tertiary);font-style:italic}
+/* daily-loop sections */
+.section{margin-bottom:24px}
+.section-label{font-family:var(--font-display);font-size:0.82rem;font-weight:700;color:var(--text);margin-bottom:14px;display:flex;align-items:center;gap:14px;letter-spacing:0.04em}
+.section-label::after{content:'';flex:1;height:1px;background:linear-gradient(to right,var(--brass),transparent 60%)}
+.review-block{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:10px 14px;box-shadow:0 1px 2px rgba(0,0,0,0.03)}
+.review-row{display:flex;gap:8px;padding:3px 0;font-size:0.8rem;line-height:1.4;cursor:default}
+.review-row:last-child{padding-bottom:0}
+.review-prefix{font-family:var(--font-display);font-size:0.66rem;font-weight:600;color:var(--text-tertiary);white-space:nowrap;min-width:30px;text-align:center}
+.review-text{flex:1;color:var(--text-secondary);overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.todo-item{display:flex;align-items:center;gap:8px;padding:3px 0;font-size:0.72rem;border-bottom:1px solid var(--border)}
+.todo-item:last-child{border-bottom:none}
+.todo-item.todo-important{border-left:3px solid var(--rust);padding-left:9px;margin-left:-12px}
+.todo-item.todo-recurring{opacity:0.55;font-size:0.82rem}
+.todo-check{width:12px;height:12px;border:1.5px solid var(--text-tertiary);border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;cursor:pointer;transition:all 0.15s}
+.todo-check:hover{border-color:var(--text);background:rgba(0,0,0,0.05)}
+.todo-check.done{background:var(--text);border-color:var(--text)}
+.todo-check.done::after{content:'\2713';color:var(--card);font-size:0.6rem;font-weight:700}
+.todo-text.done{color:var(--ink-faint);text-decoration:line-through}
+.todo-done-today .todo-text.done{color:var(--patina);text-decoration:none}
+.todo-done-today .todo-check.done{background:#81c995;border-color:#81c995}
+.todo-done-today .todo-check.done::after{color:#2f3e3e!important}
+.todo-done-today .todo-text.done{color:#81c995!important;text-decoration:none}
+.at-mention{font-family:var(--font-mono);font-size:0.68rem;color:var(--copper);background:rgba(184,117,62,0.06);padding:1px 5px;border-radius:3px;white-space:nowrap}
+.todo-src-tag{font-size:0.56rem;padding:0px 5px;border-radius:2px;background:rgba(230,220,200,.1);color:var(--text-tertiary);font-family:var(--font-mono)}
+.tomorrow-btn{font-size:0.6rem;color:var(--ink-faint);cursor:pointer;padding:1px 6px;border-radius:3px;flex-shrink:0;margin-left:auto}
+.plan-del{font-size:0.56rem;color:var(--rust);cursor:pointer;margin-left:6px;flex-shrink:0}
+.plan-del:hover{opacity:0.7}
+.tomorrow-btn:hover{color:var(--copper);background:rgba(168,122,74,0.08)}
+.todo-add{display:flex;align-items:center;gap:10px;padding:8px 0;color:var(--text-tertiary);font-size:0.88rem}
+.todo-add-icon{width:19px;height:19px;border:1.5px dashed var(--ink-faint);border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:0.75rem;flex-shrink:0}
+.student-item{display:flex;align-items:center;gap:10px;padding:5px 0;font-size:0.82rem;border-bottom:1px solid var(--border)}
+.student-item:last-child{border-bottom:none}
+.student-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0}
+.student-dot.pending{background:var(--copper)}
+.student-dot.urgent{background:var(--rust)}
+.student-dot.done{background:var(--ink-faint)}
+.student-date{font-family:var(--font-mono);font-size:0.66rem;color:var(--text-tertiary)}
+.capture-box{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:14px 18px;box-shadow:0 1px 2px rgba(0,0,0,0.03)}
+.capture-input{width:100%;border:none;outline:none;font-family:var(--font-sans);font-size:0.9rem;color:var(--text);background:transparent;padding:4px 0}
+.capture-input::placeholder{color:var(--ink-faint);font-style:italic}
+.capture-item{display:flex;align-items:center;justify-content:space-between;padding:6px 0;font-size:0.84rem;color:var(--text-secondary);border-bottom:1px solid var(--border)}
+.capture-item:last-child{border-bottom:none}
+.promote-btn{font-family:var(--font-mono);font-size:0.68rem;color:var(--copper);padding:2px 8px;border-radius:4px;cursor:pointer}
+.promote-btn:hover{background:rgba(184,117,62,0.06)}
+
+.project-map{flex:1;padding:28px 36px 28px 30px;overflow:visible;display:flex;flex-direction:column;gap:22px;background:transparent}
+
+.recent-reviews{margin-bottom:20px;background:var(--card);border-right:1px solid var(--border);border-top:1px solid var(--border);border-bottom:1px solid var(--border);border-radius:0 var(--radius) var(--radius) 0;padding:14px 18px;box-shadow:0 1px 3px rgba(0,0,0,0.03)}
+.recent-reviews.research-strip{border-left:3px solid rgba(107,142,90,0.55);background:linear-gradient(135deg,rgba(107,142,90,0.04) 0%,rgba(107,142,90,0.01) 40%,var(--card) 100%)}
+.recent-reviews.engineering-strip{border-left:3px solid rgba(184,117,62,0.50);background:linear-gradient(135deg,rgba(184,117,62,0.05) 0%,rgba(184,117,62,0.01) 40%,var(--card) 100%)}
+.recent-reviews-label{font-family:var(--font-display);font-size:0.78rem;font-weight:700;color:var(--text);margin-bottom:10px;letter-spacing:0.04em;padding-bottom:8px;border-bottom:1px solid var(--border)}
+.research-strip .recent-reviews-label{color:#81c995}
+.engineering-strip .recent-reviews-label{color:#5c3820}
+.review-item{display:flex;align-items:baseline;gap:8px;padding:4px 0;font-size:0.8rem;line-height:1.5;border-bottom:1px solid var(--border)}
+.review-item:last-child{border-bottom:none}
+.review-date{font-family:var(--font-mono);font-size:0.7rem;color:var(--text-tertiary);flex-shrink:0;min-width:38px}
+.review-text{flex:1;color:var(--text-secondary)}
+.review-text strong{color:var(--text);font-weight:700;font-family:var(--font-display);letter-spacing:-0.01em}
+.review-detail{color:var(--text-tertiary)}
+.review-promote{font-family:var(--font-mono);font-size:0.6rem;color:var(--copper);cursor:pointer;padding:1px 6px;border-radius:3px;flex-shrink:0}
+.review-promote:hover{background:rgba(168,122,74,0.08)}
+.review-promote.promoted{background:var(--copper);color:#fff;cursor:default}
+.review-more-hidden{display:none}
+.review-toggle{font-size:0.7rem;color:var(--text-tertiary);cursor:pointer;padding:4px 0;text-align:center}
+.review-toggle:hover{color:var(--text)}
+.student-year-label{font-family:var(--font-display);font-size:0.68rem;font-weight:600;color:var(--text-tertiary);padding:10px 0 4px;margin-bottom:2px;letter-spacing:0.08em}
+.student-year-label::after{content:'';display:inline-block;width:18px;height:1px;background:var(--brass);margin-left:8px;vertical-align:middle;opacity:0.5}
+.student-strip{padding:14px 18px;border-left:3px solid rgba(120,130,160,0.40);border-right:1px solid var(--border);border-top:1px solid var(--border);border-bottom:1px solid var(--border);border-radius:0 var(--radius) var(--radius) 0;box-shadow:0 2px 8px rgba(0,0,0,0.04);background:linear-gradient(135deg,rgba(120,130,160,0.05) 0%,rgba(120,130,160,0.01) 50%,var(--card) 100%)}
+.student-strip .recent-reviews-label{color:#8ab4f8}
+.student-strip .review-item{padding:3px 0}
+.student-strip .review-date{font-size:0.7rem;min-width:44px;color:var(--text);font-family:var(--font-sans)}
+.student-strip .review-text{font-size:0.72rem;line-height:1.6;font-family:var(--font-sans)}
+.student-strip .review-text span{font-weight:400}
+.memo-del{font-size:0.56rem;color:var(--rust);cursor:pointer;margin-left:4px}
+.memo-del:hover{opacity:0.7}
+.student-strip .card-status-badge{font-size:0.54rem!important;padding:1px 5px!important}
+
+.zone-toggle{cursor:pointer;user-select:none;transition:color 0.15s}
+.zone-toggle:hover{color:var(--text)}
+.zone-toggle-arrow{font-size:0.7rem;color:var(--text-tertiary);flex-shrink:0;transition:transform 0.2s}
+.zone-toggle-arrow.expanded{transform:rotate(90deg)}
+.zone-body.collapsed{display:none}
+.zone-header{display:flex;align-items:center;gap:16px}
+.zone-label{font-family:var(--font-display);font-size:0.82rem;font-weight:700;color:var(--text);display:flex;align-items:center;gap:8px}
+.zone-label .z-dot{width:8px;height:8px;border-radius:50%;display:inline-block}
+.z-dot.res{background:var(--patina)}.z-dot.eng{background:var(--copper)}
+.zone-count{font-family:var(--font-mono);font-size:0.72rem;color:var(--text-tertiary)}
+.top-brush{position:absolute;left:0;right:0;bottom:-5px;height:12px;z-index:2;pointer-events:none}
+.ink-vert{display:none;width:28px;flex-shrink:0;z-index:4;pointer-events:none;margin-left:-4px}
+.zone-divider{display:block;width:100%;height:1.5px;margin:8px 0;border:none;background:linear-gradient(to right,transparent 3%,var(--rust) 25%,var(--rust) 75%,transparent 97%)}
+
+.card-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:8px;overflow:visible!important}
+.project-card{overflow:visible!important}
+.project-card .card-hover-panel{z-index:200!important}
+
+.project-card{padding:2px;border-radius:var(--radius);cursor:pointer;position:relative;transition:all 0.4s cubic-bezier(0.32,0.72,0,1);z-index:1}
+.project-card:hover{z-index:50;transform:translateY(-2px)}
+.project-card.research{background:rgba(107,142,90,0.13)}
+.project-card.engineering{background:rgba(184,117,62,0.12)}
+.project-card.blocked-outer{background:rgba(184,68,48,0.10)}
+.project-card:hover{transform:translateY(-1px)}
+.project-card:hover .card-hover-panel{display:block}
+.card-inner{padding:10px 14px;background:transparent;border-radius:calc(var(--radius) - 1px);border:1px solid transparent;box-shadow:none}
+
+.card-top{display:flex;align-items:center;gap:6px;margin-bottom:6px;flex-wrap:nowrap;min-width:0}
+.card-name{font-family:var(--font-display);font-size:0.7rem;font-weight:500;color:var(--text-secondary);letter-spacing:0.02em;flex-shrink:0}
+.card-subcat{font-family:var(--font-display);font-size:0.68rem;font-weight:500;padding:2px 9px;letter-spacing:0.05em;display:inline-block;white-space:nowrap;border-radius:3px;flex-shrink:0}
+.subcat-courseware{background:rgba(129,201,149,.2);color:#81c995}
+.subcat-safety{background:rgba(138,180,248,.2);color:#8ab4f8}
+.subcat-personal{background:rgba(184,117,62,0.22);color:#4a220c}
+.subcat-engine{background:rgba(230,220,200,.15);color:#e6dcc8}
+.subcat-digital{background:rgba(180,168,216,.2);color:#b4a8d8}
+.subcat-mgmt{background:rgba(230,220,200,.15);color:#e6dcc8}
+.subcat-engineering{background:rgba(184,117,62,0.22);color:#4a220c}
+.subcat-research{background:rgba(129,201,149,.2);color:#81c995}
+
+.card-step{font-size:0.8rem;color:var(--text-secondary);margin-bottom:10px;line-height:1.5}
+.card-chain{border-top:1px solid var(--border);padding-top:6px;margin-bottom:4px}
+.chain-label{font-size:0.64rem;font-weight:600;color:var(--text-tertiary);margin-bottom:3px;letter-spacing:0.04em;font-family:var(--font-display)}
+.chain-nodes{display:flex;align-items:center;gap:3px;font-size:0.76rem;color:var(--text-secondary);flex-wrap:nowrap;overflow:hidden}
+.chain-node{background:rgba(0,0,0,0.025);padding:2px 7px;border-radius:3px;white-space:nowrap;font-size:0.72rem}
+.chain-arrow{color:var(--brass);font-size:0.62rem}
+.chain-node.current{background:rgba(184,117,62,0.08);color:var(--copper);font-weight:600}
+.chain-dots{color:var(--text-tertiary);font-size:0.62rem;padding:0 2px}
+.card-bottom{display:flex;align-items:center;justify-content:space-between}
+.card-status-badge{font-size:0.66rem;font-weight:600;padding:2px 10px;border-radius:9999px;letter-spacing:0.04em;white-space:nowrap}
+.card-status-badge.active{background:#FDF1E5;color:var(--copper)}
+.card-status-badge.writing{background:#EDF3EC;color:var(--patina)}
+.card-status-badge.blocked{background:#FDEBEC;color:var(--rust)}
+.card-status-badge.draft{background:rgba(109,138,98,0.12);color:var(--patina)}
+.card-status-badge.idea{background:rgba(0,0,0,0.04);color:var(--text-tertiary)}
+.card-status-badge.s1{background:rgba(0,0,0,0.04);color:var(--text-tertiary)}
+.card-status-badge.s2{background:rgba(91,141,184,0.12);color:#3a6080}
+.card-status-badge.s3{background:rgba(196,148,58,0.12);color:#9a6e1e}
+.card-status-badge.s4{background:#EDF3EC;color:var(--patina)}
+.card-status-badge.s5{background:#FDF1E5;color:var(--copper)}
+.card-status-badge.accepted{background:#e6f3e6;color:#286d38}
+.card-status-badge.rejected{background:#fdebec;color:var(--rust)}
+.card-status-badge.review{background:#e3edf7;color:#3a6a9a}
+.card-meta{display:flex;align-items:center;gap:8px;font-size:0.7rem;color:var(--text-tertiary)}
+.card-meta .last-active{font-family:var(--font-mono)}
+.card-progress{font-family:var(--font-mono);font-size:0.68rem;color:var(--patina);background:rgba(109,138,98,0.08);padding:1px 6px;border-radius:3px}
+.card-tags{display:flex;gap:3px}
+.card-tag{font-family:var(--font-mono);font-size:0.66rem;padding:2px 7px;background:rgba(0,0,0,0.025);color:var(--text-secondary);border-radius:2px}
+.card-stats{display:flex;gap:5px;margin-top:5px;padding-top:5px;border-top:1px solid var(--border)}
+.card-stat-item{font-family:var(--font-mono);font-size:0.6rem;font-weight:600;padding:1px 7px;border-radius:9999px}
+.card-stat-item.accepted{background:#e6f3e6;color:#286d38}
+.card-stat-item.rejected{background:#fdebec;color:var(--rust)}
+.project-card.blocked-outer .card-name{color:var(--rust)}
+
+.card-hover-panel{display:none;position:absolute;left:calc(100% + 14px);top:0;width:300px;z-index:100;padding:2px;border-radius:var(--radius);background:rgba(176,160,138,0.18)}
+.project-card:nth-child(3n) .card-hover-panel{left:auto;right:calc(100% + 14px)}
+.card-hover-panel-inner{padding:18px 22px;background:#f2ece0;border-radius:calc(var(--radius) - 1px);border:1px solid var(--brass);box-shadow:0 8px 24px rgba(0,0,0,0.08);font-size:0.74rem;color:var(--text-secondary);line-height:1.7}
+.hover-panel-title{font-family:var(--font-display);font-size:0.8rem;font-weight:700;color:var(--text);margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid var(--border)}
+.hover-entries{margin-bottom:10px}
+.hover-entry{padding:4px 0;border-bottom:1px solid var(--border);font-size:0.72rem}
+.hover-entry:last-child{border-bottom:none}
+.hover-entry-date{font-family:var(--font-mono);font-size:0.66rem;color:var(--text-tertiary)}
+.hover-promote{margin-top:8px;font-size:0.68rem;color:var(--copper);font-weight:500}
+.hover-grill-section{margin-top:12px;padding-top:10px;border-top:1px dashed var(--border)}
+.hover-grill-label{font-size:0.64rem;font-weight:600;color:var(--text-tertiary);letter-spacing:0.05em;margin-bottom:8px}
+.hover-grill-item{margin-bottom:7px;font-size:0.7rem;line-height:1.55}
+.hover-grill-q{color:var(--text);font-weight:600}
+.hover-grill-a{color:var(--text-secondary)}
+
+.dormant-section{margin-top:2px}
+.dormant-toggle{font-family:var(--font-mono);font-size:0.72rem;color:var(--text-tertiary);cursor:pointer;display:flex;align-items:center;gap:8px;padding:4px 0}
+.dormant-toggle:hover{color:var(--text)}
+.dormant-toggle::before{content:'+';width:18px;height:18px;border:1.2px solid var(--ink-faint);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:0.6rem;flex-shrink:0}
+.dormant-grid{display:none;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;margin-top:12px;margin-bottom:16px;opacity:0.5}
+.dormant-section.expanded .dormant-grid{display:grid}
+.dormant-section.expanded .dormant-toggle::before{content:'\2212'}
+.dormant-card{padding:2px;border-radius:var(--radius);background:rgba(0,0,0,0.04)}
+.dormant-card-inner{padding:12px 16px;background:#ece5d8;border-radius:calc(var(--radius) - 1px);border:1px solid var(--border)}
+.dormant-card .dn{font-weight:600;font-size:0.8rem;color:var(--text)}
+.dormant-card .dm{font-size:0.7rem;color:var(--text-tertiary);margin-top:2px}
+
+.asset-row{display:flex;gap:16px;margin-top:4px}
+.asset-card{padding:2px;border-radius:var(--radius);background:rgba(184,168,138,0.12);cursor:pointer;flex:1;transition:all 0.35s cubic-bezier(0.32,0.72,0,1)}
+.asset-card:hover{transform:translateY(-1px)}
+.asset-card-inner{padding:16px 20px;background:var(--card);border-radius:calc(var(--radius) - 1px);border:1px solid var(--border);display:flex;align-items:center;gap:12px}
+.asset-icon{font-size:1.1rem;width:36px;height:36px;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,0.025);border-radius:50%}
+.asset-name{font-weight:600;font-size:0.84rem;color:var(--text)}
+.asset-desc{font-size:0.72rem;color:var(--text-tertiary);margin-top:2px}
+
+.student-panel{position:fixed;right:0;top:0;bottom:0;width:340px;z-index:55;background:var(--card);
+  border-left:2px solid var(--brass);box-shadow:-4px 0 20px rgba(0,0,0,0.1);
+  transform:translateX(100%);transition:transform 0.35s cubic-bezier(0.32,0.72,0,1);display:flex;flex-direction:column}
+.student-panel.open{transform:translateX(0)}
+.student-panel-header{padding:16px 20px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:12px}
+.student-panel-header h3{font-family:var(--font-display);font-size:0.9rem;font-weight:700;color:var(--text);flex:1}
+.student-panel-close{font-size:1.2rem;cursor:pointer;color:var(--text-tertiary);padding:4px 8px;border-radius:3px}
+.student-panel-close:hover{background:rgba(0,0,0,0.04);color:var(--text)}
+.student-panel-body{background:#2f3e3e;flex:1;overflow-y:auto;padding:16px 20px}
+.student-panel-item{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--border);font-size:0.84rem}
+.student-panel-item:last-child{border-bottom:none}
+.student-panel-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.student-panel-dot.active{background:var(--patina)}
+.student-panel-dot.idle{background:var(--ink-faint)}
+.student-panel-info{flex:1}
+.student-panel-name{font-weight:600;color:var(--text)}
+.student-panel-meta{font-size:0.7rem;color:var(--text-tertiary);margin-top:2px}
+.student-panel-status{font-size:0.64rem;padding:2px 8px;border-radius:3px;font-family:var(--font-display);flex-shrink:0}
+.student-panel-status.s5{background:rgba(168,72,56,0.1);color:var(--rust)}
+.student-panel-status.s4{background:rgba(109,138,98,0.1);color:var(--patina)}
+.student-panel-status.s3{background:rgba(196,148,58,0.1);color:#9a6e1e}
+.student-panel-status.s2{background:rgba(91,141,184,0.1);color:#3a6080}
+.student-panel-status.s1{background:rgba(0,0,0,0.04);color:var(--text-tertiary)}
+.student-panel-section{margin-top:16px;padding-top:12px;border-top:1px dashed var(--border)}
+.student-panel-section-label{font-family:var(--font-display);font-size:0.66rem;font-weight:600;color:var(--text-tertiary);margin-bottom:8px;letter-spacing:0.04em}
+
+.right-col{position:fixed;right:0;top:0;bottom:0;width:340px;z-index:54;
+  background:var(--card);border-left:2px solid var(--brass);
+  transform:translateX(100%);transition:transform 0.35s cubic-bezier(0.32,0.72,0,1);
+  display:flex;flex-direction:column;box-shadow:-4px 0 20px rgba(0,0,0,0.1)}
+.right-col.open{transform:translateX(0)}
+.right-col-tabs{display:flex;align-items:center;padding:10px 16px;border-bottom:1px solid var(--border);gap:4px}
+.right-col-tab{font-size:0.68rem;padding:3px 10px;border-radius:3px;cursor:pointer;color:var(--text-tertiary);font-family:var(--font-display)}
+.right-col-tab.active{background:var(--text);color:var(--card)}
+.right-col-close{margin-left:auto;font-size:1.1rem;cursor:pointer;color:var(--text-tertiary);padding:0 4px}
+.right-col-body{background:#2f3e3e;flex:1;overflow-y:auto;padding:14px 18px}
+.right-col-view{display:none}
+.right-col-view.active{display:block}
+.kb-src{font-size:0.58rem;padding:1px 5px;border-radius:2px;font-weight:600;display:inline-block;margin-bottom:2px}
+.kb-src.paper{background:rgba(107,142,90,0.1);color:var(--patina)}
+.kb-src.tech{background:rgba(184,117,62,0.1);color:var(--copper)}
+.kb-src.web{background:rgba(90,120,150,0.1);color:#4a6078}
+.kb-row{padding:8px 0;border-bottom:1px solid var(--border)}
+.kb-row .kb-title{font-size:0.78rem;font-weight:500;color:var(--text);line-height:1.4;margin-bottom:2px}
+.kb-row .kb-meta{font-size:0.64rem;color:var(--text-tertiary)}
+
+.vault-section-label{font-family:var(--font-display);font-size:0.66rem;font-weight:600;
+  color:var(--text-tertiary);letter-spacing:0.04em;padding:4px 0;border-bottom:1px solid var(--border)}
+.vault-item{padding:7px 0;border-bottom:1px solid var(--border);font-size:0.76rem;color:var(--text-secondary);line-height:1.5}
+.vault-item .vi-date{font-family:var(--font-mono);font-size:0.64rem;color:var(--text-tertiary)}
+.vault-driver{font-size:0.66rem;color:var(--text-tertiary);font-style:italic}
+
+::-webkit-scrollbar{width:5px}
+::-webkit-scrollbar-thumb{background:var(--border);border-radius:3px}
+
+/* ── Sticky Note ── */
+.sticky-wrap{position:relative;margin-bottom:10px;padding-top:22px;transform:rotate(-0.5deg)}
+.sticky-tape{position:absolute;top:2px;height:26px;width:64px;background:rgba(248,244,236,0.68);
+  border-radius:2px;z-index:2;box-shadow:0 2px 5px rgba(0,0,0,0.12);
+  backdrop-filter:blur(1px);-webkit-backdrop-filter:blur(1px)}
+.sticky-tape.l{left:38px;transform:rotate(-4deg)}
+.sticky-tape.r{right:38px;transform:rotate(3.5deg)}
+.sticky-tape::after{content:'';position:absolute;inset:0;border-radius:2px;
+  background:linear-gradient(90deg,transparent 0%,rgba(255,255,252,0.5) 30%,rgba(255,255,250,0.25) 60%,transparent 100%)}
+.sticky-note{position:relative;
+  background:#efe7d8;
+  border:1.5px solid rgba(21,19,15,0.12);border-bottom:none;
+  border-radius:3px 3px 0 0;padding:24px 30px 12px;
+  box-shadow:0 4px 16px rgba(0,0,0,0.12),0 1px 3px rgba(0,0,0,0.06);
+    inset 0 1px 0 rgba(255,255,255,0.5)}
+.sticky-note::before{content:'';position:absolute;inset:0;pointer-events:none;opacity:0.30;z-index:0;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='nf'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.5 1.2' numOctaves='3' seed='11' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23nf)'/%3E%3C/svg%3E");
+  background-size:200px 200px;border-radius:3px 3px 0 0}
+.sticky-note::after{content:'';position:absolute;inset:0;pointer-events:none;opacity:0.18;z-index:0;
+  background:
+    radial-gradient(ellipse at 92% 8%,rgba(21,19,15,0.25) 0%,transparent 50%),
+    radial-gradient(ellipse at 8% 92%,rgba(21,19,15,0.15) 0%,transparent 40%);
+  border-radius:3px 3px 0 0}
+.sticky-ink-line{position:absolute;left:24px;right:24px;bottom:6px;height:12px;pointer-events:none;opacity:0.25;z-index:1}
+.sticky-date-stamp{position:absolute;right:18px;top:10px;z-index:1;
+  width:48px;height:48px;border:2px solid #c0392b;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--font-display);font-size:0.62rem;font-weight:700;color:#c0392b;
+  letter-spacing:0.05em;line-height:1.2;text-align:center;
+  transform:rotate(6deg);
+  filter:url(#seal-bleed);-webkit-filter:url(#seal-bleed)}
+.sticky-date-stamp .stamp-mmdd{display:block}
+.sticky-body{background:#2f3e3e;position:relative;z-index:1;display:flex;align-items:center;gap:32px;flex-wrap:wrap}
+.sticky-metrics{display:flex;gap:22px;flex-shrink:0}
+.sticky-metric{display:flex;flex-direction:column;align-items:center;min-width:44px}
+.sticky-metric-num{font-family:var(--font-display);font-size:1.55rem;font-weight:700;color:#e6dcc8;
+  line-height:1;letter-spacing:-0.02em}
+.sticky-metric-num.zero{color:#b8b0a4}
+.sticky-metric-num.accent-green{color:#81c995!important}
+.sticky-metric-label.accent-green{color:#81c995!important;font-weight:600}
+.sticky-metric-num.accent-blue{color:#8ab4f8!important}
+.sticky-metric-label.accent-blue{color:#8ab4f8!important;font-weight:600}
+.sticky-metric-num.accent-light-green{color:#a8d8a0!important}
+.sticky-metric-label.accent-light-green{color:#a8d8a0!important}
+.sticky-metric-label{font-size:0.58rem;color:#6b6358;margin-top:3px;
+  font-family:var(--font-display);letter-spacing:0.05em}
+.sticky-divider{width:1px;height:26px;background:rgba(21,19,15,0.10);flex-shrink:0;align-self:center}
+.sticky-summary{flex:1;font-size:0.84rem;color:#e6dcc8;line-height:1.7;
+  font-family:var(--font-display);letter-spacing:0.03em;min-width:200px;
+  padding:8px 16px;border-left:2.5px solid #c0392b}
+.sticky-tear{display:block;width:100%;height:14px;margin-top:-2px;color:#efe7d8}
+.sticky-tear path{fill:currentColor}
+.sticky-greeting{font-family:var(--font-display);font-size:0.82rem;color:var(--text);padding:0 0 10px;letter-spacing:0.06em}
+.private-tracker{position:absolute;right:10px;bottom:6px;z-index:5}
+.pt-toggle{cursor:pointer;font-size:0.6rem;opacity:0.35;user-select:none;transition:opacity 0.2s}
+.pt-toggle:hover{opacity:0.85}
+.pt-panel{position:absolute;right:0;bottom:24px;width:200px;padding:16px 18px;background:#f9f6ef;border:1px solid var(--brass);border-radius:8px;box-shadow:0 6px 20px rgba(0,0,0,0.1);font-size:0.72rem;color:var(--text-secondary);line-height:1.7}
+.pt-title{font-family:var(--font-display);font-size:0.82rem;font-weight:600;margin-bottom:10px;color:var(--rust);letter-spacing:0.04em}
+.pt-tags{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:10px}
+.pt-tag{cursor:pointer;font-size:0.64rem;padding:3px 8px;border-radius:4px;background:rgba(0,0,0,0.04);color:var(--text-secondary);border:1px solid var(--border);transition:all 0.15s;font-family:var(--font-sans);white-space:nowrap}
+.pt-tag:hover{background:rgba(168,72,56,0.1);border-color:var(--rust);color:var(--rust)}
+.pt-today{margin-bottom:8px;font-family:var(--font-sans);font-size:0.68rem;color:var(--text-secondary)}
+.pt-today-tag{font-weight:600;color:var(--rust)}
+.pt-last{font-family:var(--font-mono);font-size:0.62rem;color:var(--text-tertiary);margin-bottom:8px}
+.pt-list{display:flex;flex-direction:column;gap:3px;margin-bottom:8px}
+.pt-date{font-family:var(--font-mono);font-size:0.66rem;padding:2px 6px;background:rgba(0,0,0,0.025);border-radius:3px;color:var(--text-secondary)}
+.pt-date.pt-tag-come{color:var(--rust);background:rgba(168,72,56,0.08)}
+.pt-date.pt-tag-end{color:var(--patina);background:rgba(109,138,98,0.08)}
+.pt-date.pt-tag-pain{color:#c47a2e;background:rgba(196,122,46,0.08)}
+.pt-empty{color:var(--ink-faint);font-size:0.66rem;font-style:italic;font-family:var(--font-sans)}
+.pt-note{font-size:0.56rem;color:var(--ink-faint);margin-top:6px;font-style:italic;font-family:var(--font-sans);border-top:1px solid var(--border);padding-top:6px}
+
+body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(ellipse at 30% 50%,rgba(255,240,210,.025),transparent 60%),radial-gradient(ellipse at 70% 30%,rgba(200,220,255,.015),transparent 50%)}
+.student-panel,.student-strip,.ink-vert{display:none}
+::-webkit-scrollbar{width:6px}::-webkit-scrollbar-track{background:#2f3e3e}::-webkit-scrollbar-thumb{background:rgba(230,220,200,.15);border-radius:3px}
+
+
+.student-panel,.student-strip,.ink-vert{display:none}
+.daily-loop,.project-map,.topbar,.right-col{background:#2f3e3e!important}
+.project-card{background:rgba(255,255,255,.06)!important;border-color:rgba(230,220,200,.18)!important}
+.project-card:hover{background:rgba(255,255,255,.12)!important;border-color:rgba(230,220,200,.35)!important}
+.project-card.research{background:rgba(129,201,149,.1)!important}
+.project-card.research:hover{background:rgba(129,201,149,.18)!important}
+.project-card.engineering,.project-card.learning{background:rgba(138,180,248,.08)!important}
+.project-card.engineering:hover,.project-card.learning:hover{background:rgba(138,180,248,.16)!important}
+.project-card.blocked-outer{background:rgba(242,139,130,.1)!important}
+.project-card.blocked-outer:hover{background:rgba(242,139,130,.18)!important}
+.card-hover-panel{background:rgba(55,72,72,.95)!important;border-color:rgba(230,220,200,.25)!important;box-shadow:0 8px 24px rgba(0,0,0,.4)!important}
+.card-hover-panel-inner{background:#374848!important;border-color:rgba(230,220,200,.25)!important;color:#e6dcc8!important}
+.project-card:hover .card-hover-panel{display:block!important}
+.review-text,.card-name,.todo-text,.sticky-greeting,.hp-name,.vault-project{color:#e6dcc8!important}
+.card-step,.review-date,.sticky-meta,.sticky-label,.todo-btn,.card-date,.vault-date,.hp-detail{color:rgba(230,220,200,.7)!important}
+.section-label,.zone-count,.dormant-toggle,.promote-btn{color:rgba(230,220,200,.7)!important}
+.card-status.active{background:rgba(129,201,149,.15)!important;color:#81c995!important}
+.card-status.blocked{background:rgba(242,139,130,.15)!important;color:#f28b82!important}
+.sticky-note{background:rgba(253,232,138,.06)!important;border-color:rgba(253,232,138,.15)!important}
+.sticky-note::before{background:rgba(254,243,199,.08)!important;border-color:rgba(253,232,138,.15)!important}
+.capture-input{background:rgba(0,0,0,.12)!important;border-color:rgba(230,220,200,.15)!important;color:#e6dcc8!important}
+.capture-input:focus{border-color:#8ab4f8!important}
+.kb-source.paper{background:rgba(138,180,248,.12)!important;color:#8ab4f8!important}
+.kb-source.tech{background:rgba(129,201,149,.12)!important;color:#81c995!important}
+.kb-source.web{background:rgba(242,139,130,.12)!important;color:#f28b82!important}
+.tab-btn.active{color:#8ab4f8!important;border-bottom-color:#8ab4f8!important}
+.tab-btn:hover{color:rgba(230,220,200,.6)!important}
+.review-he{background:rgba(242,139,130,.12)!important;color:#f28b82!important}
+.review-he.on,.promote-btn.on{background:#f28b82!important;color:#fff!important}
+.ink-sep{background:rgba(230,220,200,.08)!important}
+::-webkit-scrollbar-track{background:#2f3e3e}
+::-webkit-scrollbar-thumb{background:rgba(230,220,200,.15);border-radius:3px}
+.todo-dot,.todo-check{min-width:12px;min-height:12px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+
+.sticky-note,.sticky-note *{color:#e6dcc8!important}
+.sticky-greeting{color:#f0e8d8!important;font-size:15px}
+.sticky-stat{color:#fff!important}
+.sticky-summary{color:rgba(230,220,200,.85)!important;font-size:12px;line-height:1.6}
+.sticky-meta,.sticky-label{color:rgba(230,220,200,.6)!important}
+
+.topbar-link{color:#8ab4f8!important;font-weight:500;font-size:12px}
+.topbar-link:hover{color:#a0c4ff!important;background:rgba(138,180,248,.1)!important}
+.topbar-right{gap:14px}
+
+/* Buttons — chalkboard-friendly: subtle border, chalk-white text */
+.topbar-btn{color:rgba(240,232,216,.85)!important;border-color:rgba(240,232,216,.25)!important;font-weight:500;background:transparent!important}
+.topbar-btn:hover{color:#fff!important;border-color:#8ab4f8!important;background:rgba(138,180,248,.12)!important}
+.topbar-btn.active{color:#fff!important;border-color:#81c995!important;background:rgba(129,201,149,.15)!important}
+.sticky-label{font-size:11px!important}
+
+.card-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+.project-card{min-width:0;overflow:hidden}
+.card-name,.card-step{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+</style>
+</head>
+<body>
+
+<svg style="position:absolute;width:1px;height:1px" aria-hidden="true">
+  <filter id="seal-bleed" x="-30%" y="-30%" width="160%" height="160%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.7" numOctaves="4" seed="2" result="noise"/>
+    <feDisplacementMap in="SourceGraphic" in2="noise" scale="3.5" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+  <filter id="brush-ink" x="-10%" y="-200%" width="120%" height="500%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.02 0.6" numOctaves="5" seed="7" result="noise"/>
+    <feDisplacementMap in="SourceGraphic" in2="noise" scale="4" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+</svg>
+
+<header class="topbar" id="topbar"></header>
+
+<div class="main">
+  <aside class="daily-loop" id="dailyLoop"></aside>
+  <svg class="ink-vert" viewBox="0 0 28 1200" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M14,0 C12,100 16,300 13,500 C15,700 14,900 16,1100 C13,1150 15,1180 14,1200" stroke="#a84838" stroke-width="3.5" fill="none" filter="url(#brush-ink)" stroke-linecap="round" opacity="0.5"/>
+    <path d="M16,20 C18,150 13,400 17,600 C15,800 18,1000 15,1150" stroke="#a84838" stroke-width="1.8" fill="none" filter="url(#brush-ink)" stroke-linecap="round" opacity="0.25"/>
+    <path d="M12,50 C15,200 10,500 14,700 C11,900 13,1050 15,1180" stroke="#a84838" stroke-width="0.9" fill="none" filter="url(#brush-ink)" stroke-linecap="round" opacity="0.12"/>
+  </svg>
+  <main class="project-map" id="projectMap"></main>
+</div>
+
+<aside class="right-col" id="rightCol">
+  <div class="right-col-tabs">
+    <span class="right-col-tab active" data-view="rk">知识</span>
+    <span class="right-col-tab" data-view="rv">积累</span>
+    <span class="right-col-close">x</span>
+  </div>
+  <div class="right-col-body" id="rightColBody"></div>
+</aside>
+
+<div class="student-panel" id="studentPanel">
+  <div class="student-panel-header">
+    <h3>论文审稿</h3>
+    <span class="student-panel-close">x</span>
+  </div>
+  <div class="student-panel-body" id="studentPanelBody"></div>
+</div>
+
+<script src="project-data.js"></script>
+<script src="memo-data.js"></script>
+<script>
+/**
+ * Shared utilities — loaded first.
+ */
+var Util = (function() {
+  'use strict';
+
+  function esc(s) {
+    if (!s) return '';
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+
+  return { esc: esc };
+})();
+
+</script>
+<script>
+/**
+ * AppState — central runtime state.
+ * PROJECT_DATA and STUDENT_DATA must be loaded before this script.
+ */
+var AppState = (function() {
+  'use strict';
+
+  function loadJSON(key, fallback) {
+    try {
+      var raw = localStorage.getItem(key);
+      return raw ? JSON.parse(raw) : fallback;
+    } catch (e) {
+      return fallback;
+    }
+  }
+
+  function saveJSON(key, obj) {
+    try {
+      localStorage.setItem(key, JSON.stringify(obj));
+    } catch (e) {
+      console.warn('localStorage write failed for', key, e);
+    }
+  }
+
+  var today = new Date().toISOString().slice(0, 10);
+
+  function freshDaily(date) {
+    return {
+      date: date,
+      focus: [],
+      review: { done: '', stuck: '', learned: '' },
+      todos: [
+        { text: '扫描项目更新', important: false, recurring: true, done: false, atMention: 'MyPlatform' }
+      ],
+      captures: [],
+      todayDone: {}
+    };
+  }
+
+  var storedDaily = loadJSON('wzc_daily', freshDaily(today));
+  if (storedDaily.date !== today) {
+    // Archive yesterday's review per-root
+    var archive = loadJSON('wzc_archive', []);
+    var rootNSP = (typeof PROJECT_DATA !== 'undefined' && PROJECT_DATA.rootNSP) ? PROJECT_DATA.rootNSP : {};
+    for (var rootId in rootNSP) {
+      var r = rootNSP[rootId];
+      if (r.progress) {
+        archive.unshift({
+          date: storedDaily.date,
+          root: rootId,
+          label: r.label,
+          done: r.progress || '',
+          stuck: r.blocked ? (r.label + ' 阻塞') : ''
+        });
+      }
+    }
+    // Archive completed todos
+    var doneTodos = (storedDaily.todos || []).filter(function(t) { return t.done; });
+    for (var di = 0; di < doneTodos.length; di++) {
+      archive.unshift({
+        date: storedDaily.date,
+        root: 'todos',
+        label: '待办',
+        done: '- **' + doneTodos[di].text + '**（' + storedDaily.date + '）：已完成',
+        stuck: ''
+      });
+    }
+    if (archive.length > 60) archive.length = 60;
+    saveJSON('wzc_archive', archive);
+    storedDaily = freshDaily(today);
+  }
+
+  var state = {
+    projects: (typeof PROJECT_DATA !== 'undefined' ? PROJECT_DATA.projects : []),
+    meta: (typeof PROJECT_DATA !== 'undefined' ? PROJECT_DATA : {}),
+    studentAlerts: (typeof STUDENT_DATA !== 'undefined' ? STUDENT_DATA.alerts : []),
+
+    daily: storedDaily,
+
+    accumulation: loadJSON('wzc_accumulation', loadJSON('wzc_accumulation_v3', loadJSON('wzc_accumulation_v2', []))),
+    knowledgeEntries: loadJSON('wzc_knowledge', []),
+
+    ui: {
+      activePanel: null,
+      expandedDormant: { research: false, engineering: false }
+    }
+  };
+
+  function saveDaily() {
+    saveJSON('wzc_daily', state.daily);
+  }
+
+  function saveAccumulation() {
+    saveJSON('wzc_accumulation', state.accumulation);
+  }
+
+  function saveKnowledge() {
+    saveJSON('wzc_knowledge', state.knowledgeEntries);
+  }
+
+  function addTodo(text, important) {
+    state.daily.todos.push({
+      text: text,
+      important: !!important,
+      recurring: false,
+      done: false,
+      atMention: null
+    });
+    saveDaily();
+  }
+
+  function toggleTodoDone(index) {
+    if (state.daily.todos[index]) {
+      state.daily.todos[index].done = !state.daily.todos[index].done;
+      saveDaily();
+    }
+  }
+
+  function toggleTodayDone(title) {
+    if (!state.daily.todayDone) state.daily.todayDone = {};
+    if (state.daily.todayDone[title]) {
+      delete state.daily.todayDone[title];
+    } else {
+      state.daily.todayDone[title] = true;
+    }
+    saveDaily();
+  }
+
+  function addToTomorrow(text) {
+    var plan = loadJSON('wzc_tomorrow_plan', []);
+    var tomorrow = new Date();
+    tomorrow.setDate(tomorrow.getDate() + 1);
+    var d = tomorrow.toISOString().slice(0, 10);
+    // Dedup
+    for (var i = 0; i < plan.length; i++) {
+      if (plan[i].text === text && plan[i].date === d) return;
+    }
+    plan.push({ text: text, date: d });
+    saveJSON('wzc_tomorrow_plan', plan);
+  }
+
+  function getTodayPlan() {
+    var plan = loadJSON('wzc_tomorrow_plan', []);
+    var today = new Date().toISOString().slice(0, 10);
+    return plan.filter(function(p) { return p.date === today; });
+  }
+
+  function addCapture(text) {
+    state.daily.captures.push({
+      text: text,
+      timestamp: new Date().toISOString()
+    });
+    saveDaily();
+  }
+
+  function setFocus(projectIds) {
+    state.daily.focus = projectIds;
+    saveDaily();
+  }
+
+  function setReview(done, stuck, learned) {
+    state.daily.review = { done: done, stuck: stuck, learned: learned };
+    saveDaily();
+  }
+
+  function snapshotProjects() {
+    var snap = {};
+    for (var i = 0; i < state.projects.length; i++) {
+      var p = state.projects[i];
+      snap[p.id] = {
+        name: p.name,
+        type: p.type,
+        status: p.status || 'active',
+        stage: p.stage || '',
+        blocked: !!p.blocked,
+        lastActive: p.lastActive || ''
+      };
+    }
+    return snap;
+  }
+
+  function generateReview() {
+    var reviewLines = [];
+    var todayLines = [];
+    var y = new Date();
+    var todayStr = y.getFullYear() + '-' + String(y.getMonth()+1).padStart(2,'0') + '-' + String(y.getDate()).padStart(2,'0');
+    y.setDate(y.getDate() - 1);
+    var yesterday = y.getFullYear() + '-' + String(y.getMonth()+1).padStart(2,'0') + '-' + String(y.getDate()).padStart(2,'0');
+    var rootNSP = (state.meta && state.meta.rootNSP) ? state.meta.rootNSP : {};
+    for (var rootId in rootNSP) {
+      var r = rootNSP[rootId];
+      if (!r.progress) continue;
+      var rawLines = r.progress.split('\n');
+      var isEng = r.label && r.label.indexOf('工程') >= 0;
+      for (var li = 0; li < rawLines.length; li++) {
+        var raw = rawLines[li].replace(/^[-–—*•\s]+/, '').trim();
+        if (!raw) continue;
+        if (isEng && raw.indexOf('**') < 0) continue;
+        var hasToday = raw.indexOf(todayStr) >= 0;
+        var hasYesterday = raw.indexOf(yesterday) >= 0;
+        if (!hasToday && !hasYesterday) continue; // only show dated entries
+        raw = raw.replace(/[（(]\d{4}-\d{2}-\d{2}[）)]/, '').trim();
+        var ci = raw.search(/[：:]/);
+        var rt = ci >= 0 ? raw.slice(0, ci).replace(/\*\*/g, '').trim() : raw.replace(/\*\*/g, '').trim();
+        var rd = ci >= 0 ? raw.slice(ci + 1).trim() : '';
+        if (!rt) continue;
+        var item = { title: rt, detail: rd, label: r.label, key: rt + '：' + rd };
+        if (hasToday) { todayLines.push(item); }
+        else { reviewLines.push(item); }
+      }
+    }
+    // Also include completed todos from archive (yesterday)
+    var todoArchive = loadJSON('wzc_archive', []);
+    for (var ti = 0; ti < todoArchive.length; ti++) {
+      var ta = todoArchive[ti];
+      if (ta.root === 'todos' && ta.date === yesterday) {
+        var td = ta.done || '';
+        td = td.replace(/^[-–—*•\s]+/, '').replace(/\*\*/g, '').replace(/[（(]\d{4}-\d{2}-\d{2}[）)]/, '').trim();
+        var ci2 = td.search(/[：:]/);
+        var tt = ci2 >= 0 ? td.slice(0, ci2).trim() : td;
+        var tb = ci2 >= 0 ? td.slice(ci2 + 1).trim() : '';
+        if (tt && !reviewLines.some(function(rl) { return rl.title === tt && rl.detail === tb; })) reviewLines.push({ title: tt, detail: tb, label: '待办' });
+      }
+    }
+
+    // Merge yesterday's →明日 items into todayLines
+    var planItems = getTodayPlan();
+    for (var pj = 0; pj < planItems.length; pj++) {
+      todayLines.push({ title: '📋', detail: planItems[pj].text, label: '计划', key: 'plan_' + pj });
+    }
+
+    state.daily.reviewLines = reviewLines;
+    state.daily.todayLines = todayLines;
+  }
+
+  function markReviewEdited() {
+    saveJSON('wzc_review_edited', true);
+  }
+
+  function getRecentReviews(n, rootId) {
+    n = n || 15;
+    var results = [];
+    var todayStr = new Date().toISOString().slice(0, 10);
+    var r = (state.meta && state.meta.rootNSP) ? state.meta.rootNSP[rootId] : null;
+    if (r && r.progress) {
+      var lines = r.progress.split('\n');
+      var isEng = r.label && r.label.indexOf('工程') >= 0;
+      for (var i = 0; i < lines.length; i++) {
+        var line = lines[i].replace(/^[-–—*•\s]+/, '').trim();
+        if (!line) continue;
+        if (isEng && line.indexOf('**') < 0) continue;
+        var dm = line.match(/[（(](\d{4}-\d{2}-\d{2})[）)]/);
+        var entryDate = dm ? dm[1] : todayStr;
+        var entryDay = new Date(entryDate);
+        var cutoff = new Date();
+        cutoff.setDate(cutoff.getDate() - n);
+        if (entryDay < cutoff) continue;
+        results.push({
+          date: entryDate,
+          root: rootId,
+          label: r.label,
+          done: line,
+          stuck: ''
+        });
+      }
+    }
+    return results;
+  }
+
+  // WZC: aggregate reviews by project type tag ([学习] / [研究])
+  function getRecentReviewsByType(n, ptype) {
+    n = n || 15;
+    var tag = ptype === 'learning' ? '[学习]' : '[研究]';
+    var results = [];
+    var todayStr = new Date().toISOString().slice(0, 10);
+    var rootNSP = state.meta.rootNSP || {};
+    for (var rid in rootNSP) {
+      var r = rootNSP[rid];
+      if (!r.progress) continue;
+      var lines = r.progress.split('\n');
+      for (var i = 0; i < lines.length; i++) {
+        var raw = lines[i].replace(/^[-–—*•\s]+/, '').trim();
+        if (!raw) continue;
+        // Filter by type tag
+        if (raw.indexOf(tag) !== 0) continue;
+        // Strip tag for display
+        var clean = raw.slice(tag.length).trim();
+        var dm = clean.match(/[（(](\d{4}-\d{2}-\d{2})[）)]/);
+        var entryDate = dm ? dm[1] : todayStr;
+        var entryDay = new Date(entryDate);
+        var cutoff = new Date();
+        cutoff.setDate(cutoff.getDate() - n);
+        if (entryDay < cutoff) continue;
+        results.push({
+          date: entryDate,
+          root: rid,
+          label: (ptype === 'learning' ? '学习' : '研究'),
+          done: clean,
+          stuck: ''
+        });
+      }
+    }
+    results.sort(function(a, b) { return b.date.localeCompare(a.date); });
+    return results;
+  }
+
+  function isReviewPromoted(title, detail) {
+    var dataText = title + ' | ' + (detail || title);
+    for (var ai = 0; ai < state.accumulation.length; ai++) {
+      if (state.accumulation[ai].name === dataText) return true;
+    }
+    return false;
+  }
+
+  function unpromoteReview(dataText) {
+    state.accumulation = state.accumulation.filter(function(a) { return a.name !== dataText; });
+    saveAccumulation();
+  }
+
+  function promoteReview(dateStr, text) {
+    var clean = (text || '').replace(/\*\*/g, '').trim();
+    // Split: project | detail
+    var pipe = clean.indexOf(' | ');
+    var project = pipe > 0 ? clean.slice(0, pipe).trim() : '';
+    var detail = pipe > 0 ? clean.slice(pipe + 3).trim() : clean;
+    // Dedup by full text
+    for (var ai = 0; ai < state.accumulation.length; ai++) {
+      if (state.accumulation[ai].name === clean) {
+        state.accumulation[ai].date = dateStr;
+        saveAccumulation();
+        return;
+      }
+    }
+    state.accumulation.unshift({
+      date: dateStr,
+      name: clean,
+      project: project,
+      detail: detail
+    });
+    saveAccumulation();
+  }
+
+  function promoteToAccumulation(projectId) {
+    var proj = findProject(projectId);
+    if (!proj) return;
+    var d = new Date().toISOString().slice(0, 10);
+    // Dedup
+    for (var ai = 0; ai < state.accumulation.length; ai++) {
+      if (state.accumulation[ai].projectId === proj.id &&
+          state.accumulation[ai].date === d) {
+        return;
+      }
+    }
+    state.accumulation.unshift({
+      date: d,
+      projectId: proj.id,
+      name: proj.name,
+      stage: proj.stage || '',
+      driver: proj.nextSteps || ''
+    });
+    saveAccumulation();
+  }
+
+  function _recentDateSet(days) {
+    var set = {};
+    for (var d = 0; d < days; d++) {
+      var dd = new Date(); dd.setDate(dd.getDate() - d);
+      set[dd.getFullYear() + '-' + String(dd.getMonth()+1).padStart(2,'0') + '-' + String(dd.getDate()).padStart(2,'0')] = true;
+    }
+    return set;
+  }
+
+  function _countPushed(rootNSP, recentDates) {
+    var count = 0, details = [];
+    for (var rid in rootNSP) {
+      var r = rootNSP[rid];
+      if (!r.progress) continue;
+      var lines = r.progress.split('\n');
+      for (var li = 0; li < lines.length; li++) {
+        var raw = lines[li].replace(/^[-–—*•\s]+/, '').trim();
+        if (!raw) continue;
+        for (var dk in recentDates) {
+          if (raw.indexOf(dk) >= 0) {
+            count++;
+            var nameEnd = raw.indexOf(dk);
+            var pname = nameEnd > 0 ? raw.slice(0, nameEnd).replace(/\*\*/g, '').replace(/[（(]\s*$/, '').trim() : raw.slice(0, 30);
+            if (pname.length > 40) pname = pname.slice(0, 38) + '...';
+            details.push(pname);
+            break;
+          }
+        }
+      }
+    }
+    return { count: count, details: details };
+  }
+
+  function _countDone(recentDates) {
+    var archive = loadJSON('wzc_archive', []);
+    var count = 0, details = [];
+    for (var i = 0; i < archive.length; i++) {
+      if (archive[i].root === 'todos' && recentDates[archive[i].date]) {
+        count++;
+        var td = (archive[i].done || '').replace(/\*\*/g, '').replace(/^[-–—*•\s]+/, '').trim();
+        if (td.length > 30) td = td.slice(0, 28) + '...';
+        details.push(td);
+      }
+    }
+    return { count: count, details: details };
+  }
+
+  function _countSaved(recentDates) {
+    var count = 0, details = [];
+    for (var i = 0; i < state.accumulation.length; i++) {
+      if (recentDates[state.accumulation[i].date]) {
+        count++;
+        var sn = state.accumulation[i].name || state.accumulation[i].detail || '';
+        sn = sn.replace(/\*\*/g, '').trim();
+        if (sn.length > 40) sn = sn.slice(0, 38) + '...';
+        details.push(sn);
+      }
+    }
+    return { count: count, details: details };
+  }
+
+  function _countPapers() {
+    var papers = 0, papersDetails = [], accepted = 0, acceptedDetails = [], rejected = 0, rejectedDetails = [];
+    var cutoff = new Date(); cutoff.setDate(cutoff.getDate() - 3);
+    var cutoffStr = cutoff.toISOString().slice(0, 10);
+    var alerts = state.studentAlerts || [];
+    for (var i = 0; i < alerts.length; i++) {
+      var a = alerts[i];
+      if (a.paperActive && a.paperActive >= cutoffStr) {
+        papers++;
+        papersDetails.push((a.student || '') + ': ' + (a.paper || '').slice(0, 30));
+      }
+      if (a.statusType === 'accepted') {
+        accepted++;
+        acceptedDetails.push((a.student || '') + ': ' + (a.paper || '').slice(0, 30));
+      }
+      if (a.statusType === 'rejected') {
+        rejected++;
+        rejectedDetails.push((a.student || '') + ': ' + (a.paper || '').slice(0, 30));
+      }
+    }
+    return { papers: papers, papersDetails: papersDetails, accepted: accepted, acceptedDetails: acceptedDetails, rejected: rejected, rejectedDetails: rejectedDetails };
+  }
+
+  function _countNewProjects(recentDates) {
+    var count = 0, details = [];
+    for (var i = 0; i < state.projects.length; i++) {
+      var pid = state.projects[i].id || '';
+      var dm = pid.match(/(\d{4})(\d{2})(\d{2})/);
+      if (dm && recentDates[dm[1] + '-' + dm[2] + '-' + dm[3]]) {
+        count++;
+        var nd = state.projects[i].name || pid;
+        if (nd.length > 35) nd = nd.slice(0, 33) + '...';
+        details.push(nd);
+      }
+    }
+    return { count: count, details: details };
+  }
+
+  function _countHE(rootNSP, recentDates) {
+    var count = 0, details = [];
+    for (var rid in rootNSP) {
+      var r = rootNSP[rid];
+      if (!r.progress) continue;
+      var lines = r.progress.split('\n');
+      for (var i = 0; i < lines.length; i++) {
+        var raw = lines[i];
+        if (raw.indexOf('[HE]') < 0) continue;
+        for (var dk in recentDates) {
+          if (raw.indexOf(dk) >= 0) {
+            count++;
+            var hn = raw.replace(/^[-–—*•\s]+/, '').replace(/\[HE\]/g, '').replace(/\*\*/g, '').trim();
+            if (hn.length > 45) hn = hn.slice(0, 43) + '...';
+            details.push(hn);
+            break;
+          }
+        }
+      }
+    }
+    return { count: count, details: details };
+  }
+
+  function _buildStickySummary(pushed, done, saved, newProjects, heCount, accepted, rejected) {
+    var parts = [];
+    if (pushed >= 3) parts.push('近3天火力全开，啃了 ' + pushed + ' 本书');
+    else if (pushed >= 1) parts.push('近3天啃书中，推进 ' + pushed + ' 项');
+    if (newProjects >= 1) parts.push('新开辟 ' + newProjects + ' 个方向');
+    if (done >= 2) parts.push('清掉 ' + done + ' 项待办');
+    else if (done === 1) parts.push('划掉 1 项待办');
+    var totalAccum = heCount + saved;
+    if (totalAccum >= 1) parts.push('积累 ' + totalAccum + ' 条');
+    // WZC: paper stats not applicable for student
+    if (parts.length === 0) return '最近像是按了暂停键。今天加倍。';
+    var summary = parts.join('，') + '。';
+    var total = pushed + done + saved + newProjects;
+    if (total >= 6) summary += ' 不算白过。';
+    else if (total >= 2) summary += ' 在轨道上。';
+    return summary;
+  }
+
+  function getStickyStats() {
+    var today = new Date();
+    var todayStr = today.getFullYear() + '-' + String(today.getMonth()+1).padStart(2,'0') + '-' + String(today.getDate()).padStart(2,'0');
+    var recentDates = _recentDateSet(3);
+    var rootNSP = (state.meta && state.meta.rootNSP) ? state.meta.rootNSP : {};
+
+    var pushed = _countPushed(rootNSP, recentDates);
+    var done = _countDone(recentDates);
+    var saved = _countSaved(recentDates);
+    var papers = _countPapers();
+    var newProjects = _countNewProjects(recentDates);
+    var he = _countHE(rootNSP, recentDates);
+
+    var summary = _buildStickySummary(pushed.count, done.count, saved.count, newProjects.count, he.count, papers.accepted, papers.rejected);
+
+    // WZC: split project counts by type for student-relevant metrics
+    var learningProjects = (state.projects || []).filter(function(p) { return p.type === 'learning'; });
+    var studyProjects = (state.projects || []).filter(function(p) { return p.type === 'study'; });
+    var learningCount = learningProjects.length;
+    var studyCount = studyProjects.length;
+    var learningDetails = learningProjects.map(function(p) { return p.name; });
+    var studyDetails = studyProjects.map(function(p) { return p.name; });
+
+    return {
+      pushed: pushed.count, done: done.count, saved: saved.count,
+      accepted: papers.accepted, rejected: papers.rejected,
+      papers: papers.papers, newProjects: newProjects.count, heCount: he.count,
+      learningCount: learningCount, studyCount: studyCount,
+      learningDetails: learningDetails, studyDetails: studyDetails,
+      summary: summary, date: todayStr,
+      pushedDetails: pushed.details, doneDetails: done.details,
+      savedDetails: he.details.concat(saved.details),
+      acceptedDetails: papers.acceptedDetails, rejectedDetails: papers.rejectedDetails,
+      papersDetails: papers.papersDetails, newDetails: newProjects.details, heDetails: he.details
+    };
+  }
+
+  function togglePanel(panelName) {
+    state.ui.activePanel = (state.ui.activePanel === panelName) ? null : panelName;
+  }
+
+  function findProject(id) {
+    for (var i = 0; i < state.projects.length; i++) {
+      if (state.projects[i].id === id) return state.projects[i];
+    }
+    return null;
+  }
+
+  function filterProjects(type) {
+    return state.projects.filter(function(p) {
+      return p.type === type;
+    });
+  }
+
+  return {
+    state: state,
+    saveDaily: saveDaily,
+    saveAccumulation: saveAccumulation,
+    saveKnowledge: saveKnowledge,
+    addTodo: addTodo,
+    toggleTodoDone: toggleTodoDone,
+    toggleTodayDone: toggleTodayDone,
+    addToTomorrow: addToTomorrow,
+    getTodayPlan: getTodayPlan,
+    addCapture: addCapture,
+    setFocus: setFocus,
+    setReview: setReview,
+    markReviewEdited: markReviewEdited,
+    getRecentReviews: getRecentReviews,
+    getRecentReviewsByType: getRecentReviewsByType,
+    isReviewPromoted: isReviewPromoted,
+    promoteReview: promoteReview,
+    unpromoteReview: unpromoteReview,
+    generateReview: generateReview,
+    snapshotProjects: snapshotProjects,
+    getStickyStats: getStickyStats,
+    promoteToAccumulation: promoteToAccumulation,
+    togglePanel: togglePanel,
+    findProject: findProject,
+    filterProjects: filterProjects
+  };
+})();
+
+</script>
+<script>
+/**
+ * Render project cards and zone sections.
+ * Dependencies: AppState (global)
+ */
+var RenderCards = (function() {
+  'use strict';
+
+  function getPaperStats(projectId) {
+    var alerts = (typeof STUDENT_DATA !== 'undefined' ? STUDENT_DATA.alerts : []) || [];
+    var stats = {accepted: 0, rejected: 0, total: 0};
+    for (var i = 0; i < alerts.length; i++) {
+      var a = alerts[i];
+      if (a.project === projectId) {
+        stats.total++;
+        if (a.statusType === 'accepted') stats.accepted++;
+        else if (a.statusType === 'rejected') stats.rejected++;
+      }
+    }
+    return stats;
+  }
+
+  function renderCard(project) {
+    // Name: extract short name + description from full name
+    var fullName = project.name || '';
+    var dash = fullName.indexOf(' — ');
+    var displayName = dash > 0 ? fullName.slice(0, dash).trim() : fullName;
+    displayName = displayName.replace(/^\d{8}_/, ''); // strip date prefix
+    var desc = dash > 0 ? fullName.slice(dash + 3).trim() : '';
+    // Shorten display name further: strip common prefixes
+    displayName = displayName.replace(/^(ME_|BS_|CW_|DN_|HJ_|JG_|KN_|TT_|XG_|XM_)/, '');
+    var nameShort = displayName.length > 20 ? displayName.slice(0, 18) + '...' : displayName;
+
+    var type = project.type || 'learning';
+    var status = project.blocked ? 'blocked' : (project.status || 'active');
+    var la = project.lastActive || '';
+    var dateMMDD = la ? la.slice(5, 10) : '';
+
+    // Latest progress: first meaningful line from lastProgress
+    var progress = '';
+    var lp = project.lastProgress || '';
+    var lpLines = lp.split('\n');
+    for (var li = 0; li < lpLines.length; li++) {
+      var sl = lpLines[li].replace(/^[-–—*•\s]+/, '').replace(/^#{1,3}\s*/, '').replace(/\*\*/g, '').trim();
+      if (sl && sl.length > 5 && sl.indexOf('KM 体系') < 0) { progress = sl; break; }
+    }
+    if (!progress) progress = project.statusDesc || project.stage || '';
+    var progressShort = progress.length > 48 ? progress.slice(0, 45) + '...' : progress;
+
+    var subcat = project.line || '';
+    var subcatClass = project.lineClass || '';
+
+    var statusLabel = status === 'blocked' ? '阻塞' : '进行中';
+    var statusClass = status === 'blocked' ? 'blocked' : 'active';
+    var cardClass = type === 'study' ? 'study' : 'learning';
+    if (status === 'blocked') cardClass += ' blocked-outer';
+
+    var html = '';
+    html += '<div class="project-card ' + cardClass + '" data-id="' + Util.esc(project.id) + '" onmouseenter="this.querySelector(\'.card-hover-panel\').style.display=\'block\'" onmouseleave="this.querySelector(\'.card-hover-panel\').style.display=\'none\'">';
+    html += '<div class="card-inner">';
+
+    html += '<div class="card-top">';
+    html += '<span class="card-name" title="' + Util.esc(fullName) + '">' + Util.esc(nameShort) + '</span>';
+    if (subcat) html += '<span class="card-subcat subcat-' + subcatClass + '">' + Util.esc(subcat) + '</span>';
+    html += '</div>';
+
+    html += '<div class="card-step" title="' + Util.esc(progress) + '">' + Util.esc(progressShort || '推进中') + '</div>';
+
+    // Chain: last 2 progress lines
+    var chainLines = [];
+    for (var cl = 0; cl < lpLines.length && chainLines.length < 2; cl++) {
+      var cln = lpLines[cl].replace(/^[-–—*•\s]+/, '').replace(/^#{1,3}\s*/, '').replace(/\*\*/g, '').trim();
+      if (cln && cln.length > 3 && cln.indexOf('KM 体系') < 0 && cln !== progress) chainLines.push(cln.slice(0, 14));
+    }
+    if (chainLines.length >= 1) {
+      html += '<div class=\"card-chain\"><div class=\"chain-label\">演化</div><div class=\"chain-nodes\">';
+      html += '<span class=\"chain-node current\">' + Util.esc(progressShort.slice(0, 14)) + '</span>';
+      for (var ni = 0; ni < chainLines.length; ni++) {
+        html += '<span class=\"chain-arrow\">→</span><span class=\"chain-node\">' + Util.esc(chainLines[ni]) + '</span>';
+      }
+      html += '</div></div>';
+    }
+
+    // Paper stats row
+    var pStats = getPaperStats(project.id);
+    if (pStats.total > 0) {
+      html += '<div class="card-stats">';
+      if (pStats.accepted > 0) html += '<span class="card-stat-item accepted">录用×' + pStats.accepted + '</span>';
+      if (pStats.rejected > 0) html += '<span class="card-stat-item rejected">待投稿×' + pStats.rejected + '</span>';
+      html += '</div>';
+    }
+
+    html += '<div class="card-bottom">';
+    html += '<span class="card-status-badge ' + statusClass + '">' + statusLabel + '</span>';
+    html += '<div class="card-meta">';
+    if (dateMMDD) html += '<span class="last-active">' + dateMMDD + '</span>';
+    html += '</div></div>';
+    html += '</div>';
+
+    // Hover panel
+    html += '<div class="card-hover-panel"><div class="card-hover-panel-inner">';
+    html += '<div class="hover-panel-title">' + Util.esc(fullName) + '</div>';
+    html += '<div class="hover-entries">';
+    html += '<div class="hover-entry">' + Util.esc(progress || '推进中') + '</div>';
+    for (var lj = 0; lj < Math.min(lpLines.length, 3); lj++) {
+      var hl = lpLines[lj].replace(/^[-–—*•\s]+/, '').replace(/^#{1,3}\s*/, '').replace(/\*\*/g, '').trim();
+      if (hl && hl !== progress && hl.length > 3) {
+        html += '<div class="hover-entry" style="font-size:0.68rem;color:var(--text-tertiary)">' + Util.esc(hl.slice(0, 80)) + '</div>';
+      }
+    }
+    html += '</div>';
+    html += '<div class="hover-promote">→ 积累</div>';
+    html += '</div></div>';
+
+    html += '</div>';
+    return html;
+  }
+  function renderZone(type, projects, dormantProjects, reviewHtml) {
+    var label = type === 'study' ? '研究' : '学习';
+    var dotClass = type === 'study' ? 'study' : 'learn';
+    var activeProjects = projects.filter(function(p) { return !p.blocked; });
+    var blockedProjects = projects.filter(function(p) { return p.blocked; });
+    var sorted = activeProjects.concat(blockedProjects);
+
+    var zoneId = 'zone-' + type;
+    var totalCount = sorted.length + (dormantProjects ? dormantProjects.length : 0);
+    var html = '';
+    html += '<div class="zone-header zone-toggle" data-zone="' + type + '">';
+    html += '<span class="zone-toggle-arrow collapsed">▸</span>';
+    html += '<div class="zone-label"><span class="z-dot ' + dotClass + '"></span>' + label + ' · ' + totalCount + ' 项</div>';
+    html += '</div>';
+    // Wrapper: contains review strip + card grid, toggled as one unit
+    html += '<div class="zone-body collapsed" id="' + zoneId + '-body">';
+    if (reviewHtml) html += reviewHtml;
+    html += '<div class="card-grid" id="' + zoneId + '-grid">';
+    for (var i = 0; i < sorted.length; i++) {
+      html += renderCard(sorted[i]);
+    }
+    if (dormantProjects && dormantProjects.length > 0) {
+      html += '<div class="dormant-section" style="grid-column:1/-1">';
+      html += '<div class="dormant-toggle" data-dormant="' + type + '">' + label + ' · 休眠 · ' + dormantProjects.length + ' 个</div>';
+      html += '<div class="dormant-grid">';
+      for (var j = 0; j < dormantProjects.length; j++) {
+        var dp = dormantProjects[j];
+        html += '<div class="dormant-card"><div class="dormant-card-inner">';
+        html += '<div class="dn">' + Util.esc(dp.name) + '</div>';
+        html += '<div class="dm">' + Util.esc(dp.lastActive || '') + '</div>';
+        html += '</div></div>';
+      }
+      html += '</div></div>';
+    }
+    html += '</div>';
+    html += '</div>';
+
+    return html;
+  }
+
+  return {
+    renderCard: renderCard,
+    renderZone: renderZone
+  };
+})();
+
+</script>
+<script>
+/**
+ * Render left-column daily loop — reuses right-side review-item CSS.
+ * Dependencies: AppState (global)
+ */
+var RenderDaily = (function() {
+  'use strict';
+
+  function renderFocus(focusIds) {
+    var projects = AppState.state.projects;
+    var chips = '';
+    for (var i = 0; i < focusIds.length; i++) {
+      var proj = AppState.findProject(focusIds[i]);
+      if (!proj) continue;
+      var dotClass = proj.type === 'study' ? 'res' : 'eng';
+      chips += '<span class="focus-chip" data-id="' + Util.esc(proj.id) + '">';
+      chips += '<span class="dot ' + dotClass + '"></span>';
+      chips += Util.esc(proj.name);
+      chips += '</span>';
+    }
+    if (!chips) chips = '<span style="font-size:0.72rem;color:var(--ink-faint);font-style:italic">点击右侧卡片设置聚焦</span>';
+    return '<div class="section"><div class="section-label">今日聚焦</div><div class="focus-chips">' + chips + '</div></div>';
+  }
+
+  function renderReview(daily) {
+    var yesterday = new Date();
+    yesterday.setDate(yesterday.getDate() - 1);
+    var yStr = yesterday.getFullYear() + '-' + String(yesterday.getMonth()+1).padStart(2,'0') + '-' + String(yesterday.getDate()).padStart(2,'0');
+
+    var items = '';
+    var lines = daily.reviewLines || [];
+    for (var i = 0; i < lines.length; i++) {
+      var l = lines[i];
+      var label = (l.label || '').replace('线','');
+      var d = l.detail.length > 44 ? l.detail.slice(0,42)+'...' : l.detail;
+      items += '<div class="review-item" title="' + Util.esc(l.title+'：'+l.detail) + '">'
+        + '<span class="review-date">' + Util.esc(label) + '</span>'
+        + '<span class="review-text"><strong>' + Util.esc(l.title) + '</strong>'
+        + (d ? ' <span class="review-detail">' + Util.esc(d) + '</span>' : '')
+        + '</span></div>';
+    }
+    if (!items) items = '<div class="review-item"><span class="review-text" style="color:var(--ink-faint);font-style:italic">暂无昨日记录</span></div>';
+
+    // Achievement summary with emotional value
+    var count = lines.length;
+    var emoji = '', tone = '';
+    if (count === 0)      { emoji = '🌱'; tone = '昨天像是暂停了一天，今天正是新开始。'; }
+    else if (count <= 2)  { emoji = '👍'; tone = '稳扎稳打，每一步都算数。'; }
+    else if (count <= 5)  { emoji = '✨'; tone = '收获满满的一天，干得漂亮！'; }
+    else if (count <= 8)  { emoji = '🔥'; tone = '昨天火力全开，势不可挡！'; }
+    else                  { emoji = '🏆'; tone = '史诗级的一天，值得铭记。'; }
+    var summary = '<div style="margin-top:10px;padding:8px 12px;background:rgba(129,201,149,.08);border-radius:4px;font-size:0.78rem;color:var(--text);line-height:1.6">'
+      + '<span style="font-size:1rem">' + emoji + '</span> '
+      + '<strong>' + count + '</strong> 项推进 — ' + tone
+      + '</div>';
+
+    return '<div class="section"><div class="section-label">昨日复盘 <span style="font-size:0.6rem;font-weight:400;color:var(--text-tertiary)">' + yStr + '</span></div>'
+      + '<div class="recent-reviews">' + items + summary + '</div></div>';
+  }
+
+  function renderTodayPlan() {
+    var todayPlan = AppState.getTodayPlan();
+    if (todayPlan.length === 0) return '';
+    var html = '<div class="section" style="background:rgba(168,122,74,0.06);padding:10px 14px;border-radius:var(--radius);border:1px dashed var(--brass);margin-bottom:18px"><div class="section-label" style="margin-bottom:8px">今日计划</div>';
+    for (var pi = 0; pi < todayPlan.length; pi++) {
+      html += '<div class="review-item">';
+      html += '<span class="review-date" style="color:var(--patina)">计划</span>';
+      html += '<span class="review-text" style="color:var(--text)">' + Util.esc(todayPlan[pi].text) + '</span>';
+      html += '</div>';
+    }
+    html += '</div>';
+    return html;
+  }
+
+  function renderTomorrowPlan() {
+    var tomorrow = new Date();
+    tomorrow.setDate(tomorrow.getDate() + 1);
+    var d = tomorrow.toISOString().slice(0,10);
+    var allPlan = [];
+    try { allPlan = JSON.parse(localStorage.getItem('wzc_tomorrow_plan') || '[]'); } catch(e) {}
+    var items = allPlan.filter(function(p) { return p.date === d; });
+    var html = '<div class="section"><div class="section-label">明日计划</div>';
+    if (items.length === 0) {
+      html += '<div class="review-item"><span class="review-text" style="color:var(--ink-faint);font-style:italic">点今日待办的 →明日 加入</span></div>';
+    }
+    for (var i = 0; i < items.length; i++) {
+      html += '<div class="review-item">';
+      html += '<span class="review-date" style="color:var(--copper)">明天</span>';
+      html += '<span class="review-text" style="color:var(--text-secondary)">' + Util.esc(items[i].text) + '</span>';
+      html += '<span class="plan-del" data-plan-idx="' + i + '" title="删除">x</span>';
+      html += '</div>';
+    }
+    html += '</div>';
+    return html;
+  }
+
+  function renderTodos(todos, todayLines) {
+    var html = '<div class="section"><div class="section-label">今日待办</div>';
+    var seen = {};
+    var todayDone = AppState.state.daily.todayDone || {};
+    for (var ti = 0; ti < todayLines.length; ti++) {
+      var tl = todayLines[ti];
+      var tKey = tl.key || (tl.title + '：' + tl.detail);
+      seen[tl.title] = true;
+      var ds = tl.detail.length > 30 ? tl.detail.slice(0,28)+'...' : tl.detail;
+      var isDone = todayDone[tKey];
+      var itemText = tl.title + (ds ? '：' + ds : '');
+      html += '<div class="todo-item todo-done-today" data-today-title="' + Util.esc(tKey) + '">';
+      html += '<span class="todo-check' + (isDone?' done':'') + '"></span>';
+      var srcLabel = (tl.label || '').replace('线','');
+      if (srcLabel) html += '<span class="review-date" style="min-width:auto;margin-right:4px">' + Util.esc(srcLabel) + '</span>';
+      html += '<span class="todo-text' + (isDone?' done':'') + '">';
+      html += Util.esc(tl.title);
+      if (ds) html += ' <span class="review-detail" style="font-size:0.64rem">' + Util.esc(ds) + '</span>';
+      html += '</span>';
+      html += '<span class="tomorrow-btn" data-plan-text="' + Util.esc(itemText) + '" title="加入明日计划">→明日</span>';
+      html += '</div>';
+    }
+    for (var i = 0; i < todos.length; i++) {
+      var t = todos[i];
+      if (seen[t.text]) continue;
+      var cls = (t.important ? ' todo-important' : '') + (t.recurring ? ' todo-recurring' : '');
+      html += '<div class="todo-item' + cls + '" data-todo-index="' + i + '">';
+      html += '<span class="todo-check' + (t.done?' done':'') + '"></span>';
+      html += '<span class="todo-text' + (t.done?' done':'') + '">' + Util.esc(t.text);
+      if (t.atMention) html += ' <span class="at-mention">@' + Util.esc(t.atMention) + '</span>';
+      html += '</span></div>';
+    }
+    html += '<div class="todo-add"><span class="todo-add-icon">+</span>&nbsp;输入待办...</div></div>';
+    return html;
+  }
+
+  function renderTodayOverview(daily) {
+    var todayLines = daily.todayLines || [];
+    var contCount = todayLines.length;
+
+    // Helper: clean markdown and truncate
+    function cleanText(t) {
+      return (t || '').replace(/\*\*/g, '').replace(/\[([^\]]+)\]\([^)]+\)/g, '$1').replace(/^[-–—*•\s]+/, '').replace(/---/g, '').trim();
+    }
+    function shortName(name) {
+      var dash = name.indexOf(' — ');
+      var n = dash > 0 ? name.slice(0, dash) : name;
+      return n.length > 22 ? n.slice(0,20)+'...' : n;
+    }
+
+    // Scan projects for deadlines and warnings
+    var alerts = [];
+    var projects = AppState.state.projects || [];
+    for (var i = 0; i < projects.length; i++) {
+      var p = projects[i];
+      // Check blocked detail
+      if (p.blocked && p.blockedDetail) {
+        var bd = cleanText(p.blockedDetail);
+        var urgent = bd.indexOf('DL') >= 0 || bd.indexOf('截止') >= 0 || bd.indexOf('deadline') >= 0 || bd.indexOf('ddl') >= 0 || bd.indexOf('due') >= 0;
+        if (bd) alerts.push({ text: shortName(p.name) + ': ' + bd.slice(0,50), urgent: urgent });
+      }
+      // Check next steps for deadlines
+      var ns = p.nextSteps || [];
+      for (var j = 0; j < ns.length; j++) {
+        var n = cleanText(ns[j]);
+        if (n.indexOf('DL') >= 0 || n.indexOf('截止') >= 0 || n.indexOf('deadline') >= 0 || n.indexOf('ddl') >= 0 || n.indexOf('due') >= 0) {
+          alerts.push({ text: shortName(p.name) + ': ' + n.slice(0,50), urgent: true });
+        }
+      }
+    }
+
+    // Root-level blocked
+    var rootNSP = AppState.state.meta.rootNSP || {};
+    for (var rid in rootNSP) {
+      var r = rootNSP[rid];
+      if (r.blocked && r.nextSteps) {
+        for (var k = 0; k < r.nextSteps.length; k++) {
+          var rn = r.nextSteps[k];
+          if (rn.indexOf('DL') >= 0 || rn.indexOf('截止') >= 0 || rn.indexOf('deadline') >= 0) {
+            alerts.push({ text: r.label + '区: ' + rn.slice(0,60), urgent: true });
+          }
+        }
+      }
+    }
+
+    // Dedup alerts
+    var seen = {};
+    var uniqueAlerts = [];
+    for (var a = 0; a < alerts.length; a++) {
+      if (!seen[alerts[a].text]) { seen[alerts[a].text] = true; uniqueAlerts.push(alerts[a]); }
+    }
+
+    var html = '<div class="section"><div class="section-label">今日概况</div>';
+
+    // Continuing tasks row
+    var contEmoji = contCount >= 4 ? '🔥' : (contCount >= 2 ? '✨' : (contCount >= 1 ? '📌' : '🌱'));
+    html += '<div style="display:flex;align-items:center;gap:10px;padding:6px 0;font-size:0.78rem">';
+    html += '<span style="font-size:1rem">' + contEmoji + '</span>';
+    html += '<span style="color:var(--text)">延续昨日 <strong>' + contCount + '</strong> 项任务</span>';
+    if (contCount === 0) html += '<span style="color:var(--text-tertiary);font-size:0.7rem">— 今日新启程</span>';
+    html += '</div>';
+
+    // Alerts
+    if (uniqueAlerts.length > 0) {
+      var urgentAlerts = uniqueAlerts.filter(function(a){ return a.urgent; });
+      var normalAlerts = uniqueAlerts.filter(function(a){ return !a.urgent; });
+
+      if (urgentAlerts.length > 0) {
+        html += '<div style="margin-top:6px;padding:6px 10px;background:rgba(242,139,130,.1);border-left:3px solid var(--rust);border-radius:3px;font-size:0.7rem;color:var(--text);line-height:1.6">';
+        html += '<span style="color:var(--rust);font-weight:600">⚠ 注意</span> ';
+        for (var u = 0; u < Math.min(urgentAlerts.length, 3); u++) {
+          html += '<div>' + Util.esc(urgentAlerts[u].text) + '</div>';
+        }
+        html += '</div>';
+      }
+      if (normalAlerts.length > 0) {
+        html += '<div style="margin-top:4px;padding:5px 10px;font-size:0.68rem;color:var(--text-tertiary);line-height:1.5">';
+        for (var nu = 0; nu < Math.min(normalAlerts.length, 2); nu++) {
+          html += '<div>· ' + Util.esc(normalAlerts[nu].text) + '</div>';
+        }
+        html += '</div>';
+      }
+    }
+
+    html += '</div>';
+    return html;
+  }
+
+  function renderCaptures(captures) {
+    var items = '';
+    for (var i = captures.length - 1; i >= Math.max(0, captures.length - 3); i--) {
+      items += '<div class="capture-item"><span>' + Util.esc(captures[i].text) + '</span></div>';
+    }
+    return '<div class="section"><div class="section-label">随手记</div>'
+      + '<input class="capture-input" placeholder="想到就记..." id="capture-input">'
+      + items + '</div>';
+  }
+
+  function renderDailyLoop(daily) {
+    return renderReview(daily)
+      + renderTodayOverview(daily)
+      + renderTodos(daily.todos, daily.todayLines || [])
+      + renderTomorrowPlan()
+      + renderCaptures(daily.captures);
+  }
+
+  function getGreeting() {
+    var now = new Date();
+    var h = now.getHours();
+    var m = now.getMonth() + 1;
+    var d = now.getDate();
+    // Special dates (lunar calendar approximated)
+    var specials = {
+      '1-1': '元旦快乐',
+      '5-1': '劳动节快乐',
+      '10-1': '国庆快乐',
+      '6-1': '儿童节快乐',
+      '12-25': '圣诞快乐',
+    };
+    // Approximate 端午 (solar: around June)
+    if (m === 6 && d >= 15 && d <= 25) return '端午安康 😊';
+    // Approximate 中秋 (solar: around Sep-Oct)
+    if (m === 10 && d >= 1 && d <= 10) return '中秋快乐 🌕';
+    // Spring Festival (approx late Jan to mid Feb)
+    if ((m === 1 && d >= 20) || (m === 2 && d <= 15)) return '新春快乐 🧧';
+    var key = m + '-' + d;
+    if (specials[key]) return specials[key];
+    if (h < 10) return '早安 🌅';
+    if (h < 14) return '午安 🌞';
+    if (h < 19) return '下午好 🌿';
+    return '晚上好 🌙';
+  }
+
+  window._togglePT = function(el) {
+    var p = el.nextElementSibling;
+    p.style.display = p.style.display === 'none' ? 'block' : 'none';
+  };
+  function renderPrivateTracker() {
+    // Data format: [{d:"2026-06-19", t:"来"}]
+    var data = [];
+    try { data = JSON.parse(localStorage.getItem('wzc_cycle') || '[]'); } catch(e) {}
+    // Migrate old string-only format
+    if (data.length > 0 && typeof data[0] === 'string') {
+      data = data.map(function(s) { return {d: s, t: ''}; });
+      localStorage.setItem('wzc_cycle', JSON.stringify(data));
+    }
+    var today = new Date().toISOString().slice(0, 10);
+    var todayEntry = null;
+    for (var i = 0; i < data.length; i++) {
+      if (data[i].d === today) { todayEntry = data[i]; break; }
+    }
+    var recent = data.filter(function(e) { return e.d >= '2026-01-01'; }).sort(function(a,b){ return a.d < b.d ? 1 : -1; }).slice(0, 8);
+
+    var icon = todayEntry ? (todayEntry.t === '来' ? '🔴' : '🟠') : '⚫';
+    var html = '<div class="private-tracker">';
+    html += '<span class="pt-toggle" onclick="_togglePT(this)">' + icon + '</span>';
+    html += '<div class="pt-panel" style="display:none">';
+    html += '<div class="pt-title">🌸 周期</div>';
+
+    // Quick tag buttons
+    html += '<div class="pt-tags">';
+    html += '<span class="pt-tag" onclick="_recordTag(\'来\')">🩸 来了</span>';
+    html += '<span class="pt-tag" onclick="_recordTag(\'结束\')">✅ 结束</span>';
+    html += '<span class="pt-tag" onclick="_recordTag(\'不适\')">😣 不适</span>';
+    html += '<span class="pt-tag" onclick="_recordTag(\'\')">📅 仅记</span>';
+    html += '</div>';
+
+    // Last period info
+    var lastCome = null;
+    for (var k = 0; k < data.length; k++) {
+      if (data[k].t === '来' && data[k].d <= today) {
+        if (!lastCome || data[k].d > lastCome.d) lastCome = {d: data[k].d};
+      }
+    }
+    var lastInfo = '';
+    if (lastCome) {
+      var daysAgo = Math.floor((new Date() - new Date(lastCome.d + 'T00:00:00')) / 86400000);
+      lastInfo = '上次 ' + lastCome.d.replace(/-/g, '.') + ' · ' + daysAgo + '天前';
+    }
+
+    // Today status
+    html += '<div class="pt-today">';
+    if (todayEntry) {
+      html += '今天 · <span class="pt-today-tag">' + Util.esc(todayEntry.t || '已记录') + '</span>';
+    } else {
+      html += '<span class="pt-empty">今天未记录</span>';
+    }
+    html += '</div>';
+    if (lastInfo) {
+      html += '<div class="pt-last">' + lastInfo + '</div>';
+    }
+
+    // Recent list
+    html += '<div class="pt-list">';
+    if (recent.length === 0) {
+      html += '<span class="pt-empty">暂无记录</span>';
+    } else {
+      for (var j = 0; j < recent.length; j++) {
+        var dd = recent[j].d.replace(/-/g, '.');
+        var tag = recent[j].t || '';
+        var tagCls = tag === '来' ? ' pt-tag-come' : (tag === '结束' ? ' pt-tag-end' : (tag === '不适' ? ' pt-tag-pain' : ''));
+        html += '<span class="pt-date' + tagCls + '">' + dd + (tag ? ' ' + tag : '') + '</span>';
+      }
+    }
+    html += '</div>';
+
+    html += '<div class="pt-note">仅存本机，他人不可见</div>';
+    html += '</div></div>';
+    return html;
+  }
+
+  window._recordTag = function(tag) {
+    var d = new Date().toISOString().slice(0,10);
+    var a = JSON.parse(localStorage.getItem('wzc_cycle') || '[]');
+    // Migrate old format
+    if (a.length > 0 && typeof a[0] === 'string') {
+      a = a.map(function(s) { return {d: s, t: ''}; });
+    }
+    // Replace or insert today's record
+    var found = false;
+    for (var i = 0; i < a.length; i++) {
+      if (a[i].d === d) { a[i].t = tag; found = true; break; }
+    }
+    if (!found) a.push({d: d, t: tag});
+    localStorage.setItem('wzc_cycle', JSON.stringify(a));
+    location.reload();
+  };
+
+  function renderStickyNote(stats) {
+    if (!stats) stats = AppState.getStickyStats();
+    var mmdd = stats.date ? stats.date.slice(5) : '';
+
+    function metric(num, label, details, colorClass) {
+      var cls = num === 0 ? ' zero' : (colorClass ? ' ' + colorClass : '');
+      var tip = '';
+      if (details && details.length) {
+        tip = ' title="' + Util.esc(details.join('\n')) + '"';
+      }
+      return '<div class="sticky-metric"' + tip + '><span class="sticky-metric-num' + cls + '">' + num + '</span><span class="sticky-metric-label">' + Util.esc(label) + '</span></div>';
+    }
+
+    return '<div class="sticky-wrap">'
+      + '<span class="sticky-tape l"></span><span class="sticky-tape r"></span>'
+      + '<div class="sticky-note">'
+      + '<div class="sticky-date-stamp"><span class="stamp-mmdd">' + Util.esc(mmdd) + '</span></div>'
+      + '<div class="sticky-greeting">' + getGreeting() + '</div>'
+      + '<svg class="sticky-ink-line" viewBox="0 0 800 12" preserveAspectRatio="none" aria-hidden="true">'
+      + '<path d="M0,5 Q60,4.5 120,5.5 Q200,6 280,4 Q360,3 440,5 Q520,6.5 600,4.5 Q680,3 760,5.5 Q790,6 800,5" stroke="#a84838" stroke-width="1.2" fill="none" filter="url(#brush-ink)" stroke-linecap="round" opacity="0.55"/>'
+      + '<path d="M0,6.5 Q80,6 160,7 Q250,8 340,6 Q420,5 500,7 Q580,8 660,6 Q740,5 800,6.5" stroke="#a84838" stroke-width="0.5" fill="none" filter="url(#brush-ink)" stroke-linecap="round" opacity="0.25"/>'
+      + '</svg>'
+      + '<div class="sticky-body">'
+      + '<div class="sticky-metrics">'
+      + metric(stats.pushed, '啃书中', stats.pushedDetails)
+      + '<span class="sticky-divider"></span>'
+      + metric(stats.newProjects, '新开辟', stats.newDetails)
+      + '<span class="sticky-divider"></span>'
+      + metric(stats.learningCount, '学习', stats.learningDetails, 'accent-blue')
+      + '<span class="sticky-divider"></span>'
+      + metric(stats.studyCount, '项目', stats.studyDetails, 'accent-green')
+      + '<span class="sticky-divider"></span>'
+      + metric(stats.saved + stats.heCount, '积累', stats.savedDetails, 'accent-light-green')
+      + '</div>'
+      + '<div class="sticky-summary">' + Util.esc(stats.summary) + '</div>'
+      + renderPrivateTracker()
+      + '</div></div>'
+      + '<svg class="sticky-tear" viewBox="0 0 800 12" preserveAspectRatio="none" aria-hidden="true">'
+      + '<path d="M0,0 L25,5 L58,1 L95,5 L130,0 L168,6 L205,2 L242,5 L280,0 L315,4 L352,1 L388,6 L425,2 L460,5 L498,0 L532,5 L568,1 L605,5 L642,0 L675,6 L712,2 L748,4 L785,0 L800,2 L800,12 L0,12 Z"/></svg>'
+      + '</div>';
+  }
+
+  return { renderTodayPlan:renderTodayPlan, renderTomorrowPlan:renderTomorrowPlan, renderFocus:renderFocus, renderReview:renderReview, renderTodayOverview:renderTodayOverview, renderTodos:renderTodos, renderCaptures:renderCaptures, renderDailyLoop:renderDailyLoop, renderStickyNote:renderStickyNote };
+})();
+
+</script>
+<script>
+/**
+ * Render floating panels: knowledge base (知识/积累 tabs) and student papers.
+ * Dependencies: AppState (global)
+ */
+var RenderPanels = (function() {
+  'use strict';
+
+  function renderKnowledgeTab(entries) {
+    var rows = '';
+    for (var i = 0; i < entries.length; i++) {
+      var e = entries[i];
+      rows += '<div class="kb-row">';
+      rows += '<span class="kb-src ' + Util.esc(e.source || 'web') + '">' + Util.esc(e.source || '') + '</span>';
+      rows += '<div class="kb-title">' + Util.esc(e.title || '') + '</div>';
+      rows += '<div class="kb-meta">' + Util.esc(e.meta || '') + '</div>';
+      rows += '</div>';
+    }
+    if (!rows) {
+      rows = '<div style="font-size:0.76rem;color:var(--text-tertiary);padding:12px 0">暂无知识条目</div>';
+    }
+    return '<div class="right-col-view active" id="rk">' + rows + '</div>';
+  }
+
+  function renderAccumulationTab(accumulation) {
+    var items = '';
+    for (var i = 0; i < accumulation.length; i++) {
+      var a = accumulation[i];
+      var text = a.detail || a.name || '';
+      text = text.replace(/^[【\[]HE[】\]]\s*/, ''); // strip old/new HE prefix
+      // Try structured parse: summary | → files | 根因：reason
+      var parts = text.split(' | ');
+      var summary = parts[0] || text;
+      var files = '', root = '';
+      for (var pi = 1; pi < parts.length; pi++) {
+        var p = parts[pi];
+        if (p.indexOf('→') === 0) files = p;
+        else if (p.indexOf('根因') === 0) root = p;
+        else summary += ' | ' + p; // non-matching parts stay in summary
+      }
+      items += '<div class="vault-item" style="padding:10px 0;border-bottom:1px solid var(--border)">';
+      items += '<div class="vi-date">' + Util.esc(a.date) + '</div>';
+      if (a.project) items += '<span style="font-size:0.6rem;color:var(--copper);font-family:var(--font-mono)">' + Util.esc(a.project) + '</span> ';
+      items += '<span style="font-size:0.78rem;color:var(--text);font-weight:500;line-height:1.5">' + Util.esc(summary) + '</span>';
+      if (files) items += '<br><span style="font-size:0.64rem;color:var(--copper);font-family:var(--font-mono)">' + Util.esc(files) + '</span>';
+      if (root) items += '<br><span style="font-size:0.64rem;color:var(--text-tertiary)">' + Util.esc(root) + '</span>';
+      items += '</div>';
+    }
+    if (!items) {
+      items = '<div style="font-size:0.76rem;color:var(--text-tertiary);padding:12px 0">暂无积累条目</div>';
+    }
+    return '<div class="right-col-view" id="rv">'
+      + '<div class="vault-section-label">HE 进化</div>' + items
+      + '</div>';
+  }
+
+  function renderRightCol(state) {
+    return renderKnowledgeTab(state.knowledgeEntries)
+      + renderAccumulationTab(state.accumulation);
+  }
+
+  function renderStudentPanel() { return ''; }
+
+  return {
+    renderRightCol: renderRightCol,
+    renderStudentPanel: renderStudentPanel
+  };
+})();
+
+</script>
+<script>
+/**
+ * Render topbar and recent review strips.
+ * Dependencies: AppState (global)
+ */
+var RenderTopbar = (function() {
+  'use strict';
+
+  var DAYS = ['星期日', '星期一', '星期二', '星期三', '星期四', '星期五', '星期六'];
+
+  var JOKES = [
+    "数学系学生最怕什么？怕「这是显然的」后面接一句「请证明」",
+    "为什么数学家的狗叫「柯西」？因为它在任何闭区间上都有界",
+    "ε 对 δ 说：「没有我，你什么都不是。」δ 回：「但没有我，你永远只是个想法。」",
+    "世界上有10种人：懂二进制的和不懂二进制的",
+    "一个数学家走进酒吧，酒保问：「几位？」数学家答：「ε > 0」",
+    "为什么 π 总是被人嘲笑？因为它无穷无尽地讲同一个故事",
+    "数学老师：「假设 x 是未知数。」学生：「那它为什么不直接告诉我们？」",
+    "一天，sin 和 cos 去散步。sin 对 cos 说：「你走稳点，别老正交。」",
+    "0 对 8 说：「你系什么腰带，显摆你腰细？」",
+    "为什么数学书总是忧郁的？因为里面充满了问题",
+    "傅里叶说：「任何信号都能分解成正弦波。」语音刚落，方波在角落里默默地哭了",
+    "学生问：「老师，微积分有什么用？」老师说：「你不会想知道，但期末会考。」",
+    "为什么数学家不喜欢海滩？因为沙滩上到处都是 tan",
+    "拓扑学家无法区分甜甜圈和咖啡杯——所以他对早餐和下午茶都很困惑",
+    "数学归纳法的第一步：证明 n=1 成立。第二步：假设 n=k 成立，证明 n=k+1。第三步：祈祷阅卷老师心情好",
+    "两个随机变量走在路上，突然一个说：「你听见了吗？」另一个说：「没有，但我们之间肯定存在某种关联。」",
+    "为什么数学家喜欢森林？因为那里充满了自然对数",
+    "老师：「什么是向量？」学生：「就是有方向的量。」老师：「那什么是张量？」学生：「就是……有方向的……慌张的量？」",
+    "∫ e^x dx = e^x + C。有人问：「为什么+C？」答：「因为数学老师也需要安全感。」",
+    "为什么 7 吃了 9？因为 7 8 9（seven ate nine）",
+    "数学系和非数学系的区别：非数学系看到「1+1=2」就信了，数学系先要定义 1 和 + 和 = 和 2",
+    "分析学者去世后，他的墓碑上写着：「此处收敛于 0」",
+    "代数拓扑课上，教授说：「这是一个环。」学生问：「什么环？」教授说：「是个甜甜圈环。」学生：「那它和咖啡杯什么关系？」教授叹了口气",
+    "为什么数学证明总是以证毕结束？因为写证明的人也需要给自己一个交代",
+    "拉格朗日对拉普拉斯说：「没有我，你的方程什么都不是。」拉普拉斯回：「但有了我，它统治了世界。」",
+    "女生问数学系男友：「你爱我吗？」男友：「根据我的计算，概率约为 97.3%，误差范围 ±2.7%。」",
+    "为什么 2 是唯一的偶质数？因为它很特别——像数学系学生一样，独来独往",
+    "老师在黑板上写了 ε < 0 然后说：「假设我给这个不等式两边加一个负数...」学生：「老师，你已经在负数上了。」",
+    "为什么高斯那么聪明？因为他在三岁的时候就纠正了他父亲的算术——而大部分人三岁连自己的年龄都搞不清",
+    "数学家的婚礼誓词：「你是我人生中唯一的非平凡解。」",
+    "Q：数学系学生如何表白？A：「你是我的不动点，我绕你转了一圈又回到你身边。」",
+    "切比雪夫不等式说：不管分布长什么样子，至少有 75% 的数据不会跑太远——就像数学系学生，不管多摆烂，至少不会太离谱",
+    "群论课上，教授：「一个群是一个集合配上一个运算。」学生：「那集合能不能自己运算？」教授：「不行，必须有运算陪它。」学生：「所以群是集合的监护人？」",
+    "为什么数学系宿舍的灯一直亮着？因为他们还在想「这个证明还能不能更优雅」",
+    "学生：「老师，我的人生就是个发散级数。」老师：「别担心，记得加个切萨罗和。」",
+    "为什么欧拉公式 e^(iπ)+1=0 被称为最优美的公式？因为它把五个最重要的常数塞进了一行，比任何情诗都精炼",
+    "数学竞赛最后一道题：证明你是一个正常人。考生写下：「假设我不是正常人，则我无法参加数学竞赛，矛盾。故我是正常人。QED」",
+    "圆对椭圆说：「你看起来有点偏执。」椭圆说：「没办法，我有两个焦点。」",
+    "集合论课上，教授说：「空集是任何集合的子集。」学生举手：「那空集是你的子集吗？」教授：「是的。」学生：「你脑子里果然什么都没有。」",
+    "数学教授最怕听到的问题：「这在现实生活中有什么用？」",
+    "为什么数学家坚持用铅笔？因为他们经常犯错，而且吵架最厉害的同行评审也擦不掉铅笔字",
+    "Δx 和 dx 在讨论人生。Δx：「我是一个有限的、普通的变化量。」dx：「而我是一个无限小的、理想化的梦想。」Δx：「可老师总说你更精确。」dx：「那只是极限的幻象。」",
+    "一个统计学家去打猎，第一次开枪偏左一米，第二次偏右一米。他高兴地说：「平均来说，我打中目标了！」",
+    "为什么鸡要过马路？数学家：答案是显然的，留给读者自行证明",
+    "老师：「什么是函数？」学生：「就是把一个数变成另一个数的东西。」老师：「那 f(x)=x 呢？」学生：「那是佛系函数，什么都不想变。」",
+    "为什么陈省身的名字在数学界如此响亮？因为任何一个学微分几何的人都要念他的名字至少一千遍",
+    "矩阵 A 对矩阵 B 说：「我们是可交换的吗？」B 回答：「那得看我们是不是同时对角化。」A：「你太苛刻了。」",
+    "高代考试最后一题：「求这个 6×6 矩阵的特征值。」考生看了 40 分钟，写到：「特征值分别为...」然后交卷。批卷老师发现他只写了这一行——但答案是 6 个不同的希腊字母",
+    "为什么数学家把「∞」叫做无穷？因为没有一个数能比它更摆烂",
+    "微积分和线性代数的区别：微积分教你如何处理变化，线性代数教你如何处理高维——可惜两者都没教你怎么处理 deadline",
+    "为什么 1 不是质数？因为如果它是，那 60=2^2×3×5 就可以写成 1^∞×2^2×3×5，整个数论就崩溃了。所以 1 为了全人类牺牲了自己的质数身份",
+    "逻辑课上，教授：「如果 A→B 为真，且 A 为真，则 B 为真。」学生：「如果天下雨则地湿，地没湿，能推出什么？」教授：「不能推出天没下雨——可能是有人擦了地。」学生：「所以数学和拖把有关？」",
+    "\"这个证明留给读者\"——数学史上最大的甩锅艺术",
+    "为什么无理数叫无理？因为毕达哥拉斯学派发现 √2 时觉得它太不讲理了，直接把人扔海里了",
+    "素数对合数说：「你太容易被分解了。」合数回：「那是因为我经验丰富。」",
+    "柏拉图学院门口写着：「不懂几何者不得入内。」康德看了说：「那我加个判断——不懂先天综合判断者不得入内。」学院守门人：「你是谁？门口排队。」",
+    "解析几何考试，题目：「求椭圆的焦点。」某考生写：「焦点在老师脸上，因为老师在盯着我看。」扣 3 分",
+    "为什么数学家喜欢用黑板而不是白板？因为黑板上写粉笔字的声音可以掩盖他们叹气的声音",
+    "向量微积分课上：「旋度为零的场叫无旋场。」学生：「那人生有旋度吗？」教授：「有，而且旋度非常大。」",
+    "为什么阿贝尔在挪威那么孤独？因为同时代的人没有一个能读懂他的论文——他发明群论的时候，其他人还在解二次方程",
+    "什么是计算机科学的莫比乌斯环？一个只有一面的数据结构，你的 bug 和 feature 在同一侧",
+    "数学系学生的理想型：收敛的、可导的、有界的",
+    "老师：「请举一个不可数集的例子。」学生：「我书桌上的草稿纸。」",
+    "期末复习时，分析学的极限是通宵，代数群的作用是陪伴，概率论告诉我挂科的概率不为零",
+    "为什么费马大定理等了 350 年才被证明？因为费马在书页边上写了「我有一个绝妙的证明，但这里空间不够」——数学史上最大的吊胃口",
+    "数学女生的情书：「你就像 lim (1+1/n)^n，在我最好的年华趋近永恒。」",
+    "考试时看到「请简述 Riemann 猜想的证明思路」，内心：如果我会，我还会坐在这里？",
+    "为什么数学系的新年愿望比别人的容易实现？因为他们把目标设成 ε 就行了",
+    "线代课上，教授：「秩就是矩阵的灵魂。」后排传来声音：「那零矩阵就是行尸走肉？」",
+    "一个球迷问数学系朋友：「你怎么不看球？」数学系：「我在看，只是我看的是球面的拓扑性质。」",
+    "为什么陈景润的早餐总是冷馒头？因为他在 1+2 问题上花了太多时间，馒头等不了",
+    "微分方程课上：「这是一个齐次方程。」学生：「那有非齐次的人生吗？」教授：「有，外加通解的人和特解的人。」",
+    "几何学家、分析学家和代数学家一起去旅行。几何学家画了一张地图，分析学家计算了最短路径，代数学家说：「假设我们有一个解...」",
+    "为什么三角形的内角和永远是 180°？因为它一生都活在平面里，没想过要出门看看非欧几何",
+    "期末考场上，监考老师说：「可以开始答题了。」我翻到第一题，上面写着：「请证明 P≠NP。」我默默合上卷子",
+    "在数学自习室，有人写了满满一黑板公式，有人只用一行就证完了。前者是研究生，后者是教授",
+    "分析学告诉我们：任何连续函数在闭区间上一致连续。人生告诉我们：任何快乐在考试周内一致收敛为零",
+    "为什么数学系学生约会总是迟到？因为他们高估了收敛速度",
+    "老师说：「复变函数很优美。」学生翻开书看到第一页的柯西积分公式，默默说了句：「美是美，但我配不上它」",
+    "集合论的罗素悖论：村口理发师给所有不自己理发的人理发。那他给自己理发吗？这个理发师的胡子大概有 120 年没刮了",
+    "拉格朗日中值定理的本质：你在高速上超速之前，一定有一个时刻你的瞬时速度等于平均速度——然而交警不需要懂这个，他们有测速仪",
+    "为什么偏微分方程叫偏？因为它总是只考虑一个方向，对其他方向有偏见",
+    "数学系学生的噩梦：梦到自己在考试，醒来发现真的在考试",
+    "有没有比∞更大的数？有，叫「你妈的脾气」",
+    "为什么 √-1 叫虚数？因为它太理想了，现实中根本找不到——像极了大一的理想和四年后的现实",
+    "老师说：「这个证明很简单。」全班倒吸一口凉气——这是数学系最恐怖的一句话",
+    "洛必达法则告诉我们：如果遇到 0/0 型极限，不要慌，分别求导再试——类比人生就是：如果两边都到谷底，那就各自突围",
+    "什么是抽象代数？就是当你终于把群搞懂了，有人告诉你那个叫半群，真正的群还有更多条件",
+    "为什么数学家的论文那么短？因为「显然」两个字省了八页证明",
+    "期末考试：200 分满分。学神考了 100 分，我考了 60 分。老师说平均分 80，大家考得不错——这就是统计学的魅力",
+    "张量是什么？一位同学答：「是一个按照某种规则变换的数组。」老师：「很好。那你理解了吗？」同学：「没有，但我背下来了。」",
+    "数学家聚会时点菜：服务员问几个人？数学家说：「应该小于等于 10。」服务员：「具体几个？」数学家：「这是一个开放问题。」",
+    "为什么数学家不赌博？因为他们知道大数定律——长期来看，永远赌场赢",
+    "非欧几何诞生前，所有人都觉得平行公理是天经地义。高斯在 15 岁时就想到了另一种可能，但他不敢发表——「怕被群嘲」。今天这叫冒名顶替综合征",
+    "期末考前一晚，我在自习室写泰勒展开，写到第十项时突然意识到——我的人生也在以考试为中心展开，而且余项趋向无穷",
+    "代数系统的最低要求是封闭性。学生：「老师，我怎么知道我的人生是不是封闭的？」老师：「看看你的社交圈就知道了。」",
+    "柯西列的定义：只要 n,m 足够大，|a_n - a_m| 就可以任意小。这就是两个学渣临近毕业时的差距——殊途同归",
+    "数学系学生的凡尔赛：「今天只证了一个引理。」实际工作量：读了 3 篇论文，写了 5 页草稿，喝了 4 杯咖啡",
+    "为什么数论被称为纯数学？因为它完全不在乎有没有实际应用——直到 RSA 加密出现，数论学家终于从地下室被请到了顶楼",
+    "数学定理的名字往往不是发现者的名字。这叫做「命名守恒定律」"
+  ];
+
+  var jokeIdx = -1;
+  function dailyJoke() {
+    if (jokeIdx < 0) {
+      var d = new Date();
+      jokeIdx = (d.getFullYear() * 10000 + (d.getMonth()+1) * 100 + d.getDate()) % JOKES.length;
+    }
+    return JOKES[jokeIdx];
+  }
+  function nextJoke() {
+    jokeIdx = (jokeIdx + 1) % JOKES.length;
+    return JOKES[jokeIdx];
+  }
+
+  function renderTopbar(dateStr, studentCount) {
+    var d = new Date(dateStr);
+    var dayName = DAYS[d.getDay()];
+    var dateDisplay = d.getFullYear() + '年' + (d.getMonth() + 1) + '月' + d.getDate() + '日';
+    var scanDate = (typeof PROJECT_DATA !== 'undefined' && PROJECT_DATA.generated) ? PROJECT_DATA.generated.slice(0, 10) : '';
+    var staleHtml = '';
+    if (scanDate) {
+      var scanDay = new Date(scanDate);
+      var now = new Date();
+      if ((now - scanDay) / 86400000 > 1) {
+        staleHtml = ' <span style="font-size:0.6rem;background:var(--rust);color:#fff;padding:2px 6px;border-radius:3px;cursor:pointer" title="数据已过期，请运行 python scan.py">⚠ ' + scanDate + '</span>';
+      }
+    }
+
+    return '<div class="topbar-left"><span class="topbar-day">' + dayName + '</span>'
+      + '<span class="topbar-date">' + dateDisplay + staleHtml + '</span></div>'
+      + '<div class="quote-slip" id="dailyQuote" title="点击换一条"><span class="quote-slip-text">' + Util.esc(dailyJoke()) + '</span><span class="quote-slip-next">↻</span></div>'
+      + '<div class="topbar-right">'
+      + '<div class="asset-links"><a class="asset-link" href="file:///D:/00_project/20260517_CodeEngineering/20260601_ME_YooYoo/yy20/index.html" target="_blank">悠悠20</a><a class="asset-link" href="file:///D:/00_project/20260517_CodeEngineering/20260603_ME_MyCapabilityHub/output/exports/全集版/slide-01.html" target="_blank">能力中枢</a><a class="asset-link" href="file:///D:/00_project/20260517_CodeEngineering/20260609_ME_MyResume/output/resume.html" target="_blank">简历</a></div>'
+      + '<span class="topbar-btn" id="btnStudent">项目' + (studentCount > 0 ? '<sup style="font-size:0.55rem;background:var(--rust);color:#fff;padding:1px 4px;border-radius:7px;margin-left:3px;position:relative;top:-6px">' + studentCount + '</sup>' : '') + '</span>'
+      + '<span class="topbar-btn" id="btnKB">知识库</span>'
+      + '</div>'
+      + '<svg class="top-brush" viewBox="0 0 1600 10" preserveAspectRatio="none" aria-hidden="true">'
+      + '<path d="M0,6 Q200,4.5 500,4 Q800,4.5 1100,5 Q1400,5.5 1600,6" stroke="#a84838" stroke-width="1.5" fill="none" filter="url(#brush-ink)" stroke-linecap="round" opacity="0.55"/>'
+      + '</svg>';
+  }
+
+  function renderRecentReviews(reviews, label, type) {
+    if (!reviews) reviews = [];
+    label = label || '近三日回顾';
+    type = type || 'study';
+    var html = '<div class="recent-reviews ' + type + '-strip">';
+    var maxShow = 5;
+    var moreId = 'rm-' + Util.esc(label.replace(/[^a-zA-Z一-鿿]/g,''));
+    html += '<div class="recent-reviews-label">' + Util.esc(label) + '</div>';
+
+    if (reviews.length === 0) {
+      html += '<div style="color:var(--ink-faint);font-style:italic;font-size:0.72rem">运行 scan.py 刷新数据</div>';
+    }
+
+    for (var i = 0; i < reviews.length; i++) {
+      if (i === maxShow) {
+        html += '<div class="review-more-hidden" id="' + moreId + '">';
+      }
+      var r = reviews[i];
+      var rawText = r.done || '';
+      var lines = rawText.split('\n');
+      for (var j = 0; j < lines.length; j++) {
+        var line = lines[j].replace(/^[-–—*•\s]+/, '').trim();
+        if (!line) continue;
+        if (r.label && r.label.indexOf('工程') >= 0 && line.indexOf('**') < 0) continue;
+
+        var dateMatch = line.match(/[（(](\d{4}-\d{2}-\d{2})[）)]/);
+        var dateLabel = dateMatch ? dateMatch[1].slice(5) : '';
+        if (dateMatch) line = line.replace(dateMatch[0], '').trim();
+        if (!dateLabel) {
+          var fb = new Date(r.date);
+          dateLabel = String(fb.getMonth() + 1).padStart(2, '0') + '-' + String(fb.getDate()).padStart(2, '0');
+        }
+
+        var colonIdx = line.search(/[：:]/);
+        var rawTitle = colonIdx >= 0 ? line.slice(0, colonIdx) : line;
+        var detail = colonIdx >= 0 ? line.slice(colonIdx + 1).trim() : '';
+        var isHE = detail.indexOf('[HE]') === 0;
+        if (isHE) detail = detail.slice(4).trim();
+        var title = rawTitle.replace(/\*\*/g, '').trim();
+        var promoted = AppState.isReviewPromoted(title, detail);
+
+        html += '<div class="review-item" title="' + Util.esc(line) + '">';
+        html += '<span class="review-date">' + dateLabel + '</span>';
+        html += '<span class="review-text"><strong>' + (isHE || promoted ? '<span style="font-size:0.58rem;background:var(--rust);color:#fff;padding:0px 4px;border-radius:3px;margin-right:4px">HE</span>' : '') + Util.esc(title) + '</strong>';
+        if (detail) html += ' <span class="review-detail">' + Util.esc(detail.slice(0, 36)) + (detail.length > 36 ? '...' : '') + '</span>';
+        html += '</span>';
+        var heText = title + ' | ' + (detail || title);
+        html += '<span class="review-promote' + (promoted ? ' promoted' : '') + '" data-date="' + Util.esc(r.date) + '" data-text="' + Util.esc(heText.slice(0, 240)) + '">' + (promoted ? 'HE' : '+HE') + '</span>';
+        html += '</div>';
+      }
+    }
+    if (reviews.length > maxShow) {
+      html += '</div>';
+      html += '<div class="review-toggle" data-more-id="' + moreId + '">展开近15日 (' + (reviews.length - maxShow) + ' 条)</div>';
+    }
+    html += '</div>';
+    return html;
+  }
+  function renderStudentStrip() {
+    var alerts = (typeof STUDENT_DATA !== 'undefined' ? STUDENT_DATA.alerts : []) || [];
+    if (!alerts.length) return '';
+    var yearOrder = ['研二', '研一', '研零'];
+    var studentOrder = ['陆晨曦','陈儒全','黄舒雅','顾锐','刘欣雨','王建国','朱蕊','吕妍'];
+    var byYear = {};
+    for (var i = 0; i < alerts.length; i++) {
+      var a = alerts[i];
+      var y = a.year || '其他';
+      if (!byYear[y]) byYear[y] = {};
+      var s = a.student || '';
+      if (!byYear[y][s]) byYear[y][s] = [];
+      byYear[y][s].push(a);
+    }
+    var totalShown = 0;
+    for (var i = 0; i < studentOrder.length; i++) {
+      var so = studentOrder[i];
+      for (var yk in byYear) {
+        if (byYear[yk][so]) totalShown += byYear[yk][so].length;
+      }
+    }
+    var cutoff = new Date(); cutoff.setDate(cutoff.getDate() - 2);
+    var cutoffStr = cutoff.toISOString().slice(0, 10);
+    var html = '<div class="recent-reviews student-strip">';
+    html += '<div class="recent-reviews-label">研究生 · ' + totalShown + ' 篇</div>';
+    for (var yi = 0; yi < yearOrder.length; yi++) {
+      var year = yearOrder[yi];
+      var shown = 0;
+      for (var si = 0; si < studentOrder.length; si++) {
+        var sn = studentOrder[si];
+        var papers = (byYear[year] && byYear[year][sn]) ? byYear[year][sn] : null;
+        if (!papers) continue;
+        if (shown === 0) {
+          var yrCount = 0;
+          for (var ssi = si; ssi < studentOrder.length; ssi++) {
+            var ssn = studentOrder[ssi];
+            if (byYear[year] && byYear[year][ssn]) yrCount += byYear[year][ssn].length;
+          }
+          html += '<div class="student-year-label">' + year + ' · ' + yrCount + ' 篇</div>';
+        }
+        papers = papers.sort(function(a,b){
+          function priority(p) {
+            var r = (p.rawStatus || p.status || '').toLowerCase();
+            if (r.indexOf('录用') >= 0) return 0;
+            if (r.indexOf('退稿') >= 0 || r.indexOf('待投稿') >= 0) return 1;
+            if (r.indexOf('外审') >= 0 || r.indexOf('小修') >= 0) return 2;
+            var o = {'审改':3,'初稿':4,'实验':5,'方案':6,'探索':7};
+            return o[p.status] || 8;
+          }
+          return priority(a) - priority(b);
+        });
+        shown++;
+        html += '<div class="review-item">';
+        html += '<span class="review-date"><strong>' + Util.esc(sn) + '</strong></span>';
+        html += '<span class="review-text">';
+        for (var pi = 0; pi < papers.length; pi++) {
+          var p = papers[pi];
+          var ps = Util.esc((p.paper || '').trim());
+          var pShort = ps.length > 44 ? ps.slice(0, 42) + '...' : ps;
+          var st = p.status || '探索';
+          var rawSt = (p.rawStatus === '退稿' ? '待投稿' : (p.rawStatus || st));
+          var statusType = p.statusType || '';
+          var badgeCls = 'card-status-badge';
+          if (statusType === 'accepted') badgeCls += ' accepted';
+          else if (statusType === 'rejected') badgeCls += ' rejected';
+          else if (statusType === 'review') badgeCls += ' review';
+          else { var stageMap = {探索:'s1', 方案:'s2', 实验:'s3', 初稿:'s4', 审改:'s5'}; badgeCls += ' ' + (stageMap[st] || 's1'); }
+          if (pi > 0) html += '<br>';
+          var pdot = '';
+          if (p.paperActive && p.paperActive >= cutoffStr) {
+            pdot = ' <span style="display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--patina);vertical-align:middle;margin-right:3px" title="最近沟通"></span>';
+          }
+          html += '<span>' + pdot + pShort + '</span>';
+          html += ' <span class="review-detail">' + Util.esc(p.venue || '') + '</span>';
+          html += ' <span class="' + badgeCls + '" style="font-size:0.56rem;padding:1px 6px">' + Util.esc(rawSt) + '</span>';
+        }
+        html += '</span></div>';
+      }
+    }
+    var memoKey = 'mp_student_memo';
+    var memos = [];
+    try { memos = JSON.parse(localStorage.getItem(memoKey) || '[]'); } catch(e) {}
+    if (memos.length > 0) {
+      html += '<div class="student-year-label">待定 · ' + memos.length + ' 篇</div>';
+      for (var mi = 0; mi < memos.length; mi++) {
+        var m = memos[mi];
+        var sName = (m.student && m.student !== '待定') ? ' <span style="font-weight:400;color:var(--text-tertiary);font-size:0.7rem">' + Util.esc(m.student) + '</span>' : '';
+        html += '<div class="review-item">';
+        html += '<span class="review-date"><strong>待定</strong></span>';
+        html += '<span class="review-text"><span>' + Util.esc(m.paper || '') + sName + '</span>';
+        if (m.venue) html += ' <span class="review-detail">' + Util.esc(m.venue) + '</span>';
+        html += ' <span class="card-status-badge blocked" style="font-size:0.56rem;padding:1px 6px">' + Util.esc(m.status || '待投稿') + '</span>';
+        html += ' <span class="memo-del" data-index="' + mi + '">x</span>';
+        html += '</span></div>';
+      }
+    }
+    html += '<div class="review-item memo-add" style="cursor:pointer">';
+    html += '<span class="review-date" style="color:var(--ink-faint)"><strong>+备忘</strong></span>';
+    html += '<span class="review-text" style="color:var(--ink-faint)">点击录入额外项目</span>';
+    html += '</div>';
+    html += '</div>';
+    return html;
+  }
+
+  function renderKeyFocus() {
+    // WZC: 重点 — aggregate urgent items from NSP + blocked projects
+    var items = [];
+    var projects = AppState.state.projects || [];
+    var todayStr = new Date().toISOString().slice(0, 10);
+
+    for (var i = 0; i < projects.length; i++) {
+      var p = projects[i];
+      // Blocked projects
+      if (p.blocked) {
+        items.push({ name: p.name || p.id, detail: p.blockedDetail || '阻塞', urgent: true });
+      }
+      // NSP next steps with deadlines
+      var ns = p.nextSteps || [];
+      for (var j = 0; j < ns.length; j++) {
+        var n = ns[j];
+        var hasDL = n.indexOf('DL') >= 0 || n.indexOf('截止') >= 0 || n.indexOf('deadline') >= 0 || n.indexOf('ddl') >= 0 || n.indexOf('due') >= 0;
+        if (hasDL) {
+          items.push({ name: p.name || p.id, detail: n.slice(0, 60), urgent: true });
+        }
+      }
+      // Check todayLines for plan items
+      var lp = p.lastProgress || '';
+      if (lp.indexOf(todayStr) >= 0 || (p.lastActive && p.lastActive.indexOf(todayStr) >= 0)) {
+        var progressLine = lp.split('\n')[0] || '';
+        progressLine = progressLine.replace(/^[-–—*•\s]+/, '').replace(/\*\*/g, '').trim().slice(0, 60);
+        if (progressLine && !items.some(function(it){ return it.detail === progressLine; })) {
+          items.push({ name: p.name || p.id, detail: progressLine, urgent: false });
+        }
+      }
+    }
+
+    // Root NSP blocked
+    var rootNSP = AppState.state.meta.rootNSP || {};
+    for (var rid in rootNSP) {
+      var r = rootNSP[rid];
+      if (r.blocked && r.nextSteps) {
+        for (var k = 0; k < r.nextSteps.length; k++) {
+          items.push({ name: r.label + '区', detail: r.nextSteps[k].slice(0, 60), urgent: true });
+        }
+      }
+    }
+
+    // Dedup
+    var seen = {};
+    var unique = [];
+    for (var ui = 0; ui < items.length; ui++) {
+      var key = items[ui].name + '|' + items[ui].detail;
+      if (!seen[key]) { seen[key] = true; unique.push(items[ui]); }
+    }
+
+    if (unique.length === 0) return '';
+
+    var urgentCount = unique.filter(function(it){ return it.urgent; }).length;
+    var html = '<div class="recent-reviews student-strip">';
+    html += '<div class="recent-reviews-label">重点 · ' + unique.length + ' 项';
+    if (urgentCount > 0) html += ' <span style="font-size:0.6rem;background:var(--rust);color:#fff;padding:1px 6px;border-radius:3px">' + urgentCount + ' 紧急</span>';
+    html += '</div>';
+
+    for (var di = 0; di < unique.length; di++) {
+      var item = unique[di];
+      var nameShort = item.name.length > 22 ? item.name.slice(0, 20) + '...' : item.name;
+      html += '<div class="review-item">';
+      html += '<span class="review-date"' + (item.urgent ? ' style="color:var(--rust);font-weight:600"' : '') + '>' + (item.urgent ? '⚠' : '📌') + '</span>';
+      html += '<span class="review-text"><strong>' + Util.esc(nameShort) + '</strong>';
+      html += ' <span class="review-detail">' + Util.esc(item.detail) + '</span>';
+      html += '</span></div>';
+    }
+    html += '</div>';
+    return html;
+  }
+
+  return {
+    renderTopbar: renderTopbar,
+    renderRecentReviews: renderRecentReviews,
+    renderStudentStrip: renderStudentStrip,
+    renderKeyFocus: renderKeyFocus,
+    nextJoke: nextJoke
+  };
+})();
+
+</script>
+<script>
+/**
+ * App controller — init, event delegation, update dispatch.
+ * Loaded last. All render modules and AppState already loaded.
+ */
+(function() {
+  'use strict';
+
+  function applyZoneState() {
+    // Start expanded: show review strips + cards by default
+    ['study', 'learning'].forEach(function(zone) {
+      var body = document.getElementById('zone-' + zone + '-body');
+      var arrow = document.querySelector('.zone-toggle[data-zone="' + zone + '"] .zone-toggle-arrow');
+      if (!body || !arrow) return;
+      body.classList.remove('collapsed');
+      arrow.classList.remove('collapsed');
+      arrow.classList.add('expanded');
+    });
+  }
+
+  function refreshProjectMap() {
+    var studyProjs = AppState.filterProjects('study');
+    var learnProjs = AppState.filterProjects('learning');
+    function byDateDesc(a, b) {
+      var da = a.lastActive || '';
+      var db = b.lastActive || '';
+      return db.localeCompare(da);
+    }
+    studyProjs.sort(byDateDesc);
+    learnProjs.sort(byDateDesc);
+
+    var el = document.getElementById('projectMap');
+    if (el) {
+      el.innerHTML = RenderDaily.renderStickyNote()
+        + RenderCards.renderZone('learning', learnProjs, [], RenderTopbar.renderRecentReviews(AppState.getRecentReviewsByType(5, 'learning'), '近五日', 'learning'))
+        + '<hr class="zone-divider">'        + RenderCards.renderZone('study', studyProjs, [], RenderTopbar.renderRecentReviews(AppState.getRecentReviewsByType(5, 'study'), '近五日', 'study'))
+        + '<hr class="zone-divider">'
+
+        + RenderTopbar.renderKeyFocus();
+      applyZoneState();
+    }
+  }
+
+  function refreshDailyLoop() {
+    var el = document.getElementById('dailyLoop');
+    if (el) {
+      el.innerHTML = RenderDaily.renderDailyLoop(AppState.state.daily);
+    }
+  }
+
+  function refreshRightCol() {
+    var el = document.getElementById('rightColBody');
+    if (el) {
+      el.innerHTML = RenderPanels.renderRightCol(AppState.state);
+    }
+  }
+
+  function refreshStudentPanel() {
+    var el = document.getElementById('studentPanelBody');
+    if (el) {
+      el.innerHTML = RenderPanels.renderStudentPanel(AppState.state.studentAlerts);
+    }
+  }
+
+  function refreshTopbar() {
+    var el = document.getElementById('topbar');
+    if (el) {
+      var s5Count = AppState.state.studentAlerts.filter(function(a){ return a.status === '审改' && a.statusType !== 'accepted'; }).length;
+      el.innerHTML = RenderTopbar.renderTopbar(
+        AppState.state.daily.date,
+        s5Count
+      );
+    }
+  }
+
+  function _promoteHandler(el, e) {
+    var card = e.target.closest('.project-card');
+    if (card) {
+      AppState.promoteToAccumulation(card.dataset.id);
+      refreshRightCol();
+    }
+  }
+
+  function _reviewPromoteHandler(el, e) {
+    var isPromoted = el.classList.contains('promoted');
+    if (isPromoted) {
+      var title = el.dataset.text || '';
+      AppState.unpromoteReview(title);
+      el.classList.remove('promoted');
+      el.textContent = '+HE';
+      var heBadge = el.closest('.review-item').querySelector('.review-text strong span');
+      if (heBadge) heBadge.remove();
+    } else {
+      AppState.promoteReview(el.dataset.date, el.dataset.text);
+      el.classList.add('promoted');
+      el.textContent = 'HE';
+      var item = el.closest('.review-item');
+      if (item) {
+        var str = item.querySelector('.review-text strong');
+        if (str) {
+          var oldSpan = str.querySelector('span');
+          if (oldSpan) oldSpan.style.display = '';
+          else str.innerHTML = '<span style="font-size:0.58rem;background:var(--rust);color:#fff;padding:0px 4px;border-radius:3px;margin-right:4px">HE</span>' + str.textContent;
+        }
+      }
+    }
+    refreshRightCol();
+  }
+
+  function _dormToggleHandler(el) {
+    var dormantSection = el.closest('.dormant-section');
+    if (dormantSection) dormantSection.classList.toggle('expanded');
+  }
+
+  function _memoAddHandler() {
+    var p = prompt('论文：'); if (!p) return;
+    var s = prompt('学生（默认待定）：') || '待定';
+    var v = prompt('期刊（可空）：') || '';
+    var st = prompt('状态：', '退稿') || '退稿';
+    var memos = [];
+    try { memos = JSON.parse(localStorage.getItem('wzc_student_memo') || '[]'); } catch(e) {}
+    memos.push({student: s, paper: p, venue: v, status: st});
+    localStorage.setItem('wzc_student_memo', JSON.stringify(memos));
+    refreshProjectMap();
+  }
+
+  function _memoDelHandler(el) {
+    var idx = parseInt(el.dataset.index, 10);
+    var memos = [];
+    try { memos = JSON.parse(localStorage.getItem('wzc_student_memo') || '[]'); } catch(e) {}
+    memos.splice(idx, 1);
+    localStorage.setItem('wzc_student_memo', JSON.stringify(memos));
+    refreshProjectMap();
+  }
+
+  function _reviewToggleHandler(el) {
+    var mid = el.dataset.moreId;
+    var hidden = document.getElementById(mid);
+    if (hidden) {
+      var showing = hidden.style.display === 'block';
+      hidden.style.display = showing ? 'none' : 'block';
+      el.textContent = showing ? el.textContent.replace('收起', '展开近15日') : el.textContent.replace('展开近15日', '收起');
+    }
+  }
+
+  function _zoneToggleHandler(el) {
+    var zone = el.dataset.zone;
+    var body = document.getElementById('zone-' + zone + '-body');
+    var arrow = el.querySelector('.zone-toggle-arrow');
+    if (body) {
+      body.classList.toggle('collapsed');
+      if (arrow) {
+        arrow.classList.toggle('collapsed');
+        arrow.classList.toggle('expanded');
+      }
+    }
+  }
+
+  var _PROJECT_MAP_ACTIONS = [
+    ['.hover-promote', _promoteHandler],
+    ['.review-promote', _reviewPromoteHandler],
+    ['.dormant-toggle', _dormToggleHandler],
+    ['.memo-add', _memoAddHandler],
+    ['.memo-del', _memoDelHandler],
+    ['.review-toggle', _reviewToggleHandler],
+    ['.zone-toggle', _zoneToggleHandler]
+  ];
+
+  function setupEvents() {
+    // Project map: promote + dormant toggle
+    var projectMap = document.getElementById('projectMap');
+    if (projectMap) {
+      projectMap.addEventListener('click', function(e) {
+        for (var i = 0; i < _PROJECT_MAP_ACTIONS.length; i++) {
+          var sel = _PROJECT_MAP_ACTIONS[i][0];
+          var fn = _PROJECT_MAP_ACTIONS[i][1];
+          var el = e.target.closest(sel);
+          if (el) { fn(el, e); return; }
+        }
+      });
+    }
+
+    // Daily loop: todo toggle + add
+    var dailyLoop = document.getElementById('dailyLoop');
+    if (dailyLoop) {
+      dailyLoop.addEventListener('click', function(e) {
+        var tomorrowBtn = e.target.closest('.tomorrow-btn');
+        if (tomorrowBtn) {
+          e.stopPropagation();
+          var text = tomorrowBtn.dataset.planText;
+          AppState.addToTomorrow(text);
+          tomorrowBtn.textContent = '已加';
+          tomorrowBtn.style.color = 'var(--patina)';
+          refreshDailyLoop();
+          return;
+        }
+
+        var planDel = e.target.closest('.plan-del');
+        if (planDel) {
+          e.stopPropagation();
+          deletePlanItem(parseInt(planDel.dataset.planIdx));
+          refreshDailyLoop();
+          return;
+        }
+
+        var todoItem = e.target.closest('.todo-item');
+        if (todoItem && todoItem.dataset.todoIndex !== undefined) {
+          AppState.toggleTodoDone(parseInt(todoItem.dataset.todoIndex, 10));
+          refreshDailyLoop();
+          return;
+        }
+
+        if (todoItem && todoItem.dataset.todayTitle !== undefined) {
+          AppState.toggleTodayDone(todoItem.dataset.todayTitle);
+          refreshDailyLoop();
+          return;
+        }
+
+        var todoAdd = e.target.closest('.todo-add');
+        if (todoAdd) {
+          var text = prompt('新待办：');
+          if (text && text.trim()) {
+            AppState.addTodo(text.trim(), false);
+            refreshDailyLoop();
+          }
+          return;
+        }
+      });
+
+      dailyLoop.addEventListener('keydown', function(e) {
+        if (e.target.id === 'capture-input' && e.key === 'Enter') {
+          var text = e.target.value.trim();
+          if (text) {
+            AppState.addCapture(text);
+            e.target.value = '';
+            refreshDailyLoop();
+          }
+        }
+      });
+    }
+
+    // Quote slip: click to cycle jokes
+    var quoteSlip = document.getElementById('dailyQuote');
+    if (quoteSlip) {
+      quoteSlip.addEventListener('click', function() {
+        var next = RenderTopbar.nextJoke();
+        var textEl = quoteSlip.querySelector('.quote-slip-text');
+        if (textEl) textEl.textContent = next;
+      });
+    }
+
+    // Topbar buttons
+    var btnStudent = document.getElementById('btnStudent');
+    var btnKB = document.getElementById('btnKB');
+    var studentPanel = document.getElementById('studentPanel');
+    var rightCol = document.getElementById('rightCol');
+
+    if (btnStudent && studentPanel) {
+      btnStudent.addEventListener('click', function() {
+        if (rightCol && rightCol.classList.contains('open')) {
+          rightCol.classList.remove('open');
+          if (btnKB) btnKB.classList.remove('active');
+        }
+        studentPanel.classList.toggle('open');
+        this.classList.toggle('active');
+      });
+    }
+
+    if (btnKB && rightCol) {
+      btnKB.addEventListener('click', function() {
+        if (studentPanel && studentPanel.classList.contains('open')) {
+          studentPanel.classList.remove('open');
+          if (btnStudent) btnStudent.classList.remove('active');
+        }
+        rightCol.classList.toggle('open');
+        this.classList.toggle('active');
+      });
+    }
+
+    // Right-col tab switching + close
+    if (rightCol) {
+      rightCol.addEventListener('click', function(e) {
+        var tab = e.target.closest('.right-col-tab');
+        if (tab) {
+          var tabs = document.querySelectorAll('.right-col-tab');
+          for (var i = 0; i < tabs.length; i++) tabs[i].classList.remove('active');
+          tab.classList.add('active');
+
+          var viewId = tab.dataset.view;
+          if (viewId) {
+            var views = document.querySelectorAll('.right-col-view');
+            for (var j = 0; j < views.length; j++) views[j].classList.remove('active');
+            var target = document.getElementById(viewId);
+            if (target) target.classList.add('active');
+          }
+          return;
+        }
+
+        if (e.target.closest('.right-col-close')) {
+          rightCol.classList.remove('open');
+          if (btnKB) btnKB.classList.remove('active');
+          return;
+        }
+      });
+    }
+
+    // Student panel close
+    if (studentPanel) {
+      studentPanel.addEventListener('click', function(e) {
+        if (e.target.closest('.student-panel-close')) {
+          studentPanel.classList.remove('open');
+          if (btnStudent) btnStudent.classList.remove('active');
+          return;
+        }
+      });
+    }
+  }
+
+  function init() {
+    AppState.generateReview();
+    refreshTopbar();
+    refreshDailyLoop();
+    refreshProjectMap();
+    refreshRightCol();
+    refreshStudentPanel();
+    setupEvents();
+
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();
+
+
+window.deletePlanItem = function(idx) {
+  var plan = [];
+  try { plan = JSON.parse(localStorage.getItem('wzc_tomorrow_plan') || '[]'); } catch(e) {}
+  var tomorrow = new Date();
+  tomorrow.setDate(tomorrow.getDate() + 1);
+  var d = tomorrow.toISOString().slice(0,10);
+  var filtered = plan.filter(function(p) { return p.date !== d; });
+  var todayItems = plan.filter(function(p) { return p.date === d; });
+  todayItems.splice(idx, 1);
+  localStorage.setItem('wzc_tomorrow_plan', JSON.stringify(filtered.concat(todayItems)));
+};
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>数字化叙事方案 · 客户展示</title>
+<style>
+:root{--bg:#0d1117;--surface:#161b22;--border:#30363d;--text:#e6edf3;--t2:#8b949e;--t3:#6e7681;--a:#539bf5;--g:#3fb950;--o:#d29922;--r:#f85149;--code:#1a1a2e}
+:root{--c1:#4A8AC9;--c2:#5A9ABF;--c3:#6A8AAF;--c4:#C94C2C;--c5:#8B4CC9;--gold:#C9A84C}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans SC',sans-serif;background:var(--bg);color:var(--text);padding:40px 24px}
+.w{max-width:1100px;margin:0 auto}
+h1{text-align:center;font-size:1.5rem;margin-bottom:6px}h1 span{color:var(--gold)}
+.sub{text-align:center;color:var(--t2);font-size:.82rem;margin-bottom:40px}
+h2{font-size:1rem;padding-left:12px;border-left:3px solid var(--gold);margin:44px 0 18px}
+h3{font-size:.85rem;color:var(--gold);margin:20px 0 10px}
+p{font-size:.78rem;color:var(--t2);line-height:1.8;margin-bottom:10px}
+
+.row{display:flex;gap:14px;flex-wrap:wrap;margin:10px 0}
+.col2{flex:1;min-width:300px}.col3{flex:1;min-width:200px}
+
+.card{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:16px 20px;margin:6px 0;text-align:center}
+.card h4{font-size:.78rem;margin-bottom:6px}
+.card p{font-size:.68rem;color:var(--t2);line-height:1.5}
+.card.accent{border-left:3px solid var(--gold)}.card.g{border-left:3px solid var(--g)}
+.card.r{border-left:3px solid var(--r)}.card.c4{border-left:3px solid var(--c4)}
+
+.flow-h{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;margin:12px 0}
+.flow-v{display:flex;flex-direction:column;align-items:center;gap:4px}
+.arrow-r{color:var(--gold);font-size:.9rem;padding:0 4px}
+.arrow-d{color:var(--gold);font-size:.9rem;text-align:center;padding:2px 0}
+
+.bb{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:10px 14px;font-size:.68rem;text-align:center;min-width:72px}
+.bb.accent{border-color:var(--gold)}.bb.g{border-color:var(--g)}.bb.o{border-color:var(--o)}
+.bb .l{font-weight:600;font-size:.7rem}.bb .s{font-size:.58rem;color:var(--t3);margin-top:2px}
+
+.pill{display:inline-block;padding:2px 8px;border-radius:4px;font-size:.62rem;font-weight:600;margin:1px}
+.pill.gold{background:var(--gold);color:#000}.pill.g{background:var(--g);color:#000}
+.pill.o{background:var(--o);color:#000}.pill.r{background:var(--r);color:#fff}
+
+table{width:100%;border-collapse:collapse;font-size:.7rem;margin:12px 0}
+th{background:var(--surface);padding:8px 10px;text-align:left;border:1px solid var(--border);font-weight:600;font-size:.68rem}
+td{padding:7px 10px;border:1px solid var(--border);color:var(--t2);vertical-align:top;line-height:1.6}
+td strong{color:var(--text)}td.good{color:var(--g)}td.bad{color:var(--r)}
+
+.box{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:16px 20px;margin:10px 0}
+.box.accent{border-color:var(--gold)}.box p{line-height:1.7}
+
+.note{background:rgba(201,168,76,.06);border-left:3px solid var(--gold);border-radius:0 6px 6px 0;padding:10px 14px;margin:10px 0;font-size:.68rem;color:var(--t2);line-height:1.6}
+.note strong{color:var(--gold)}
+
+.stage-bar{display:flex;height:8px;border-radius:4px;overflow:hidden;margin:6px 0}
+.stage-bar .s1{background:var(--c1)}.stage-bar .s2{background:var(--c2)}
+.stage-bar .s3{background:var(--c3)}.stage-bar .s4{background:var(--c4)}.stage-bar .s5{background:var(--c5)}
+
+.vs-grid{display:grid;grid-template-columns:1fr 60px 1fr;gap:12px;align-items:center;margin:16px 0}
+.vs-grid .vs{text-align:center;font-size:1.2rem;font-weight:700;color:var(--r)}
+.vs-grid .old{background:rgba(248,81,73,.08);border:1px solid rgba(248,81,73,.3);border-radius:10px;padding:16px}
+.vs-grid .new{background:rgba(63,185,80,.08);border:1px solid rgba(63,185,80,.3);border-radius:10px;padding:16px}
+.vs-grid h4{font-size:.76rem;margin-bottom:6px}
+.vs-grid p{font-size:.66rem;color:var(--t2);line-height:1.6}
+
+.highlight{background:linear-gradient(90deg,rgba(201,168,76,.12) 0%,transparent 100%);padding:12px 16px;border-radius:8px;margin:10px 0}
+
+.br{width:100%}
+</style>
+</head>
+<body>
+<div class="w">
+
+<h1><span>数字化企业叙事</span> · 方案展示</h1>
+<p class="sub">外高桥造船数智化演进 — 面向客户的数字化展示方案 · 从传统报告到沉浸式叙事</p>
+
+<!-- ====== 1: Core Value ====== -->
+<h2>一、我们解决了什么问题</h2>
+
+<div class="box accent">
+<p><strong style="color:var(--text);font-size:.82rem">传统企业数字化转型的展示方式面临三个困境：</strong></p>
+<p>① <strong>PPT/PDF的静态局限：</strong>26年历程被压缩为几十页幻灯片，因果逻辑淹没在项目符号中，无法呈现"动因→行为→结果"的动态演进过程</p>
+<p>② <strong>数据的不可验证：</strong>学术论文中的编码结论读者无法追溯来源，企业宣传册中的里程碑缺乏证据支撑，"说好一个故事"和"说对一个故事"从来是分离的</p>
+<p>③ <strong>内容的不可复用：</strong>每次汇报重新做PPT，每次研究重新整理数据，知识资产沉没在个人的本地文件夹中</p>
+</div>
+
+<h2>二、我们的方案：三重价值</h2>
+
+<div class="row">
+  <div class="col2">
+    <div class="card accent">
+      <h4>🎯 给客户/决策者看</h4>
+      <p><strong>叙事模式</strong>：沉浸式滚动叙事<br>
+      粒子动画Hero · 五阶段时间线<br>
+      因果链可视化 · 系统演进模块<br>
+      <span style="color:var(--gold);font-size:.62rem">像读一本精心设计的数字杂志</span></p>
+    </div>
+  </div>
+  <div class="col2">
+    <div class="card c4">
+      <h4>🔬 给研究者/内部看</h4>
+      <p><strong>学术模式</strong>：一键切换证据视图<br>
+      三级编码可视化 · 六要素范式模型<br>
+      编码矩阵 · 来源追溯面板<br>
+      <span style="color:var(--c4);font-size:.62rem">每句话都可以追溯到原始数据</span></p>
+    </div>
+  </div>
+  <div class="col2">
+    <div class="card g">
+      <h4>🔄 给未来项目用</h4>
+      <p><strong>SKILL生成器</strong>：可复用的模板体系<br>
+      2个JSON文件即可生成同类网站<br>
+      叙事SKILL → 扎根SKILL → 图谱SKILL<br>
+      <span style="color:var(--g);font-size:.62rem">知识资产化，而非一次性交付</span></p>
+    </div>
+  </div>
+</div>
+
+<!-- ====== 3: Before/After ====== -->
+<h2>三、传统方案 vs 数字叙事方案</h2>
+
+<div class="vs-grid">
+  <div class="old">
+    <h4 style="color:var(--r)">❌ 传统方案</h4>
+    <p><strong>形式：</strong>PPT(50页) + PDF论文 + Excel编码表 三件分离</p>
+    <p><strong>阅读：</strong>线性翻页，无法跳转，无法切换视角</p>
+    <p><strong>证据：</strong>编码表与叙事文本分离，读者无法验证</p>
+    <p><strong>更新：</strong>数据变更需重新导出PDF，版本管理混乱</p>
+    <p><strong>复用：</strong>下一项目重新做，知识与模板不可迁移</p>
+    <p><strong>传播：</strong>文件要通过邮件/微信发送，易于丢失</p>
+    <p><strong>体验：</strong>静态文字+截图，没有动画和交互</p>
+  </div>
+  <div class="vs">VS</div>
+  <div class="new">
+    <h4 style="color:var(--g)">✅ 数字叙事方案</h4>
+    <p><strong>形式：</strong>一个Web站点整合叙事+编码+图表，双模式一键切换</p>
+    <p><strong>阅读：</strong>自由滚动 + 导航锚点 + 模式切换 + 来源点击</p>
+    <p><strong>证据：</strong>学术模式下每条编码标注来源，点击跳转原始出处</p>
+    <p><strong>更新：</strong>编辑JSON文本文件 → 重新构建，版本可git追踪</p>
+    <p><strong>复用：</strong>提炼为SKILL生成器，同类项目数天可完成</p>
+    <p><strong>传播：</strong>一个URL链接，或双击index.html离线打开</p>
+    <p><strong>体验：</strong>Canvas粒子动画 + GSAP滚动驱动 + SVG贝塞尔连线</p>
+  </div>
+</div>
+
+<h2>四、一张图胜过千言：产品特性一览</h2>
+
+<div class="row">
+  <div class="card col3"><h4>🌊 粒子Hero</h4><p>500粒子Canvas 2D实时演算<br>24fps流畅运行 · 深海工业美学</p></div>
+  <div class="card col3"><h4>📊 时间线导航</h4><p>五阶段锚点 · IntersectionObserver<br>自动高亮当前阶段 · 周期标注</p></div>
+  <div class="card col3"><h4>🔀 双模式切换</h4><p>叙事/学术一键切换<br>同一份数据 · 两种阅读方式</p></div>
+</div>
+<div class="row">
+  <div class="card col3"><h4>🔗 因果链图</h4><p>动因→行为→结果<br>贝塞尔曲线 · 逻辑标签</p></div>
+  <div class="card col3"><h4>📋 编码矩阵</h4><p>开放→主轴→选择性<br>逐条概念+来源追溯</p></div>
+  <div class="card col3"><h4>🧩 系统演进模块</h4><p>继承/新增/废弃三类<br>彩色徽章可视化</p></div>
+</div>
+<div class="row">
+  <div class="card col3"><h4>📈 全景总览图</h4><p>五阶段横向对比<br>范式跃迁红色标注</p></div>
+  <div class="card col3"><h4>🔍 来源追溯</h4><p>六类来源597万+字<br>内外来源自动区分+URL</p></div>
+  <div class="card col3"><h4>📦 离线可用</h4><p>file://协议直接打开<br>零服务器 · 零依赖</p></div>
+</div>
+
+<!-- ====== 5: How to use ====== -->
+<h2>五、使用场景</h2>
+
+<table>
+<tr><th style="width:18%">场景</th><th style="width:22%">使用方式</th><th>效果</th></tr>
+<tr><td><strong>🏢 客户端展示</strong></td><td>叙事模式 · 全屏投影</td><td>像看一部数字纪录片，26年历程滚动展开，粒子动画营造科技感</td></tr>
+<tr><td><strong>🎓 学术会议</strong></td><td>学术模式 · 证据追溯</td><td>现场点击编码来源，从"说得好"到"说得对"，增强学术说服力</td></tr>
+<tr><td><strong>📊 政府/行业汇报</strong></td><td>图表区 + 导航跳转</td><td>直接跳到全景总览图或范式跃迁图，展示企业数字化转型的标杆意义</td></tr>
+<tr><td><strong>🏫 教学案例</strong></td><td>双模式对照讲解</td><td>先看叙事版"发生了什么"→ 切换到学术版"怎么研究的"——完整的教学闭环</td></tr>
+<tr><td><strong>🌐 线上传播</strong></td><td>部署到静态服务器</td><td>一个URL链接分享，无需安装任何软件，手机/平板/桌面均可访问</td></tr>
+<tr><td><strong>📁 档案留存</strong></td><td>静态导出包</td><td>out/文件夹归档到公司知识库，10年后双击仍可打开</td></tr>
+</table>
+
+<!-- ====== 6: Tech ====== -->
+<h2>六、技术保障</h2>
+
+<div class="row">
+  <div class="card col3">
+    <h4>🏗️ 内容与代码分离</h4>
+    <p>所有叙事文本在JSON文件中<br>非技术人员可直接修改<br>无需接触代码</p>
+  </div>
+  <div class="card col3">
+    <h4>📜 长期可访问</h4>
+    <p>纯静态HTML · 无框架依赖<br>file://协议可用<br>50年后浏览器仍可打开</p>
+  </div>
+  <div class="card col3">
+    <h4>🔒 数据安全</h4>
+    <p>无后端 · 无数据库 · 无API<br>所有数据内嵌在HTML中<br>不依赖任何第三方服务</p>
+  </div>
+</div>
+
+<div class="row">
+  <div class="card col3"><h4>🧬 类型安全</h4><p>TypeScript编译时检查<br>JSON结构错误立即发现</p></div>
+  <div class="card col3"><h4>📱 响应式</h4><p>Tailwind CSS适配<br>桌面/平板/手机均可</p></div>
+  <div class="card col3"><h4>🔄 可迭代</h4><p>Git版本控制JSON+代码<br>编码数据变更可追溯</p></div>
+</div>
+
+<!-- ====== 7: Deliverables ====== -->
+<h2>七、交付物清单</h2>
+
+<div class="box accent">
+<table style="margin:0">
+<tr><th>交付物</th><th>形式</th><th>用途</th></tr>
+<tr><td><strong>数字叙事网站</strong></td><td>可部署的Next.js项目 + 静态导出包</td><td>主产品：客户展示/学术发表/线上传播</td></tr>
+<tr><td><strong>五阶段JSON数据集</strong></td><td>6个结构化JSON（配置+5阶段）</td><td>数据资产：可独立编辑，可复用到其他项目</td></tr>
+<tr><td><strong>SKILL生成器模板</strong></td><td>2个可复用SKILL（叙事+扎根）</td><td>方法论资产：下一个项目数天完成</td></tr>
+<tr><td><strong>架构设计文档</strong></td><td>多份HTML可视化文档</td><td>知识资产：设计决策、技术路线、架构图</td></tr>
+<tr><td><strong>源数据编码表</strong></td><td>xlsx + JSON对照</td><td>学术资产：原始编码证据链</td></tr>
+</table>
+</div>
+
+<!-- ====== 8: Summary ====== -->
+<h2>八、总结：为什么选择数字化叙事</h2>
+
+<div class="highlight">
+<p style="font-size:.78rem;text-indent:0"><strong style="color:var(--gold)">传统报告的极限：</strong>一份50页PPT或一篇30页PDF，读者需要从第一页看到最后一页，无法跳转到感兴趣的部分，无法验证数据的真实性，也无法在"展示故事"和"展示证据"之间自由切换。</p>
+</div>
+
+<div class="highlight">
+<p style="font-size:.78rem;text-indent:0"><strong style="color:var(--gold)">数字叙事的突破：</strong>同一份数据驱动两种阅读模式——叙事模式像看纪录片（适合客户和公众），学术模式像查证据库（适合研究者和内部审核）。两者共享同一数据源，确保"说得好"和"说得对"从不矛盾。</p>
+</div>
+
+<div class="highlight">
+<p style="font-size:.78rem;text-indent:0"><strong style="color:var(--gold)">知识资产化：</strong>不只是交付一个网站，而是交付一套可复用的方法论。从项目级的JSON数据，到SKILL级的生成器模板，再到框架级的架构文档——知识被分层固化，而非随着项目结束而消散。</p>
+</div>
+
+<div style="text-align:center;margin-top:48px;font-size:.68rem;color:var(--t3)">
+外高桥造船数智化演进 · 数字化叙事方案展示 · 2026-05<br>
+研究团队：江苏科技大学
+</div>
+
+</div>
+</body>
+</html>

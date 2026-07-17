@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>交互课坊 · 应用范式与课程建议</title>
+<style>
+:root{--bg:#0d1117;--surface:#161b22;--border:#30363d;--text:#e6edf3;--t2:#8b949e;--t3:#6e7681;--a:#539bf5;--g:#3fb950;--o:#d29922;--code:#1a1a2e}
+:root{--ca:#a371f7;--cf:#5b9bd5;--cm:#f59e0b;--cb:#e8934b}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans SC',sans-serif;background:var(--bg);color:var(--text);padding:40px 24px}
+.w{max-width:1000px;margin:0 auto}
+h1{text-align:center;font-size:1.5rem;margin-bottom:6px}h1 span{color:var(--a)}
+.sub{text-align:center;color:var(--t2);font-size:.8rem;margin-bottom:40px}
+h2{font-size:1rem;padding-left:12px;border-left:3px solid var(--a);margin:36px 0 16px}
+h3{font-size:.85rem;margin:16px 0 8px}
+p{font-size:.78rem;color:var(--t2);line-height:1.7;margin-bottom:8px}
+
+.pill{display:inline-block;padding:2px 8px;border-radius:4px;font-size:.65rem;font-weight:600;margin:1px}
+.pill.a{background:var(--ca);color:#fff}.pill.f{background:var(--cf);color:#fff}
+.pill.m{background:var(--cm);color:#000}.pill.b{background:var(--cb);color:#000}
+.pill.g{background:var(--g);color:#000}
+
+.row{display:flex;gap:14px;flex-wrap:wrap;margin:10px 0}
+.card{flex:1;min-width:240px;background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:18px 20px}
+.card h4{font-size:.82rem;margin-bottom:6px}
+.card p{font-size:.7rem;color:var(--t2);line-height:1.6}
+.card ul{font-size:.7rem;color:var(--t2);padding-left:16px;line-height:1.8}
+.card.a{border-left:3px solid var(--ca)}.card.f{border-left:3px solid var(--cf)}
+.card.m{border-left:3px solid var(--cm)}.card.b{border-left:3px solid var(--cb)}
+
+table{width:100%;border-collapse:collapse;font-size:.72rem;margin:10px 0}
+th{background:var(--surface);padding:7px 10px;text-align:left;border:1px solid var(--border);font-weight:600;font-size:.68rem}
+td{padding:6px 10px;border:1px solid var(--border);color:var(--t2);vertical-align:top}
+td strong{color:var(--text)}
+td.yes{color:var(--g);text-align:center}td.mid{color:var(--o);text-align:center}td.no{color:var(--t3);text-align:center}
+
+.note{background:rgba(83,155,251,.06);border-left:3px solid var(--a);border-radius:0 6px 6px 0;padding:10px 14px;margin:10px 0;font-size:.72rem;color:var(--t2)}
+.note strong{color:var(--a)}
+</style>
+</head>
+<body>
+<div class="w">
+
+<h1><span>交互课坊</span> · 应用范式与课程建议</h1>
+<p class="sub">什么内容用什么类型 · 决策矩阵 · 建议课程清单</p>
+
+<!-- ====== 1. 决策矩阵 ====== -->
+<h2>一、我该用哪种类型？— 决策矩阵</h2>
+
+<table>
+<tr><th style="width:25%">课程特征</th><th style="width:18%"><span class="pill a">算法演示</span></th><th style="width:18%"><span class="pill f">流程动画</span></th><th style="width:18%"><span class="pill m">方法案例</span></th><th style="width:18%"><span class="pill b">业务案例</span></th></tr>
+<tr><td>需要公式推导</td><td class="yes">✅</td><td class="mid">△</td><td class="no">✗</td><td class="no">✗</td></tr>
+<tr><td>需要代码运行</td><td class="yes">✅</td><td class="mid">△</td><td class="no">✗</td><td class="no">✗</td></tr>
+<tr><td>需要参数调优</td><td class="yes">✅</td><td class="no">✗</td><td class="no">✗</td><td class="no">✗</td></tr>
+<tr><td>需要流程可视化</td><td class="mid">△</td><td class="yes">✅</td><td class="no">✗</td><td class="no">✗</td></tr>
+<tr><td>需要步骤递进动画</td><td class="no">✗</td><td class="yes">✅</td><td class="no">✗</td><td class="no">✗</td></tr>
+<tr><td>需要展示项目文档</td><td class="no">✗</td><td class="no">✗</td><td class="yes">✅</td><td class="no">✗</td></tr>
+<tr><td>需要系统设计方法</td><td class="no">✗</td><td class="mid">△</td><td class="yes">✅</td><td class="no">✗</td></tr>
+<tr><td>需要对比商业模式</td><td class="no">✗</td><td class="no">✗</td><td class="no">✗</td><td class="yes">✅</td></tr>
+<tr><td>需要课堂讨论投影</td><td class="mid">△</td><td class="no">✗</td><td class="yes">✅</td><td class="yes">✅</td></tr>
+<tr><td>需要延伸阅读链接</td><td class="no">✗</td><td class="no">✗</td><td class="no">✗</td><td class="yes">✅</td></tr>
+<tr><td>内容密度高(>15页)</td><td class="yes">✅</td><td class="mid">△</td><td class="yes">✅</td><td class="mid">△</td></tr>
+<tr><td>适合45-90分钟课时</td><td class="yes">✅</td><td class="yes">✅</td><td class="mid">△</td><td class="yes">✅</td></tr>
+</table>
+
+<!-- ====== 2. 四种类型详解 ====== -->
+<h2>二、四种应用范式详解</h2>
+
+<div class="row">
+  <div class="card a">
+    <h4><span class="pill a">算法演示类</span></h4>
+    <p><strong>适合：</strong>机器学习、深度学习、NLP、知识图谱等需要"调参+可视化+代码"的课程</p>
+    <p><strong>典型Slide：</strong>理论讲解(40%) + Canvas动画(25%) + 代码练习(25%) + 思考题(10%)</p>
+    <p><strong>必备素材：</strong>PPT+教案+Jupyter Notebook(含可运行代码)</p>
+    <p><strong>关键能力：</strong>公式渲染(KaTeX) · Canvas动画 · 滑块调参 · 模型对比 · Loss曲线</p>
+    <ul><li>已有：神经网络与深度学习(6章) · 知识图谱(2章)</li></ul>
+  </div>
+  <div class="card f">
+    <h4><span class="pill f">流程动画类</span></h4>
+    <p><strong>适合：</strong>系统分析设计、DFD、类图、ER图、BPMN等需要"步骤推演+图解"的课程</p>
+    <p><strong>典型Slide：</strong>理论讲解(30%) + 动画演示(40%) + 实战练习(30%)</p>
+    <p><strong>必备素材：</strong>PPT+教案+Visio/流程图片+DFD分层图</p>
+    <p><strong>关键能力：</strong>分解动画(Decompose) · 构建动画(Class-build) · 追踪动画(Trace)</p>
+    <ul><li>已有：信息系统分析与设计(5章 · DFD+类图) · 含AI实战环节</li></ul>
+  </div>
+</div>
+
+<div class="row">
+  <div class="card m">
+    <h4><span class="pill m">方法案例类</span></h4>
+    <p><strong>适合：</strong>系统开发全流程、项目管理、需求分析等需要"项目文档+方法工具"的课程</p>
+    <p><strong>典型内容：</strong>6个Phase(规划→分析→设计→实施→管理→行业特色) · 每个Phase 3-8个知识点</p>
+    <p><strong>必备素材：</strong>项目文档PDF(调研报告+设计说明书)+教案+讨论题</p>
+    <p><strong>关键能力：</strong>Phase标签导航 · PDF查看器 · 24讨论题 · Ctrl+K搜索 · 暖纸色主题</p>
+    <ul><li>已有：信息系统分析设计企业案例（修船管理系统）</li></ul>
+  </div>
+  <div class="card b">
+    <h4><span class="pill b">业务案例类</span></h4>
+    <p><strong>适合：</strong>电子商务、市场营销、战略管理等需要"模式对比+商业分析"的课程</p>
+    <p><strong>典型内容：</strong>3-5个模块 · 每个模块2-5个知识点 · 双栏(知识+案例)+讨论区</p>
+    <p><strong>必备素材：</strong>PPT(含图表)+教材PDF+教案(含案例讨论+延伸阅读URL)</p>
+    <p><strong>关键能力：</strong>可折叠侧边栏 · 对照表格(anim-rows) · 延伸阅读+URL · 投影讨论+倒计时</p>
+    <ul><li>已有：电子商务(3模块 · 10知识点 · 9讨论题)</li></ul>
+  </div>
+</div>
+
+<!-- ====== 3. 建议课程 ====== -->
+<h2>三、信息管理与信息系统 / 大数据管理与应用专业 · 建议课程清单</h2>
+
+<table>
+<tr><th>课程名称</th><th>推荐类型</th><th>理由</th><th>预估规模</th></tr>
+<tr><td><strong>Python程序设计</strong></td><td><span class="pill a">算法</span></td><td>需要代码运行+调参演示</td><td>6-8章 · 80-120 slides</td></tr>
+<tr><td><strong>管理信息系统</strong></td><td><span class="pill b">业务</span> + <span class="pill f">流程</span></td><td><strong>✅ 已建成</strong> — 电子商务(业务案例)+DFD/ER图(流程动画)</td><td>12章 · 混合</td></tr>
+<tr><td><strong>数据库原理与应用</strong></td><td><span class="pill a">算法</span> + <span class="pill f">流程</span></td><td>SQL需要代码运行，ER图需要流程动画</td><td>8章 · 100+ slides</td></tr>
+<tr><td><strong>计算机网络</strong></td><td><span class="pill f">流程</span></td><td>协议栈分层动画，数据包流转可视化</td><td>6章 · 60-80 slides</td></tr>
+<tr><td><strong>数据结构</strong></td><td><span class="pill a">算法</span></td><td>排序/查找/树/图需要算法可视化</td><td>8章 · 100+ slides</td></tr>
+<tr><td><strong>机器学习与深度学习</strong></td><td><span class="pill a">算法</span></td><td><strong>✅ 已建成</strong> — 神经网络与深度学习(6章·115 slides)</td><td>6章 · 115 slides</td></tr>
+<tr><td><strong>知识图谱</strong></td><td><span class="pill a">算法</span></td><td><strong>✅ 已建成</strong> — 实体识别+关系抽取(2章·44 slides)</td><td>2章 · 44 slides</td></tr>
+<tr><td><strong>系统分析与设计</strong></td><td><span class="pill m">方法</span> + <span class="pill f">流程</span></td><td><strong>✅ 已建成</strong> — 企业案例(修船管理系统)+流程动画(DFD)</td><td>6阶段+5章</td></tr>
+<tr><td><strong>数据挖掘</strong></td><td><span class="pill a">算法</span></td><td>聚类/分类/关联规则需要算法演示</td><td>6章 · 80+ slides</td></tr>
+<tr><td><strong>ERP原理与应用</strong></td><td><span class="pill m">方法</span></td><td>企业案例+业务流程+实施方法论</td><td>8章 · 40知识点</td></tr>
+</table>
+
+<!-- ====== 4. 选型流程 ====== -->
+<h2>四、选型决策流程</h2>
+
+<div class="note">
+<p><strong>问自己三个问题：</strong></p>
+<p><strong>1. 是否有需要学生"动手调"的参数或算法？</strong> 是 → <span class="pill a">算法演示类</span></p>
+<p><strong>2. 是否有需要"分步展示"的流程或结构？</strong> 是 → <span class="pill f">流程动画类</span></p>
+<p><strong>3. 课程核心是"方法论"还是"商业逻辑"？</strong> 方法论(怎么做系统) → <span class="pill m">方法案例类</span> ｜ 商业逻辑(怎么分析) → <span class="pill b">业务案例类</span></p>
+<p style="margin-top:8px">一门课程可以混合使用多种类型。例如系统分析与设计 = 流程动画(DFD) + 方法案例(修船管理系统企业案例)。</p>
+</div>
+
+<div style="text-align:center;margin-top:48px;font-size:.68rem;color:var(--t3)">
+交互课坊 · 应用范式与课程建议 · v1.0
+</div>
+
+</div>
+</body>
+</html>

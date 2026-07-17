@@ -1,0 +1,17 @@
+{
+  "version": "1",
+  "roots": [
+    {
+      "id": "code-engineering",
+      "path": "d:/00_project/20260517_CodeEngineering",
+      "label": "学习",
+      "color": "#3b82f6"
+    },
+    {
+      "id": "research-grill",
+      "path": "d:/00_project/20260527_ResearchGrill",
+      "label": "研究",
+      "color": "#10b981"
+    }
+  ]
+}

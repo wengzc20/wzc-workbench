@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>外高桥造船数智化演进 · 系统架构与设计全图</title>
+<style>
+:root{--bg:#0d1117;--surface:#161b22;--border:#30363d;--text:#e6edf3;--t2:#8b949e;--t3:#6e7681;--a:#539bf5;--g:#3fb950;--o:#d29922;--r:#f85149;--code:#1a1a2e}
+:root{--c1:#4A8AC9;--c2:#5A9ABF;--c3:#6A8AAF;--c4:#C94C2C;--c5:#8B4CC9;--gold:#C9A84C}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans SC',sans-serif;background:var(--bg);color:var(--text);padding:40px 24px}
+.w{max-width:1100px;margin:0 auto}
+h1{text-align:center;font-size:1.5rem;margin-bottom:6px}h1 span{color:var(--gold)}
+.sub{text-align:center;color:var(--t2);font-size:.8rem;margin-bottom:40px}
+h2{font-size:1rem;padding-left:12px;border-left:3px solid var(--gold);margin:44px 0 18px}
+h3{font-size:.85rem;color:var(--gold);margin:20px 0 10px}
+h4{font-size:.78rem;margin:12px 0 6px}
+
+.row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:10px 0}
+.col2{flex:1;min-width:300px}
+.col3{flex:1;min-width:200px}
+.col4{flex:1;min-width:150px}
+
+/* Card blocks */
+.card{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:14px 18px;margin:6px 0;text-align:center}
+.card h4{font-size:.76rem;margin-bottom:4px;text-align:center}
+.card p{font-size:.66rem;color:var(--t2);line-height:1.5}
+.card .sub{font-size:.58rem;color:var(--t3);margin-top:2px}
+.card.c1{border-left:3px solid var(--c1)}.card.c2{border-left:3px solid var(--c2)}
+.card.c3{border-left:3px solid var(--c3)}.card.c4{border-left:3px solid var(--c4)}
+.card.c5{border-left:3px solid var(--c5)}.card.accent{border-left:3px solid var(--gold)}
+.card.g{border-left:3px solid var(--g)}.card.r{border-left:3px solid var(--r)}
+.card.outlined{border:1px solid var(--gold);border-left:3px solid var(--gold)}
+
+/* Pill badges */
+.pill{display:inline-block;padding:2px 8px;border-radius:4px;font-size:.62rem;font-weight:600;margin:1px}
+.pill.c1{background:var(--c1);color:#fff}.pill.c2{background:var(--c2);color:#fff}
+.pill.c3{background:var(--c3);color:#fff}.pill.c4{background:var(--c4);color:#fff}
+.pill.c5{background:var(--c5);color:#fff}.pill.gold{background:var(--gold);color:#000}
+.pill.g{background:var(--g);color:#000}.pill.o{background:var(--o);color:#000}
+
+/* Flow arrows */
+.flow-h{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;margin:12px 0}
+.flow-v{display:flex;flex-direction:column;align-items:center;gap:4px}
+.arrow-right{color:var(--gold);font-size:.9rem;padding:0 4px}
+.arrow-down{color:var(--gold);font-size:.9rem;text-align:center;padding:2px 0}
+
+/* Box in flow */
+.bb{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:10px 14px;font-size:.68rem;text-align:center;min-width:72px}
+.bb.accent{border-color:var(--gold)}.bb.g{border-color:var(--g)}.bb.o{border-color:var(--o)}
+.bb.c1{border-color:var(--c1)}.bb.c2{border-color:var(--c2)}.bb.c3{border-color:var(--c3)}
+.bb.c4{border-color:var(--c4)}.bb.c5{border-color:var(--c5)}
+.bb .l{font-weight:600;font-size:.7rem}.bb .s{font-size:.58rem;color:var(--t3);margin-top:2px}
+
+/* Layer boxes */
+.layer-box{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:16px 20px;margin:6px 0}
+.layer-box.accent{border-color:var(--gold)}.layer-box.g{border-color:var(--g)}
+.layer-box .layer-title{font-size:.78rem;font-weight:600;margin-bottom:10px}
+.layer-box .layer-title em{font-weight:400;color:var(--t2);font-size:.68rem;margin-left:6px}
+
+/* Tables */
+table{width:100%;border-collapse:collapse;font-size:.7rem;margin:12px 0}
+th{background:var(--surface);padding:8px 10px;text-align:left;border:1px solid var(--border);font-weight:600;font-size:.68rem}
+td{padding:7px 10px;border:1px solid var(--border);color:var(--t2);vertical-align:top;line-height:1.6}
+td strong{color:var(--text)}
+
+/* Notes */
+.note{background:rgba(201,168,76,.06);border-left:3px solid var(--gold);border-radius:0 6px 6px 0;padding:10px 14px;margin:10px 0;font-size:.68rem;color:var(--t2);line-height:1.6}
+.note strong{color:var(--gold)}
+
+/* Stage bar */
+.stage-bar{display:flex;height:8px;border-radius:4px;overflow:hidden;margin:6px 0}
+.stage-bar div{flex:1}.stage-bar .s1{background:var(--c1)}.stage-bar .s2{background:var(--c2)}
+.stage-bar .s3{background:var(--c3)}.stage-bar .s4{background:var(--c4)}.stage-bar .s5{background:var(--c5)}
+
+/* Grid layouts */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:10px 0}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin:10px 0}
+.grid4{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:8px;margin:10px 0}
+@media(max-width:900px){.grid2,.grid3,.grid4{grid-template-columns:1fr 1fr}}
+.grid2 .cell,.grid3 .cell,.grid4 .cell{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:14px;text-align:center}
+.grid2 .cell .icon,.grid3 .cell .icon,.grid4 .cell .icon{font-size:1.3rem;margin-bottom:4px}
+
+.divider{width:1px;background:var(--border);align-self:stretch}
+
+/* Big architecture box */
+.arch-layer{margin:6px 0}
+.arch-layer .header{display:flex;align-items:center;margin-bottom:8px}
+.arch-layer .header .num{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;background:var(--gold);color:#000;font-size:.68rem;font-weight:700;margin-right:10px;flex-shrink:0}
+.arch-layer .header .title{font-size:.78rem;font-weight:600}
+.arch-layer .header .tag{font-size:.58rem;color:var(--t3);margin-left:8px}
+
+/* Tag */
+.tag{display:inline-block;padding:1px 6px;border-radius:3px;font-size:.58rem;margin:0 2px}
+.tag.ts{background:#3178c6;color:#fff}.tag.tsx{background:#61dafb;color:#000}
+.tag.css{background:var(--gold);color:#000}.tag.js{background:#8250df;color:#fff}
+.tag.node{background:var(--g);color:#000}.tag.canvas{background:var(--c4);color:#fff}
+
+/* Data flow connection */
+.connector{display:flex;align-items:center;justify-content:center}
+.connector .line{width:50px;height:0;border-top:1px dashed var(--t3);margin:0 6px}
+.connector .label{font-size:.62rem;color:var(--t3)}
+</style>
+</head>
+<body>
+<div class="w">
+
+<h1><span>外高桥造船</span> · 系统架构与设计全图</h1>
+<p class="sub">面向论文的完整架构文档 — 数据流 · 组件分层 · 双模式引擎 · SKILL体系 · 研究设计</p>
+
+<!-- ====== PART 0: Research Design ====== -->
+<h2>图零 · 研究设计全景</h2>
+
+<div class="flow-h">
+  <div class="bb accent"><div class="l">研究对象</div><div class="s">外高桥造船<br>26年纵向单案例</div></div>
+  <div class="arrow-right">→</div>
+  <div class="bb"><div class="l">数据采集</div><div class="s">六类来源<br>597万+字</div></div>
+  <div class="arrow-right">→</div>
+  <div class="bb accent"><div class="l">扎根理论</div><div class="s">Strauss & Corbin<br>三级编码</div></div>
+  <div class="arrow-right">→</div>
+  <div class="bb"><div class="l">五阶段模型</div><div class="s">动因→行为→结果<br>因果链路</div></div>
+  <div class="arrow-right">→</div>
+  <div class="bb g"><div class="l">交互呈现</div><div class="s">叙事/学术<br>双模式网站</div></div>
+</div>
+
+<div class="stage-bar"><div class="s1"></div><div class="s2"></div><div class="s3"></div><div class="s4"></div><div class="s5"></div></div>
+
+<div class="grid2">
+  <div class="cell" style="border-left:3px solid var(--c1)">
+    <div class="icon">🔍</div>
+    <h4>开放编码</h4>
+    <p style="font-size:.65rem;color:var(--t2)">从597万字原始资料提取<br>概念标签和初始范畴</p>
+  </div>
+  <div class="cell" style="border-left:3px solid var(--c3)">
+    <div class="icon">🔗</div>
+    <h4>主轴编码</h4>
+    <p style="font-size:.65rem;color:var(--t2)">六要素范式模型<br>动因→现象→脉络→中介→行动→结果</p>
+  </div>
+  <div class="cell" style="border-left:3px solid var(--c5)">
+    <div class="icon">💎</div>
+    <h4>选择性编码</h4>
+    <p style="font-size:.65rem;color:var(--t2)">提炼核心范畴<br>"从内聚到外溢"</p>
+  </div>
+  <div class="cell" style="border-left:3px solid var(--gold)">
+    <div class="icon">🌐</div>
+    <h4>数字叙事呈现</h4>
+    <p style="font-size:.65rem;color:var(--t2)">JSON驱动 + 双模式<br>Next.js静态导出</p>
+  </div>
+</div>
+
+<div class="note">
+<strong>研究创新点：</strong>将传统质性研究的编码成果转化为交互式数字叙事——既保留学术证据链（学术模式），又提供沉浸式阅读体验（叙事模式）。一个数据源，两种呈现逻辑。
+</div>
+
+<!-- ====== PART 1: Overall Architecture ====== -->
+<h2>图一 · 系统总体架构（五层）</h2>
+
+<div class="arch-layer">
+  <div class="header"><div class="num">L1</div><div class="title">数据层</div><div class="tag">JSON · public/data/</div></div>
+  <div class="row">
+    <div class="card col3"><h4>site-config.json</h4><p>站点元数据、品牌色、阶段列表、方法论信息</p></div>
+    <div class="card col3"><h4>stages/stage-N.json</h4><p>每阶段叙事文本 + 扎根编码数据 + 事件时间线</p></div>
+    <div class="card col3"><h4>glossary.json</h4><p>专业名词全称/简称规范、首次出现计数规则</p></div>
+    <div class="card col3"><h4>data-sources.json</h4><p>六类编码来源清单、外部URL链接</p></div>
+  </div>
+</div>
+
+<div class="arrow-down">▼ import · TypeScript 类型校验 ▼</div>
+
+<div class="arch-layer">
+  <div class="header"><div class="num">L2</div><div class="title">类型层</div><div class="tag">types.ts · 编译时安全</div></div>
+  <div class="row">
+    <div class="card col2"><h4>SiteConfig</h4><p>project · theme · methodology · modes</p></div>
+    <div class="card col2"><h4>StageData</h4><p>narrative · groundedTheory · events · systemEvolution · imageSlots</p></div>
+    <div class="card col2"><h4>GroundedTheory</h4><p>openCoding · axialCoding · paradigmModel · selectiveCoding</p></div>
+  </div>
+</div>
+
+<div class="arrow-down">▼ 数据 → 组件 Props 注入 ▼</div>
+
+<div class="arch-layer">
+  <div class="header"><div class="num">L3</div><div class="title">组件层</div><div class="tag">React · TypeScript · 22组件</div></div>
+  <div style="font-size:.68rem;color:var(--t2);margin-bottom:8px;text-align:center">
+    四类组件：Layout布局(3) · Stage阶段(5) · Diagram图表(4) · UI界面(5) + Animation动画(2) + Academic学术(3)
+  </div>
+  <div class="grid2">
+    <div class="card c1"><h4>🏗️ Layout 布局层</h4><p>Hero粒子 · NavBar锚点导航 · Footer来源+署名</p></div>
+    <div class="card c3"><h4>📖 Stage 阶段层</h4><p>StageSection容器 · NarrativeView · AcademicView · CausalChain · EventTimeline</p></div>
+    <div class="card c4"><h4>📊 Diagram 图表层</h4><p>Fig0Panorama · OverviewDiagram · FigAParadigmShift · ParadigmModel</p></div>
+    <div class="card c5"><h4>🎛️ UI 交互层</h4><p>ViewToggle · ScrollReveal · ImageSlot · TransitionBridge · ProgressBar</p></div>
+  </div>
+</div>
+
+<div class="arrow-down">▼ 双模式分发 ▼</div>
+
+<div class="arch-layer">
+  <div class="header"><div class="num">L4</div><div class="title">模式层</div><div class="tag">ViewToggle · 条件渲染</div></div>
+  <div class="row">
+    <div class="card accent col2"><h4>📖 叙事模式（史诗导览）</h4><p>场景化开头 → 段落摘要 → 因果链图 → 竖版时间线 → 系统演进模块</p><p style="color:var(--gold);font-size:.6rem;margin-top:4px">文本归纳 · 两端对齐 · 滚动动画</p></div>
+    <div class="card accent col2"><h4>🔬 学术模式（学术证据）</h4><p>范式模型 → 六要素展开 → 编码矩阵 → 证据来源面板</p><p style="color:var(--gold);font-size:.6rem;margin-top:4px">贝塞尔连线 · 编码追溯 · 三级编码可视化</p></div>
+  </div>
+</div>
+
+<div class="arrow-down">▼ next build (Static Export) ▼</div>
+
+<div class="arch-layer">
+  <div class="header"><div class="num">L5</div><div class="title">输出层</div><div class="tag">out/ · file:// 协议 · 零服务器</div></div>
+  <div class="row">
+    <div class="card g col2"><h4>📁 out/ 静态文件包</h4><p>预渲染HTML · 内联CSS/JS · 相对路径图片 · 数据内嵌</p></div>
+    <div class="card g col2"><h4>🚀 部署方式</h4><p>双击 index.html 直接打开 · GitHub Pages · 任意静态服务器</p></div>
+  </div>
+</div>
+
+<!-- ====== PART 2: Data Architecture ====== -->
+<h2>图二 · JSON数据架构（StageData核心模型）</h2>
+
+<div class="stage-bar"><div class="s1"></div><div class="s2"></div><div class="s3"></div><div class="s4"></div><div class="s5"></div></div>
+
+<div class="layer-box accent">
+  <div class="layer-title">StageData 字段树 <em>— 每个阶段一个 stage-N.json</em></div>
+  <div class="row" style="align-items:flex-start">
+    <div class="flow-v" style="flex:1;min-width:180px">
+      <div class="bb accent"><div class="l">id · order · title · period · color</div><div class="s">基本元数据</div></div>
+      <div class="arrow-down">│</div>
+      <div class="bb"><strong>narrative</strong><br><span class="s">heading · summary · highlights<br>causalChains · keyEvents</span></div>
+      <div class="arrow-down">│</div>
+      <div class="bb c4"><strong>groundedTheory?</strong><br><span class="s">openCoding · axialCoding<br>paradigmModel · selectiveCoding<br>codingMatrix · elementDetails</span></div>
+      <div class="arrow-down">│</div>
+      <div class="bb"><strong>events?</strong><br><span class="s">TimelineEvent[]<br>year · title · detail · sources</span></div>
+      <div class="arrow-down">│</div>
+      <div class="bb"><strong>systemEvolution?</strong><br><span class="s">inherited[] · newModules[]<br>deprecated[] · narrative</span></div>
+      <div class="arrow-down">│</div>
+      <div class="bb"><strong>imageSlots?</strong><br><span class="s">ImageSlot[]<br>id · label · src | null</span></div>
+    </div>
+    <div class="divider"></div>
+    <div style="flex:1;min-width:250px;font-size:.68rem;color:var(--t2);line-height:1.8">
+      <p style="font-size:.72rem;margin-bottom:8px"><strong style="color:var(--text)">核心设计原则：</strong></p>
+      <p>① <strong style="color:var(--gold)">必选字段最小化</strong>：仅 id/order/title/period/color/narrative 必填，其余均为可选（?）</p>
+      <p>② <strong style="color:var(--gold)">渐进增强</strong>：仅填 narrative → 叙事版可用；加上 groundedTheory → 学术版解锁</p>
+      <p>③ <strong style="color:var(--gold)">类型安全</strong>：TypeScript interface 在编译时检查JSON结构完整性</p>
+      <p>④ <strong style="color:var(--gold)">人类可编辑</strong>：纯文本JSON，非技术人员可直接修改叙事文字</p>
+      <p style="margin-top:8px;color:var(--t3)">数据量：5阶段 × (叙事~2500字 + 编码~150条) ≈ 2万字结构化数据</p>
+    </div>
+  </div>
+</div>
+
+<!-- ====== PART 3: Dual Mode ====== -->
+<h2>图三 · 叙事/学术双模式引擎</h2>
+
+<div class="layer-box accent">
+  <div class="layer-title">核心机制：一份 StageData → 两套渲染器 <em>— ViewToggle 控制 mode state</em></div>
+</div>
+
+<div class="row">
+  <div class="flow-v" style="flex:1;min-width:320px">
+    <div style="font-size:.68rem;color:var(--t2);margin-bottom:8px"><span class="pill gold">叙事模式</span> narrative.mode</div>
+    <div class="flow-h">
+      <div class="bb" style="min-width:90px">stage.narrative<br>.heading</div>
+      <div class="arrow-right">→</div>
+      <div class="bb" style="min-width:90px">场景化<br>开头段落</div>
+    </div>
+    <div class="flow-h">
+      <div class="bb" style="min-width:90px">stage.narrative<br>.summary</div>
+      <div class="arrow-right">→</div>
+      <div class="bb accent" style="min-width:90px">180-250字<br>精确归纳</div>
+    </div>
+    <div class="flow-h">
+      <div class="bb" style="min-width:90px">stage.narrative<br>.causalChains</div>
+      <div class="arrow-right">→</div>
+      <div class="bb" style="min-width:90px">因果链图<br>贝塞尔连线</div>
+    </div>
+    <div class="flow-h">
+      <div class="bb" style="min-width:90px">stage.events</div>
+      <div class="arrow-right">→</div>
+      <div class="bb" style="min-width:90px">竖版时间线<br>年份+事件</div>
+    </div>
+    <div class="flow-h">
+      <div class="bb" style="min-width:90px">stage.system<br>Evolution</div>
+      <div class="arrow-right">→</div>
+      <div class="bb" style="min-width:90px">系统演进<br>模块对比</div>
+    </div>
+  </div>
+  <div class="divider"></div>
+  <div class="flow-v" style="flex:1;min-width:320px">
+    <div style="font-size:.68rem;color:var(--t2);margin-bottom:8px"><span class="pill c4">学术模式</span> academic.mode</div>
+    <div class="flow-h">
+      <div class="bb" style="min-width:90px">gT.paradigm<br>Model</div>
+      <div class="arrow-right">→</div>
+      <div class="bb accent" style="min-width:100px">六要素盒子<br>贝塞尔连线</div>
+    </div>
+    <div class="flow-h">
+      <div class="bb" style="min-width:90px">gT.element<br>Details[]</div>
+      <div class="arrow-right">→</div>
+      <div class="bb" style="min-width:100px">六要素展开<br>概念+来源</div>
+    </div>
+    <div class="flow-h">
+      <div class="bb" style="min-width:90px">gT.coding<br>Matrix</div>
+      <div class="arrow-right">→</div>
+      <div class="bb" style="min-width:100px">编码矩阵<br>三列表</div>
+    </div>
+    <div class="flow-h">
+      <div class="bb" style="min-width:90px">data-sources<br>.json</div>
+      <div class="arrow-right">→</div>
+      <div class="bb" style="min-width:100px">来源面板<br>可点击URL</div>
+    </div>
+    <div class="flow-h">
+      <div class="bb" style="min-width:90px">stage.coding<br>Summary</div>
+      <div class="arrow-right">→</div>
+      <div class="bb" style="min-width:100px">编码统计<br>总览卡片</div>
+    </div>
+  </div>
+</div>
+
+<div class="note">
+<strong>技术实现：</strong>StageSection组件根据全局 <code>mode</code> state 条件渲染 NarrativeView 或 AcademicView。两者共享同一个 <code>stage</code> 数据对象，只是从不同字段取数据。ViewToggle 按钮切换 mode 时，GSAP 执行淡入淡出过渡动画（0.3s ease）。
+</div>
+
+<!-- ====== PART 4: Component Architecture ====== -->
+<h2>图四 · 组件分层架构</h2>
+
+<div class="flow-v">
+  <div class="layer-box accent" style="width:100%">
+    <div class="layer-title">L0 · 入口层 <span class="tag tsx">page.tsx</span> <span class="tag tsx">HomeClient.tsx</span></div>
+    <div class="row">
+      <div class="card col2"><h4>page.tsx (Server)</h4><p>静态import JSON数据<br>传入 HomeClient</p></div>
+      <div class="card col2"><h4>HomeClient.tsx (Client)</h4><p>"use client" · mode state · 组合所有组件<br>5个StageSection + 3个底部图表</p></div>
+    </div>
+  </div>
+  <div class="arrow-down">▼</div>
+  <div class="layer-box" style="width:100%">
+    <div class="layer-title">L1 · 布局层 <span class="tag tsx">3 components</span></div>
+    <div class="grid3">
+      <div class="cell"><h4>Hero</h4><p style="font-size:.62rem;color:var(--t2)">Canvas 2D · 500粒子<br>项目标题+方法论标注</p></div>
+      <div class="cell"><h4>NavBar</h4><p style="font-size:.62rem;color:var(--t2)">五阶段锚点 · 周期标注<br>IntersectionObserver高亮</p></div>
+      <div class="cell"><h4>Footer</h4><p style="font-size:.62rem;color:var(--t2)">六类来源链接<br>研究团队署名</p></div>
+    </div>
+  </div>
+  <div class="arrow-down">▼</div>
+  <div class="layer-box" style="width:100%">
+    <div class="layer-title">L2 · 阶段层 <span class="tag tsx">5 components</span> <span class="tag tsx">× 5 stages</span></div>
+    <div class="row">
+      <div class="card accent col2"><h4>StageSection</h4><p>双模式容器 · 阶段色主题<br>阶段编号+标题+时间范围</p></div>
+      <div class="card col3"><h4>NarrativeView</h4><p>摘要 · 因果链 · 时间线 · 系统演进</p></div>
+      <div class="card col3"><h4>AcademicView</h4><p>范式模型 · 六要素 · 编码矩阵 · 来源面板</p></div>
+      <div class="card col3"><h4>CausalChain</h4><p>动因→行为→结果 SVG水平连线</p></div>
+      <div class="card col3"><h4>EventTimeline</h4><p>CSS Grid竖版 · 左侧年份轴</p></div>
+    </div>
+  </div>
+  <div class="arrow-down">▼</div>
+  <div class="layer-box" style="width:100%">
+    <div class="layer-title">L3 · 图表层 <span class="tag tsx">4 components</span></div>
+    <div class="grid4">
+      <div class="cell" style="border-top:3px solid var(--c1)"><h4>Fig0Panorama</h4><p style="font-size:.6rem;color:var(--t2)">横版五阶段全景<br>阶段卡片+连接线</p></div>
+      <div class="cell" style="border-top:3px solid var(--c3)"><h4>OverviewDiagram</h4><p style="font-size:.6rem;color:var(--t2)">竖版时间线总图<br>模块徽章+事件芯片</p></div>
+      <div class="cell" style="border-top:3px solid var(--c4)"><h4>FigAParadigmShift</h4><p style="font-size:.6rem;color:var(--t2)">范式跃迁对比<br>内聚→外溢</p></div>
+      <div class="cell" style="border-top:3px solid var(--c5)"><h4>ParadigmModel</h4><p style="font-size:.6rem;color:var(--t2)">六要素盒子模型<br>贝塞尔连线(仅S1)</p></div>
+    </div>
+  </div>
+  <div class="arrow-down">▼</div>
+  <div class="layer-box g" style="width:100%">
+    <div class="layer-title">L4 · 交互/动画/学术层 <span class="tag tsx">8 components</span></div>
+    <div class="row">
+      <div class="card col3"><h4>ViewToggle</h4><p>叙事/学术切换按钮</p></div>
+      <div class="card col3"><h4>ScrollReveal</h4><p>GSAP ScrollTrigger<br>渐入动画包装器</p></div>
+      <div class="card col3"><h4>ImageSlot</h4><p>src=null → 虚线占位框<br>src=path → 图片展示</p></div>
+      <div class="card col3"><h4>TransitionBridge</h4><p>阶段间过渡 · 梯度文字<br>前3/后2双栏预览</p></div>
+      <div class="card col3"><h4>ProgressBar</h4><p>页面阅读进度条</p></div>
+      <div class="card col3"><h4>ParticleCanvas</h4><p>Hero粒子系统 · 500粒子<br>Canvas 2D实时演算</p></div>
+      <div class="card col3"><h4>CodingTable</h4><p>编码矩阵 · 三列表<br>开放→主轴→选择</p></div>
+      <div class="card col3"><h4>SourcePanel</h4><p>来源面板 · 可点击<br>内外来源区分</p></div>
+    </div>
+  </div>
+</div>
+
+<!-- ====== PART 5: 5-Stage Evolution ====== -->
+<h2>图五 · 五阶段演进模型：动因→行为→结果因果链路</h2>
+
+<table>
+<tr><th style="width:4%">#</th><th style="width:12%">阶段</th><th style="width:10%">时期</th><th style="width:22%">动因</th><th style="width:28%">关键行为</th><th style="width:24%">组织结果</th></tr>
+<tr>
+  <td><span class="pill c1">01</span></td>
+  <td><strong style="color:var(--c1)">萌发奠基</strong></td>
+  <td>1999-2003</td>
+  <td>新厂建设、空白起点、国际对标压力</td>
+  <td>引入韩国HANA造船ERP · CAD/CAM · Tribon三维设计</td>
+  <td>基础网络建成 · 设计/制造独立信息化工具就位 · 单点应用</td>
+</tr>
+<tr>
+  <td><span class="pill c2">02</span></td>
+  <td><strong style="color:var(--c2)">内化标准</strong></td>
+  <td>2004-2008</td>
+  <td>总装化造船模式确立 · 管理规范化需求</td>
+  <td>SEM系统上线 · OA部署 · 标准工时体系 · CAPP工艺规划</td>
+  <td>管理流程从纸质→系统 · 数据采集规范化 · 系统间孤立</td>
+</tr>
+<tr>
+  <td><span class="pill c3">03</span></td>
+  <td><strong style="color:var(--c3)">调适构建</strong></td>
+  <td>2009-2014</td>
+  <td>产能瓶颈 · 多型船并行建造管理挑战</td>
+  <td>二次开发SEM · 自主中间件 · 引入韩国CIX系统 · PLM系统</td>
+  <td>自主开发能力形成 · "由用转改" · 系统集成度仍低</td>
+</tr>
+<tr>
+  <td><span class="pill c4">04</span></td>
+  <td><strong style="color:var(--c4)">两化融合</strong></td>
+  <td>2015-2019</td>
+  <td>"中国制造2025" · 两化融合贯标政策窗口</td>
+  <td>工信部智能制造示范 · 工业互联网平台 · 智能车间</td>
+  <td>信息化与工业化深度融合 · 数字化成为核心竞争力</td>
+</tr>
+<tr>
+  <td><span class="pill c5">05</span></td>
+  <td><strong style="color:var(--c5)">自主生态</strong></td>
+  <td>2020-2025</td>
+  <td>自主可控战略 · 国产化替代浪潮</td>
+  <td>SWS-TIME自主研发 · 供应链协同平台 · 省级工业互联网</td>
+  <td>自主数字生态 · 产业链外溢 · 从"跟跑"到"领跑"</td>
+</tr>
+</table>
+
+<div class="stage-bar"><div class="s1"></div><div class="s2"></div><div class="s3"></div><div class="s4"></div><div class="s5"></div></div>
+
+<div class="note">
+<strong>范式跃迁标记：</strong>S3→S4之间的虚线框标注"从内聚到外溢"——S1-S3是组织内IT能力的内聚式积累，S4-S5是面向产业链的外溢式重构。这一转折点与2015年两化融合国家政策窗口高度吻合。
+</div>
+
+<!-- ====== PART 6: SKILL Architecture ====== -->
+<h2>图六 · 三SKILL渐进体系</h2>
+
+<div class="layer-box accent">
+  <div class="layer-title">方法论可复用化：从一个项目到一套SKILL生成器</div>
+</div>
+
+<div class="flow-h">
+  <div class="bb" style="min-width:180px">
+    <div class="l"><span class="pill gold">SKILL 1</span></div>
+    <div class="s" style="margin-top:4px"><strong>数字化叙事生成器</strong></div>
+    <div class="s">仅需2个JSON</div>
+    <hr style="border-color:var(--border);margin:6px 0">
+    <div class="s">site-config + stage-N</div>
+    <div class="s">narrative字段</div>
+    <div class="s">→ 史诗叙事网站</div>
+  </div>
+  <div class="arrow-right" style="font-size:1.2rem">→</div>
+  <div class="bb" style="min-width:180px">
+    <div class="l"><span class="pill c4">SKILL 2</span></div>
+    <div class="s" style="margin-top:4px"><strong>扎根理论生成器</strong></div>
+    <div class="s">完整groundedTheory</div>
+    <hr style="border-color:var(--border);margin:6px 0">
+    <div class="s">+ 三级编码字段</div>
+    <div class="s">+ 范式模型 · 编码矩阵</div>
+    <div class="s">→ 学术双模式网站</div>
+  </div>
+  <div class="arrow-right" style="font-size:1.2rem;opacity:.4">→</div>
+  <div class="bb" style="min-width:180px;opacity:.6">
+    <div class="l"><span class="pill c5">SKILL 3</span></div>
+    <div class="s" style="margin-top:4px"><strong>知识图谱生成器</strong></div>
+    <div class="s">未来规划</div>
+    <hr style="border-color:var(--border);margin:6px 0">
+    <div class="s">NER实体识别</div>
+    <div class="s">关系抽取 · RDF</div>
+    <div class="s">→ 图数据库查询</div>
+  </div>
+</div>
+
+<div class="row" style="margin-top:12px">
+  <div class="card col3"><h4>数据要求</h4><p>叙事：2 JSON<br>扎根：2 JSON + 编码表<br>图谱：以上 + NER模型</p></div>
+  <div class="card col3"><h4>输出形式</h4><p>叙事：单模式网站<br>扎根：双模式网站<br>图谱：交互式图可视化</p></div>
+  <div class="card col3"><h4>学术价值</h4><p>叙事：公众传播<br>扎根：论文支撑<br>图谱：理论建模</p></div>
+</div>
+
+<!-- ====== PART 7: Data Flow ====== -->
+<h2>图七 · 数据流转全景</h2>
+
+<div class="flow-h">
+  <div class="bb"><div class="s">源材料</div>597万字<br>docx/txt/pdf</div>
+  <div class="arrow-right">→</div>
+  <div class="bb"><div class="s">人工编码</div>Nvivo/Excel<br>三级编码表</div>
+  <div class="arrow-right">→</div>
+  <div class="bb accent"><div class="s">JSON结构化</div>stage-N.json<br>含编码数据</div>
+  <div class="arrow-right">→</div>
+  <div class="bb"><div class="s">TypeScript</div>编译时类型<br>校验</div>
+  <div class="arrow-right">→</div>
+  <div class="bb"><div class="s">page.tsx</div>静态import<br>数据注入</div>
+  <div class="arrow-right">→</div>
+  <div class="bb g"><div class="s">React渲染</div>22组件<br>双模式</div>
+  <div class="arrow-right">→</div>
+  <div class="bb g"><div class="s">静态导出</div>out/<br>file://可用</div>
+</div>
+
+<div class="note">
+<strong>不可逆的编译链：</strong>源材料 → 编码 → JSON 是人工知识提取过程（不可逆）。JSON → 网站是纯机械转换（可逆且可复现）。这确保了<strong style="color:var(--gold)">学术证据链的完整性</strong>：编码表中的每一行都可以通过JSON追溯到渲染页面上的具体位置。
+</div>
+
+<!-- ====== PART 8: Technology Stack ====== -->
+<h2>图八 · 技术栈分层</h2>
+
+<table>
+<tr><th style="width:14%">层级</th><th style="width:26%">技术</th><th style="width:24%">用途</th><th>版本</th></tr>
+<tr><td><strong>框架</strong></td><td>Next.js (App Router)</td><td>SSG预渲染 · 静态导出 · 文件路由</td><td>14.2</td></tr>
+<tr><td><strong>语言</strong></td><td>TypeScript</td><td>类型安全 · JSON schema校验</td><td>5.x</td></tr>
+<tr><td><strong>样式</strong></td><td>Tailwind CSS</td><td>组件级样式隔离 · CSS变量驱动主题</td><td>3.4</td></tr>
+<tr><td><strong>动画</strong></td><td>GSAP (ScrollTrigger) + Canvas 2D</td><td>滚动驱动动画 · 粒子系统</td><td>3.15</td></tr>
+<tr><td><strong>图表</strong></td><td>SVG (内联)</td><td>贝塞尔连线 · 架构图 · 范式模型</td><td>—</td></tr>
+<tr><td><strong>数据</strong></td><td>JSON (public/data/)</td><td>站点配置 · 阶段数据 · 来源清单</td><td>—</td></tr>
+<tr><td><strong>字体</strong></td><td>思源宋体 · 思源黑体 · JetBrains Mono</td><td>标题庄重 · 正文清晰 · 编码专业</td><td>—</td></tr>
+<tr><td><strong>构建</strong></td><td>Next.js Static Export</td><td>output: "export" · 相对路径 · file://可用</td><td>—</td></tr>
+<tr><td><strong>部署</strong></td><td>GitHub · 任意静态服务器</td><td>零运行时依赖 · 双击打开</td><td>—</td></tr>
+</table>
+
+<!-- ====== PART 9: Color & Design ====== -->
+<h2>图九 · 设计Token体系</h2>
+
+<div class="row">
+  <div class="card col2" style="background:var(--c1);border:none"><h4 style="color:#fff">#4A8AC9</h4><p style="color:rgba(255,255,255,.7)">S1 萌发奠基 · 初创蓝</p></div>
+  <div class="card col2" style="background:var(--c2);border:none"><h4 style="color:#fff">#5A9ABF</h4><p style="color:rgba(255,255,255,.7)">S2 内化标准 · 标准蓝灰</p></div>
+  <div class="card col2" style="background:var(--c3);border:none"><h4 style="color:#fff">#6A8AAF</h4><p style="color:rgba(255,255,255,.7)">S3 调适构建 · 过渡灰蓝</p></div>
+  <div class="card col2" style="background:var(--c4);border:none"><h4 style="color:#fff">#C94C2C</h4><p style="color:rgba(255,255,255,.7)">S4 两化融合 · 转折红</p></div>
+  <div class="card col2" style="background:var(--c5);border:none"><h4 style="color:#fff">#8B4CC9</h4><p style="color:rgba(255,255,255,.7)">S5 自主生态 · 紫金</p></div>
+</div>
+
+<div class="row" style="margin-top:8px">
+  <div class="card col3" style="background:#0A1628;border:1px solid var(--border)">
+    <h4 style="color:#E8E0D0">背景 #0A1628</h4><p style="color:var(--t2)">深海蓝黑 · 工业感</p></div>
+  <div class="card col3" style="background:#0D1F33;border:1px solid var(--border)">
+    <h4 style="color:#E8E0D0">卡片 #0D1F33</h4><p style="color:var(--t2)">微亮区分 · 层次</p></div>
+  <div class="card col3" style="background:var(--gold);border:none">
+    <h4 style="color:#000">点睛 #C9A84C</h4><p style="color:rgba(0,0,0,.7)">东方金色 · 学术典雅</p></div>
+</div>
+
+<table style="margin-top:12px">
+<tr><th>Token</th><th>用途</th><th>值</th></tr>
+<tr><td><code>--color-bg</code></td><td>主背景</td><td>#0A1628</td></tr>
+<tr><td><code>--color-card</code></td><td>卡片/表面</td><td>#0D1F33</td></tr>
+<tr><td><code>--color-text</code></td><td>主文字</td><td>#E8E0D0</td></tr>
+<tr><td><code>--color-accent</code></td><td>金色点缀 · 链接 · 标题线</td><td>#C9A84C</td></tr>
+<tr><td><code>--color-pivot</code></td><td>范式跃迁标注 · 红色警示</td><td>#C94C2C</td></tr>
+<tr><td><code>--font-heading</code></td><td>标题 · Hero · 阶段名</td><td>Source Han Serif CN</td></tr>
+<tr><td><code>--font-body</code></td><td>正文 · 摘要 · 说明</td><td>Source Han Sans CN</td></tr>
+<tr><td><code>--font-mono</code></td><td>编码 · 数据 · 代码</td><td>JetBrains Mono</td></tr>
+</table>
+
+<!-- ====== PART 10: Build Flow ====== -->
+<h2>图十 · 构建与导出流程</h2>
+
+<div class="flow-h">
+  <div class="bb"><div class="l">npm run dev</div><div class="s">开发模式<br>localhost:3000</div></div>
+  <div class="arrow-right">│</div>
+  <div class="bb accent"><div class="l">修改JSON/组件</div><div class="s">热更新 HMR<br>即时预览</div></div>
+  <div class="arrow-right">│</div>
+  <div class="bb"><div class="l">npm run build</div><div class="s">next build<br>SSG预渲染</div></div>
+  <div class="arrow-right">→</div>
+  <div class="bb g"><div class="l">out/</div><div class="s">静态文件包<br>双击打开</div></div>
+</div>
+
+<div class="row" style="margin-top:8px">
+  <div class="card col3"><h4>开发环境</h4><p>next dev · 热更新<br>修改JSON即时预览</p></div>
+  <div class="card col3"><h4>SSG预渲染</h4><p>next build · 全页面静态化<br>数据在构建时内嵌</p></div>
+  <div class="card col3"><h4>独立包</h4><p>out/ · 零依赖<br>双击index.html即用</p></div>
+</div>
+
+<div class="note">
+<strong>静态导出约束：</strong>不使用 fetch()（file://不支持）· 图片使用相对路径 · 数据通过静态import加载 · 无API路由 · 无服务端组件数据请求。这些约束确保了导出的HTML包在任何环境下都能直接打开。
+</div>
+
+<!-- ====== PART 11: Evidence Traceability ====== -->
+<h2>图十一 · 证据追溯链</h2>
+
+<div class="flow-h">
+  <div class="bb"><div class="s">源文档</div>597万字<br>docx/pdf/txt</div>
+  <div class="arrow-right">→</div>
+  <div class="bb accent"><div class="s">编码表</div>！！全阶段编码<br>表完善0424.xlsx</div>
+  <div class="arrow-right">→</div>
+  <div class="bb"><div class="s">stage-N.json</div>groundedTheory<br>字段</div>
+  <div class="arrow-right">→</div>
+  <div class="bb"><div class="s">AcademicView</div>编码矩阵<br>来源面板</div>
+  <div class="arrow-right">→</div>
+  <div class="bb g"><div class="s">读者</div>点击来源<br>验证证据</div>
+</div>
+
+<table>
+<tr><th>追溯层级</th><th>可查询信息</th><th>示例</th></tr>
+<tr><td><strong>概念级</strong></td><td>每个开放编码概念及其来源文件</td><td>"信息孤岛" ← N1-SEM实施报告-2005</td></tr>
+<tr><td><strong>要素级</strong></td><td>六要素中每个要素包含的概念列表</td><td>动因要素：概念A、B、C... (共12条)</td></tr>
+<tr><td><strong>阶段级</strong></td><td>每个阶段的编码统计与来源分布</td><td>S3：开放编码87条，来源N1(42)/S2(28)/S3(17)</td></tr>
+<tr><td><strong>全文级</strong></td><td>六类来源的总规模与覆盖面</td><td>N1内部档案242.9万字，S3行业媒体251.9万字</td></tr>
+</table>
+
+<!-- ====== PART 12: Research Contribution ====== -->
+<h2>图十二 · 学术贡献与创新点</h2>
+
+<div class="grid2">
+  <div class="cell" style="border-left:3px solid var(--gold)">
+    <div class="icon">📊</div>
+    <h4>方法论创新</h4>
+    <p style="font-size:.65rem;color:var(--t2)">将Strauss & Corbin扎根理论三级编码<br>从PDF论文迁移到交互式Web环境<br>实现"编码→叙事→证据"一体化呈现</p>
+  </div>
+  <div class="cell" style="border-left:3px solid var(--gold)">
+    <div class="icon">🏭</div>
+    <h4>案例贡献</h4>
+    <p style="font-size:.65rem;color:var(--t2)">首个从五阶段因果链路视角<br>系统刻画中国造船业数字化转型的<br>纵向单案例研究</p>
+  </div>
+  <div class="cell" style="border-left:3px solid var(--gold)">
+    <div class="icon">🔄</div>
+    <h4>可复用性</h4>
+    <p style="font-size:.65rem;color:var(--t2)">提炼为2个SKILL生成器<br>下一项同类研究可在数天内<br>复现同等交互叙事质量</p>
+  </div>
+  <div class="cell" style="border-left:3px solid var(--gold)">
+    <div class="icon">📖</div>
+    <h4>学术传播</h4>
+    <p style="font-size:.65rem;color:var(--t2)">突破论文PDF的静态表达<br>叙事模式面向公众传播<br>学术模式面向同行验证</p>
+  </div>
+</div>
+
+<div class="note" style="margin-top:16px">
+<strong>理论贡献：</strong>识别出制造企业数字化转型的"内聚→外溢"范式跃迁机制——前三个阶段是组织内IT能力的积累（内聚），后两个阶段是面向产业链的生态构建（外溢）。2015年的两化融合政策窗口是关键的转折催化剂。这一发现丰富了企业数字化转型的阶段理论，为后发制造企业提供了可参照的演进路径。
+</div>
+
+<div style="text-align:center;margin-top:48px;font-size:.68rem;color:var(--t3)">
+外高桥造船数智化演进历程 · 系统架构与设计全图 · v2.0 · 2026-05<br>
+关联：<a href="out_项目总结_外高桥造船数智化演进.html" style="color:var(--a)">项目总结</a> ·
+SKILL：digitization-narrative / digitization-grounded-theory · 研究团队：江苏科技大学
+</div>
+
+</div>
+</body>
+</html>

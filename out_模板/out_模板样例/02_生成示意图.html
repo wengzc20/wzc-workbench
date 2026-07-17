@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>交互课坊（案例）· 课件生成示意图 (Paper)</title>
+<style>
+:root {
+  --bg: #fdf6e8;
+  --surface: #fefcf6;
+  --border: #d6cbb5;
+  --text: #3a3226;
+  --text-secondary: #6b5e4a;
+  --text-muted: #9b8d78;
+  --accent: #8b3a3a;
+  --accent-green: #4a7c59;
+  --accent-orange: #b8702e;
+  --accent-purple: #6b4c8a;
+  --accent-blue: #3a5a8b;
+  --code-bg: #f5eeda;
+  --shadow: 0 1px 4px rgba(0,0,0,0.06);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: -apple-system, 'Noto Serif SC', 'Songti SC', 'Noto Sans SC', sans-serif;
+  background: var(--bg); color: var(--text); padding: 48px 24px;
+  background-image:
+    linear-gradient(0deg, transparent 24px, rgba(139,119,90,0.06) 25px),
+    linear-gradient(90deg, transparent 24px, rgba(139,119,90,0.04) 25px);
+  background-size: 25px 25px;
+}
+.wrapper { max-width: 1100px; margin: 0 auto; }
+
+h1 { text-align: center; font-size: 1.4rem; font-weight: 700; margin-bottom: 6px; }
+h1 span { color: var(--accent); }
+.subtitle { text-align: center; font-size: 0.8rem; color: var(--text-secondary); margin-bottom: 48px; }
+
+.section-title {
+  font-size: 1.05rem; font-weight: 700; margin: 48px 0 20px;
+  padding-left: 14px; border-left: 4px solid var(--accent);
+  font-family: 'Noto Serif SC', 'Songti SC', serif;
+}
+.section-title em { font-weight: 400; color: var(--text-secondary); font-size: 0.85rem; }
+
+/* ===== Part 1: Input Files ===== */
+.input-row { display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; }
+.input-file {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 10px; padding: 20px; width: 300px; box-shadow: var(--shadow);
+}
+.input-file .icon { font-size: 1.5rem; margin-bottom: 10px; }
+.input-file .name { font-weight: 700; font-size: 0.9rem; margin-bottom: 4px; }
+.input-file .desc { font-size: 0.7rem; color: var(--text-secondary); margin-bottom: 12px; }
+.input-file .preview {
+  background: var(--code-bg); border-radius: 6px; padding: 10px 12px;
+  font-size: 0.65rem; color: var(--text-secondary); line-height: 1.6;
+  border: 1px solid var(--border); max-height: 160px; overflow: hidden;
+}
+.input-file .preview .hl { color: var(--accent); font-weight: 600; }
+.input-file .preview .kw { color: var(--accent-orange); font-weight: 600; }
+.input-file .preview .cm { color: var(--text-muted); }
+
+.arrow-big { text-align: center; font-size: 1.3rem; color: var(--accent); margin: 24px 0; }
+
+/* ===== Part 2: Key Design Features ===== */
+.feature-row { display: flex; gap: 16px; flex-wrap: wrap; justify-content: center; }
+.feature-card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 10px; padding: 20px; width: 230px; box-shadow: var(--shadow);
+}
+.feature-card .f-icon { font-size: 1.3rem; margin-bottom: 8px; }
+.feature-card .f-name { font-weight: 700; font-size: 0.82rem; margin-bottom: 4px; }
+.feature-card .f-desc { font-size: 0.65rem; color: var(--text-secondary); margin-bottom: 10px; line-height: 1.5; }
+.feature-card .f-visual {
+  background: var(--code-bg); border-radius: 6px; padding: 10px;
+  font-size: 0.6rem; color: var(--text-secondary); line-height: 1.5;
+  border: 1px solid var(--border);
+}
+
+/* ===== Part 3: Dual Panel Demo ===== */
+.panel-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.panel-card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 10px; overflow: hidden; box-shadow: var(--shadow);
+}
+.panel-card .panel-tag {
+  display: inline-block; padding: 2px 10px; border-radius: 4px;
+  font-size: 0.7rem; font-weight: 700; margin: 16px 0 4px 16px;
+}
+.panel-theory .panel-tag { background: var(--accent-blue); color: #fff; }
+.panel-case   .panel-tag { background: var(--accent-orange); color: #fff; }
+.panel-discus .panel-tag { background: var(--accent-purple); color: #fff; }
+.panel-docs   .panel-tag { background: var(--accent-green); color: #fff; }
+
+.panel-card .panel-title { font-size: 0.85rem; font-weight: 700; padding: 0 16px 4px; }
+.panel-card .panel-sub { font-size: 0.7rem; color: var(--text-secondary); padding: 0 16px 12px; }
+
+.panel-card .pane-body { border-top: 1px solid var(--border); padding: 14px; min-height: 160px; font-size: 0.65rem; line-height: 1.6; }
+.panel-card .pane-body .point { margin: 3px 0; }
+.panel-card .pane-body .point::before { content: "• "; color: var(--accent); }
+.panel-card .pane-body .analogy {
+  background: #faf4e8; border-left: 3px solid var(--accent);
+  padding: 6px 10px; margin: 6px 0; font-size: 0.6rem; color: var(--text-secondary);
+  border-radius: 0 4px 4px 0;
+}
+.panel-card .pane-body .case-block {
+  background: #fdf3e4; border-left: 3px solid var(--accent-orange);
+  padding: 6px 10px; margin: 6px 0; font-size: 0.6rem; border-radius: 0 4px 4px 0;
+}
+.panel-card .pane-body .case-block strong { color: var(--accent-orange); }
+.panel-card .pane-body .qa-item {
+  margin: 4px 0; padding: 4px 8px; border-radius: 4px;
+  font-size: 0.6rem; cursor: default;
+}
+.panel-card .pane-body .qa-item.q { color: var(--accent-purple); font-weight: 600; }
+.panel-card .pane-body .qa-item.a {
+  color: var(--text-muted); display: none;
+  background: #f6f0f8; border-left: 2px solid var(--accent-purple);
+}
+.panel-card .pane-body .qa-item.a.show { display: block; }
+.panel-card .pane-body .doc-mini {
+  display: flex; align-items: center; gap: 6px; padding: 4px 8px;
+  background: var(--surface); border: 1px solid var(--border); border-radius: 4px;
+  margin: 3px 0; font-size: 0.58rem;
+}
+.panel-card .pane-body .doc-mini .pdf-icon { color: var(--accent); font-weight: 700; }
+
+/* Tags */
+.tag-sm { font-size: 0.6rem; padding: 1px 6px; border-radius: 3px; }
+.tag-accent { background: var(--accent); color: #fff; }
+.tag-green  { background: var(--accent-green); color: #fff; }
+.tag-orange { background: var(--accent-orange); color: #fff; }
+.tag-blue   { background: var(--accent-blue); color: #fff; }
+.tag-purple { background: var(--accent-purple); color: #fff; }
+
+/* ===== Part 4: Theme Variants ===== */
+.theme-row { display: flex; gap: 16px; justify-content: center; }
+.theme-preview {
+  width: 200px; border-radius: 10px; overflow: hidden; box-shadow: var(--shadow);
+  border: 1px solid var(--border);
+}
+.theme-preview .t-bar {
+  height: 8px;
+}
+.theme-preview .t-body {
+  padding: 14px; font-size: 0.6rem; line-height: 1.6;
+}
+.theme-preview .t-body .t-line { height: 3px; border-radius: 2px; margin: 6px 0; }
+.t-paper { background: #fefcf6; }
+.t-paper .t-bar { background: #8b3a3a; }
+.t-paper .t-body { background: #fdf6e8; }
+.t-paper .t-body .t-line { background: #d6cbb5; }
+.t-paper .t-label { color: #8b3a3a; font-weight: 700; font-size: 0.7rem; margin-bottom: 4px; }
+
+.t-modern { background: #fff; }
+.t-modern .t-bar { background: #2563eb; }
+.t-modern .t-body { background: #f8f9fa; }
+.t-modern .t-body .t-line { background: #e2e8f0; }
+.t-modern .t-label { color: #2563eb; font-weight: 700; font-size: 0.7rem; margin-bottom: 4px; }
+
+.t-dark { background: #0d1117; }
+.t-dark .t-bar { background: #539bf5; }
+.t-dark .t-body { background: #161b22; }
+.t-dark .t-body .t-line { background: #30363d; }
+.t-dark .t-label { color: #539bf5; font-weight: 700; font-size: 0.7rem; margin-bottom: 4px; }
+
+/* Flow */
+.flow { display: flex; align-items: center; gap: 12px; justify-content: center; flex-wrap: wrap; margin: 20px 0; }
+.flow-step {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 8px; padding: 12px 16px; text-align: center; font-size: 0.75rem;
+  box-shadow: var(--shadow);
+}
+.flow-arrow { color: var(--accent); font-size: 1rem; }
+
+/* mock kb nav */
+.kb-hint {
+  display: inline-block; background: var(--code-bg); border: 1px solid var(--border);
+  padding: 1px 5px; border-radius: 3px; font-size: 0.55rem; margin: 0 2px;
+}
+</style>
+</head>
+<body>
+<div class="wrapper">
+
+<h1><span>交互课坊（案例）</span> · 课件生成示意图</h1>
+<p class="subtitle">三个文件输入 → Skill 结构化 → 单文件 HTML（左理论 + 右案例 + 底部讨论）</p>
+
+<!-- ===== PART 1: Input Files ===== -->
+<div class="section-title">① 输入：三件套 <em>— 教师已有的原始材料，纯 Markdown + PDF</em></div>
+
+<div class="input-row">
+  <div class="input-file">
+    <div class="icon">📝</div>
+    <div class="name">教案 Markdown</div>
+    <div class="desc">知识点 + 企业案例 · 按阶段组织</div>
+    <div class="preview">
+      <span class="hl">## 一、系统规划阶段</span><br>
+      <span class="hl">### 1. 信息系统项目启动</span><br>
+      <span class="kw">**知识点：**</span><br>
+      <span class="cm">项目提出背景、项目目标与范围界定</span><br>
+      <span class="kw">**案例：**</span><br>
+      <span class="cm">A公司2012年投产，年修船86艘</span><br>
+      <span class="cm">目标：建成SRMIS，实现三单统一</span><br>
+      <span class="hl">### 2. 可行性研究</span><br>
+      <span style="color:var(--text-muted);">... 共30个知识块 · 6个阶段</span>
+    </div>
+  </div>
+
+  <div class="input-file">
+    <div class="icon">💬</div>
+    <div class="name">讨论 Markdown</div>
+    <div class="desc">问题 + 参考答案 · 按模块组织</div>
+    <div class="preview">
+      <span class="hl">## 一、系统规划阶段</span><br>
+      <span class="kw">**Q:**</span> 案例中明确提出"三单统一"<br>
+      <span class="cm">是系统核心目标，请解释什么</span><br>
+      <span class="cm">是"三单统一"并说明重要性？</span><br>
+      <span class="kw">**A:**</span> （参考答案）<br>
+      <span class="cm">修理工程单→派工单→完工单</span><br>
+      <span class="cm">三单统一，解决错账漏账...</span><br>
+      <span style="color:var(--text-muted);">... 共24道讨论题 · 5个模块</span>
+    </div>
+  </div>
+
+  <div class="input-file">
+    <div class="icon">📂</div>
+    <div class="name">项目文档</div>
+    <div class="desc">任意子目录 · PDF 格式 · 不限数量</div>
+    <div class="preview">
+      <span class="hl">00_项目文档/</span><br>
+      <span class="cm">├ 详细设计说明书.pdf</span><br>
+      <span class="cm">├ 调研报告.pdf</span><br>
+      <span class="cm">├ 软件业务蓝图.pdf</span><br>
+      <span class="cm">├ 01_调研/</span><br>
+      <span class="cm">│ ├ 调研大纲/</span><br>
+      <span class="cm">│ │ ├ A企业整体情况调研提纲.pdf</span><br>
+      <span class="cm">│ │ └ A修船管理系统_总体调研.pdf</span><br>
+      <span class="cm">│ └ 调研纪要/</span><br>
+      <span style="color:var(--text-muted);">... 共10份项目文档</span>
+    </div>
+  </div>
+</div>
+
+<div class="arrow-big">▼ Skill 自动处理 ▼</div>
+
+<!-- ===== PART 2: Four Output Panel Types ===== -->
+<div class="section-title">② 四大内容区域 <em>— 同一界面内，理论 — 案例 — 讨论 — 文档一体化</em></div>
+
+<div class="panel-grid">
+
+  <!-- LEFT: Theory -->
+  <div class="panel-card panel-theory">
+    <div class="panel-tag">📖 理论区（左侧 38%）</div>
+    <div class="panel-title">§1.1 信息系统项目启动</div>
+    <div class="panel-sub">概念讲解 · 公式 · 生活类比</div>
+    <div class="pane-body">
+      <div class="point">项目提出背景、目标与范围界定</div>
+      <div class="point">项目组织建立——领导小组、项目负责人</div>
+      <div class="point">可行性研究：技术/经济/管理三维分析</div>
+      <div class="analogy">
+        <strong>📖 知识类比</strong><br>
+        项目启动就像盖房子前的"三通一平"——<br>
+        先搞清楚要盖什么、谁来盖、花多少钱
+      </div>
+      <div class="point">总体规划：模块划分、实施计划、系统边界</div>
+    </div>
+  </div>
+
+  <!-- RIGHT: Case -->
+  <div class="panel-card panel-case">
+    <div class="panel-tag">🏭 案例区（右侧 62%）</div>
+    <div class="panel-title">企业案例：大船修船管理系统</div>
+    <div class="panel-sub">真实企业 · 真实数据 · 一一对应知识点</div>
+    <div class="pane-body">
+      <div class="case-block">
+        <strong>背景：</strong>A公司 2012 年投产，年修船 86 艘，需要信息化支撑
+      </div>
+      <div class="case-block">
+        <strong>目标：</strong>建成修船管理系统 SRMIS，实现"生产、外包、经营三单统一"
+      </div>
+      <div class="case-block">
+        <strong>组织：</strong>成立项目领导小组，孙总任组长，姜工任项目负责人
+      </div>
+      <div class="case-block">
+        <strong>规模：</strong>项目总投资约 180万元，系统划分为四大模块
+      </div>
+      <div style="font-size:0.55rem;color:var(--text-muted);margin-top:6px;">
+        📎 相关文档：详细设计说明书.pdf · 调研报告.pdf
+      </div>
+    </div>
+  </div>
+
+  <!-- BOTTOM: Discussion -->
+  <div class="panel-card panel-discus">
+    <div class="panel-tag">💭 讨论区（底部通栏）</div>
+    <div class="panel-title">课堂讨论</div>
+    <div class="panel-sub">渐进披露 · 先想后看 · 投影模式</div>
+    <div class="pane-body">
+      <div class="qa-item q">▶ Q1: 请解释什么是"三单统一"，并说明为什么这一目标对修船企业至关重要？</div>
+      <div class="qa-item a show">A: 三单指修理工程单、派工单、完工单。修船业务中三单数据脱节会导致错账漏账——统一后实现经营-生产-外包数据闭环。</div>
+      <div class="qa-item q">▶ Q2: 从技术、经济、管理三维度，分析该项目的可行性？</div>
+      <div class="qa-item a">A: [点击展开参考答案]</div>
+      <div class="qa-item q">▶ Q3: "面向生产"还是"面向结算"？对比两种设计理念的差异？</div>
+      <div class="qa-item a">A: [点击展开参考答案]</div>
+      <div style="font-size:0.55rem;color:var(--text-muted);margin-top:6px;">
+        <span class="kb-hint">点击展开</span> 查看答案 &nbsp;|&nbsp;
+        <span class="kb-hint">投影模式</span> 全屏展示选中题目
+      </div>
+    </div>
+  </div>
+
+  <!-- DOCS: PDF Center -->
+  <div class="panel-card panel-docs">
+    <div class="panel-tag">📋 文档中心（弹窗）</div>
+    <div class="panel-title">项目文档预览</div>
+    <div class="panel-sub">内嵌 PDF · 按目录分组 · 在线预览/下载</div>
+    <div class="pane-body">
+      <div class="doc-mini">
+        <span class="pdf-icon">📄</span>
+        <span>详细设计说明书.pdf</span>
+        <span style="margin-left:auto;font-size:0.5rem;color:var(--accent-green);">预览</span>
+      </div>
+      <div class="doc-mini">
+        <span class="pdf-icon">📄</span>
+        <span>调研报告.pdf</span>
+        <span style="margin-left:auto;font-size:0.5rem;color:var(--accent-green);">预览</span>
+      </div>
+      <div class="doc-mini">
+        <span class="pdf-icon">📄</span>
+        <span>软件业务蓝图.pdf</span>
+        <span style="margin-left:auto;font-size:0.5rem;color:var(--accent-green);">预览</span>
+      </div>
+      <div class="doc-mini">
+        <span class="pdf-icon">📁</span>
+        <span>01_调研/ &nbsp;— 7份调研文档</span>
+        <span style="margin-left:auto;font-size:0.5rem;color:var(--text-muted);">展开</span>
+      </div>
+      <div style="font-size:0.55rem;color:var(--text-muted);margin-top:6px;">
+        支持内嵌 iframe 预览 + 一键下载
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ===== PART 3: Design Principles ===== -->
+<div class="section-title">③ 设计特性 <em>— 案例课件特有的教学功能</em></div>
+
+<div class="feature-row">
+
+  <div class="feature-card">
+    <div class="f-icon">🔗</div>
+    <div class="f-name">知识点—案例 一一对应</div>
+    <div class="f-desc">每个知识点右侧配一个真实企业案例侧面，理论讲什么，案例就展示什么</div>
+    <div class="f-visual">
+      <div style="display:flex;gap:4px;align-items:center;font-size:0.55rem;">
+        <span class="tag-sm tag-blue">DFD</span> →
+        <span style="color:var(--accent-orange);">真实项目数据流图</span>
+      </div>
+      <div style="display:flex;gap:4px;align-items:center;font-size:0.55rem;margin-top:4px;">
+        <span class="tag-sm tag-blue">ER图</span> →
+        <span style="color:var(--accent-orange);">真实数据库设计</span>
+      </div>
+      <div style="display:flex;gap:4px;align-items:center;font-size:0.55rem;margin-top:4px;">
+        <span class="tag-sm tag-blue">调研</span> →
+        <span style="color:var(--accent-orange);">真实调研纪要</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="feature-card">
+    <div class="f-icon">🎯</div>
+    <div class="f-name">渐进式讨论</div>
+    <div class="f-desc">问题和参考答案分开，学生先思考再看答案，保留"先想后看"的教学节奏</div>
+    <div class="f-visual">
+      <div style="font-size:0.55rem;">
+        <div style="color:var(--accent-purple);margin-bottom:2px;">Q: 三单统一为什么重要？</div>
+        <div style="color:var(--text-muted);">[答案折叠中...]</div>
+        <div style="margin-top:3px;font-size:0.5rem;">👆 点击展开</div>
+      </div>
+      <div style="margin-top:6px;padding:4px;background:#f6f0f8;border-radius:3px;font-size:0.5rem;border-left:2px solid var(--accent-purple);">
+        A: 三单指修理工程单、派工单、完工单...
+      </div>
+    </div>
+  </div>
+
+  <div class="feature-card">
+    <div class="f-icon">⌨️</div>
+    <div class="f-name">纯键盘操作</div>
+    <div class="f-desc">上课不用鼠标，← → 翻知识块，1-6 跳阶段，Ctrl+G 总览，Esc 关闭弹窗</div>
+    <div class="f-visual">
+      <div style="font-size:0.55rem;line-height:1.8;">
+        <span class="kb-hint">← →</span> 切换知识块<br>
+        <span class="kb-hint">1-6</span> 跳转阶段<br>
+        <span class="kb-hint">Ctrl+G</span> 总览面板<br>
+        <span class="kb-hint">Esc</span> 关闭弹窗
+      </div>
+    </div>
+  </div>
+
+  <div class="feature-card">
+    <div class="f-icon">🎨</div>
+    <div class="f-name">三套主题一键切换</div>
+    <div class="f-desc">课堂用 modern（清晰），学生打印用 paper（护眼），机房用 dark（科技感）</div>
+    <div class="f-visual" style="display:flex;gap:6px;">
+      <div style="flex:1;text-align:center;">
+        <div style="height:18px;border-radius:3px 3px 0 0;background:#d6cbb5;"></div>
+        <div style="background:#fdf6e8;padding:4px;font-size:0.45rem;border-radius:0 0 3px 3px;">paper</div>
+      </div>
+      <div style="flex:1;text-align:center;">
+        <div style="height:18px;border-radius:3px 3px 0 0;background:#2563eb;"></div>
+        <div style="background:#f8f9fa;padding:4px;font-size:0.45rem;border-radius:0 0 3px 3px;">modern</div>
+      </div>
+      <div style="flex:1;text-align:center;">
+        <div style="height:18px;border-radius:3px 3px 0 0;background:#539bf5;"></div>
+        <div style="background:#161b22;padding:4px;font-size:0.45rem;border-radius:0 0 3px 3px;color:#fff;">dark</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ===== PART 4: Distribution ===== -->
+<div class="section-title">④ 分发：一个文件夹 <em>— 双击 index.html，零依赖，教室机即插即用</em></div>
+
+<div class="flow" style="margin-bottom:48px;">
+  <div class="flow-step">
+    <span style="font-size:0.65rem;color:var(--text-muted);">教案.md + 讨论.md<br>+ PDF文档</span><br>
+    教师备课
+  </div>
+  <span class="flow-arrow">→</span>
+  <div class="flow-step">
+    Skill<br>
+    生成课件
+  </div>
+  <span class="flow-arrow">→</span>
+  <div class="flow-step" style="border:1.5px solid var(--accent-green);">
+    📁 <span style="color:var(--accent-green);font-weight:600;">courseware/</span><br>
+    <span style="font-size:0.6rem;color:var(--text-secondary);">index.html + 项目文档</span>
+  </div>
+  <span class="flow-arrow">→</span>
+  <div class="flow-step" style="background:var(--accent-green);color:#fff;">
+    🖥️ 双击即用<br>
+    <span style="font-size:0.6rem;opacity:0.8;">U盘 · 课程群 · 机房</span>
+  </div>
+</div>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>交互课坊 · 四类课件总体架构图</title>
+<style>
+:root{--bg:#0d1117;--surface:#161b22;--border:#30363d;--text:#e6edf3;--t2:#8b949e;--t3:#6e7681;--a:#539bf5;--g:#3fb950;--o:#d29922;--code:#1a1a2e}
+:root{--ca:#a371f7;--cf:#5b9bd5;--cm:#f59e0b;--cb:#e8934b}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans SC',sans-serif;background:var(--bg);color:var(--text);padding:40px 24px;display:flex;justify-content:center}
+.w{max-width:1100px}
+h1{text-align:center;font-size:1.5rem;margin-bottom:4px}h1 span{color:var(--a)}
+.sub{text-align:center;color:var(--t2);font-size:.78rem;margin-bottom:40px}
+h2{font-size:.92rem;padding-left:10px;border-left:3px solid var(--a);margin:40px 0 14px}
+
+/* Shared */
+.row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:8px 0}
+.box{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:14px 18px;text-align:center;min-width:120px;font-size:.72rem}
+.box .icon{font-size:1.3rem;margin-bottom:4px}
+.box .label{font-weight:600;font-size:.74rem}
+.box .sub{font-size:.6rem;color:var(--t2);margin-top:2px}
+.box.a{border-color:var(--ca)}.box.f{border-color:var(--cf)}
+.box.m{border-color:var(--cm)}.box.b{border-color:var(--cb)}
+.box.g{border-color:var(--g)}.box.accent{border-color:var(--a)}
+
+.arrow-down{text-align:center;color:var(--t3);font-size:1rem;padding:3px 0}
+.arrow-right{color:var(--a);font-size:1rem;padding:0 6px;display:flex;align-items:center}
+.flow-h{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;margin:10px 0}
+.flow-v{display:flex;flex-direction:column;align-items:center;gap:6px}
+
+.pipe-box{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:10px 14px;font-size:.68rem;text-align:center;min-width:80px}
+.pipe-box.accent{border-color:var(--a)}.pipe-box.green{border-color:var(--g)}
+.pipe-box.a{border-color:var(--ca)}.pipe-box.f{border-color:var(--cf)}
+.pipe-box.m{border-color:var(--cm)}.pipe-box.b{border-color:var(--cb)}
+.pipe-arrow{color:var(--a);font-size:.9rem}
+
+/* 4-column layout */
+.col4{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:10px;margin:10px 0}
+@media(max-width:900px){.col4{grid-template-columns:1fr 1fr}}
+.col4 .col{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:14px;text-align:center}
+.col4 .col .c-icon{font-size:1.3rem;margin-bottom:4px}
+.col4 .col .c-title{font-weight:600;font-size:.74rem;margin-bottom:4px}
+.col4 .col .c-sub{font-size:.6rem;color:var(--t2);line-height:1.6}
+.col4 .col .c-pills{margin-top:6px}
+.col4 .col.a{border-top:3px solid var(--ca)}.col4 .col.f{border-top:3px solid var(--cf)}
+.col4 .col.m{border-top:3px solid var(--cm)}.col4 .col.b{border-top:3px solid var(--cb)}
+
+.pill{display:inline-block;padding:2px 7px;border-radius:3px;font-size:.58rem;font-weight:600;margin:1px}
+.pill.a{background:var(--ca);color:#fff}.pill.f{background:var(--cf);color:#fff}
+.pill.m{background:var(--cm);color:#000}.pill.b{background:var(--cb);color:#000}
+.pill.g{background:var(--g);color:#000}.pill.w{background:var(--t3);color:#fff}
+
+.tag{font-size:.55rem;padding:1px 5px;border-radius:3px;margin:1px}
+.tag.g{background:var(--g);color:#000}.tag.w{background:var(--t3);color:#fff}
+
+.br{width:100%}
+</style>
+</head>
+<body>
+<div class="w">
+
+<h1><span>交互课坊</span> · 四类课件总体架构图</h1>
+<p class="sub">两类输入源 → 两个构建范式 → 四类课件 → 统一输出 → 离线使用</p>
+
+<!-- ====== 1: 四类全景 ====== -->
+<h2>全景架构</h2>
+
+<div class="col4">
+  <div class="col a">
+    <div class="c-icon">🧠</div>
+    <div class="c-title">算法演示类</div>
+    <div class="c-sub">理解算法 · Canvas动画<br>参数滑块 · 代码运行</div>
+    <div class="c-pills"><span class="pill a">范式A</span> <span class="tag g">NNDL 6章</span> <span class="tag g">KG 2章</span></div>
+  </div>
+  <div class="col f">
+    <div class="c-icon">🔀</div>
+    <div class="c-title">流程动画类</div>
+    <div class="c-sub">推演流程 · 步骤递进<br>DFD图解 · 3种动画范式</div>
+    <div class="c-pills"><span class="pill f">范式A</span> <span class="tag g">系统分析 5章</span></div>
+  </div>
+  <div class="col m">
+    <div class="c-icon">📋</div>
+    <div class="c-title">方法案例类</div>
+    <div class="c-sub">做系统 · 项目文档<br>Phase导航 · PDF查看器</div>
+    <div class="c-pills"><span class="pill m">范式B</span> <span class="tag g">修船系统 6阶段</span></div>
+  </div>
+  <div class="col b">
+    <div class="c-icon">💼</div>
+    <div class="c-title">业务案例类</div>
+    <div class="c-sub">分析商业逻辑 · PPT图表<br>模式对比 · 投影讨论</div>
+    <div class="c-pills"><span class="pill b">范式B</span> <span class="tag g">电子商务 10知识点</span></div>
+  </div>
+</div>
+
+<!-- ====== 2: Input → Build → Output ====== -->
+<h2>输入 → 构建 → 输出流程</h2>
+
+<div class="row">
+  <div style="flex:1;min-width:240px">
+    <div style="text-align:center;font-size:.65rem;color:var(--t3);margin-bottom:8px">
+      <span class="pill a">范式A</span><span class="pill f"> 算法·流程类</span>
+    </div>
+    <div class="flow-h">
+      <div class="pipe-box">PPT<br>+教案<br>+Notebook</div>
+      <div class="pipe-arrow">→</div>
+      <div class="pipe-box accent">Skill<br>内容提取</div>
+      <div class="pipe-arrow">→</div>
+      <div class="pipe-box a">chX-config.js<br>Slide数组</div>
+    </div>
+    <div style="text-align:center;color:var(--t3);font-size:.7rem">▼</div>
+    <div class="flow-h">
+      <div class="pipe-box accent">slide-engine.js<br>运行时渲染</div>
+      <div class="pipe-arrow">→</div>
+      <div class="pipe-box accent">Node.js<br>build standalone</div>
+      <div class="pipe-arrow">→</div>
+      <div class="pipe-box green">📁 standalone/</div>
+    </div>
+  </div>
+
+  <div style="width:1px;background:var(--border);align-self:stretch"></div>
+
+  <div style="flex:1;min-width:240px">
+    <div style="text-align:center;font-size:.65rem;color:var(--t3);margin-bottom:8px">
+      <span class="pill m">范式B</span><span class="pill b"> 案例·业务类</span>
+    </div>
+    <div class="flow-h">
+      <div class="pipe-box">教案<br>.docx</div>
+      <div class="pipe-arrow">→</div>
+      <div class="pipe-box accent">python-docx<br>内容提取</div>
+      <div class="pipe-arrow">→</div>
+      <div class="pipe-box m">content.json<br>+ config.json</div>
+    </div>
+    <div style="text-align:center;color:var(--t3);font-size:.7rem">▼</div>
+    <div class="flow-h">
+      <div class="pipe-box accent">python build.py<br>模板替换</div>
+      <div class="pipe-arrow">→</div>
+      <div class="pipe-box accent">cp + 去链接</div>
+      <div class="pipe-arrow">→</div>
+      <div class="pipe-box green">📁 standalone/</div>
+    </div>
+  </div>
+</div>
+
+<!-- ====== 3: Navigation ====== -->
+<h2>四层导航体系</h2>
+
+<div class="flow-h">
+  <div class="box accent" style="min-width:140px"><div class="icon">🏠</div><div class="label">L1 交互课坊</div><div class="sub">index.html<br>四种类型卡片</div></div>
+  <div class="arrow-right">→</div>
+  <div class="box" style="min-width:140px"><div class="icon">📂</div><div class="label">L2 类型页</div><div class="sub">biz-case.html<br>列出课程</div></div>
+  <div class="arrow-right">→</div>
+  <div class="box" style="min-width:140px"><div class="icon">📚</div><div class="label">L3 课程页</div><div class="sub">mis-course.html<br>列出章节</div></div>
+  <div class="arrow-right">→</div>
+  <div class="box green" style="min-width:140px"><div class="icon">📖</div><div class="label">L4 课件内容</div><div class="sub">course.html<br>知识点+讨论</div></div>
+</div>
+
+<div class="row" style="margin-top:12px">
+  <div style="font-size:.62rem;color:var(--t3)"><span class="pill a">算</span> L1=L2=项目根index, L3=courses/{slug}/</div>
+  <div style="font-size:.62rem;color:var(--t3)"><span class="pill f">流</span> L1=L2=项目根index, L3=courses/{slug}/</div>
+  <div style="font-size:.62rem;color:var(--t3)"><span class="pill m">方</span> L1+L2+L3 合→ method-case.html, L4=SPA</div>
+  <div style="font-size:.62rem;color:var(--t3)"><span class="pill b">业</span> L1=hub, L2=biz-case, L3=mis-course, L4=course.html</div>
+</div>
+
+<!-- ====== 4: Cross-cutting ====== -->
+<h2>跨类型统一标准</h2>
+
+<div class="row">
+  <div class="box"><div class="icon">🎨</div><div class="label">主题系统</div><div class="sub">深色(GitHub/Obsidian)<br>浅色(暖纸纹) — 可选</div></div>
+  <div class="box"><div class="icon">📱</div><div class="label">响应式</div><div class="sub">@media 768px断点<br>移动端竖排适配</div></div>
+  <div class="box"><div class="icon">⌨️</div><div class="label">键盘导航</div><div class="sub">← → 翻页<br>1-9 跳模块 · Esc 关闭</div></div>
+  <div class="box"><div class="icon">📦</div><div class="label">单文件输出</div><div class="sub">内联CSS/JS<br>零依赖 · 双击即用</div></div>
+  <div class="box"><div class="icon">🔙</div><div class="label">返回链接</div><div class="sub">每层都有 ← 返回<br>面包屑导航</div></div>
+  <div class="box"><div class="icon">🔗</div><div class="label">跨项目引用</div><div class="sub">相对路径 ../<br>同服务器可跳转</div></div>
+</div>
+
+<!-- ====== 5: Decision ====== -->
+<h2>选型决策</h2>
+
+<div class="flow-h" style="font-size:.68rem">
+  <div class="pipe-box a" style="min-width:100px">需要<br>调参/写代码？</div>
+  <div class="pipe-arrow">→Y</div>
+  <div class="pipe-box a" style="min-width:100px"><strong>算法演示类</strong></div>
+</div>
+<div class="flow-h" style="font-size:.68rem">
+  <div class="pipe-box f" style="min-width:100px">需要<br>步骤推演？</div>
+  <div class="pipe-arrow">→Y</div>
+  <div class="pipe-box f" style="min-width:100px"><strong>流程动画类</strong></div>
+</div>
+<div class="flow-h" style="font-size:.68rem">
+  <div class="pipe-box m" style="min-width:100px">教"怎么做<br>系统"？</div>
+  <div class="pipe-arrow">→Y</div>
+  <div class="pipe-box m" style="min-width:100px"><strong>方法案例类</strong></div>
+</div>
+<div class="flow-h" style="font-size:.68rem">
+  <div class="pipe-box b" style="min-width:100px">教"怎么分析<br>商业逻辑"？</div>
+  <div class="pipe-arrow">→Y</div>
+  <div class="pipe-box b" style="min-width:100px"><strong>业务案例类</strong></div>
+</div>
+
+<div style="text-align:center;margin-top:40px;font-size:.65rem;color:var(--t3)">
+交互课坊 · 四类课件总体架构图 · 2026-05-28
+</div>
+
+</div>
+</body>
+</html>

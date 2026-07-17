@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>PROJECT · 生成示意图</title>
+<style>
+:root{
+  --bg:#fdf6e8;--surface:#fefcf6;--border:#d6cbb5;--text:#3a3226;
+  --t2:#6b5e4a;--t3:#9b8d78;--a:#8b3a3a;--g:#4a7c59;--o:#b8702e;--r:#c04040;
+  --code-bg:#f5eeda;--shadow:0 1px 4px rgba(0,0,0,.06);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,'Noto Serif SC','Songti SC',sans-serif;background:var(--bg);color:var(--text);padding:48px 24px}
+.w{max-width:1100px;margin:0 auto}
+h1{text-align:center;font-size:1.4rem;font-weight:700;margin-bottom:6px}
+h1 span{color:var(--a)}
+.sub{text-align:center;font-size:.8rem;color:var(--t2);margin-bottom:48px}
+h2{font-size:1.05rem;font-weight:700;margin:48px 0 20px;padding-left:14px;border-left:4px solid var(--a)}
+h3{font-size:.85rem;color:var(--a);margin:20px 0 10px}
+p{font-size:.76rem;color:var(--t2);line-height:1.8;margin-bottom:8px}
+
+.page-frame{background:var(--surface);border:1px solid var(--border);border-radius:12px;overflow:hidden;box-shadow:var(--shadow);margin:16px 0}
+.page-frame .pf-top{background:var(--code-bg);border-bottom:1px solid var(--border);padding:8px 16px;font-size:.62rem;color:var(--t3)}
+.page-frame .pf-body{padding:20px;display:flex;gap:16px;min-height:200px}
+.page-frame .pf-body .sidebar{width:180px;border-right:1px solid var(--border);padding-right:16px}
+.page-frame .pf-body .main{flex:1}
+.page-frame .pf-body .panel{width:200px;border-left:1px solid var(--border);padding-left:16px}
+
+.wf{height:3px;background:var(--border);border-radius:2px;margin:6px 0}
+.wf.w2{width:90%}.wf.w3{width:70%}.wf.w4{width:40%}.wf.w5{width:55%}
+.wf.accent{background:var(--a);opacity:.4}
+
+.callout{position:relative;margin:16px 0 16px 24px;padding:10px 14px;background:rgba(139,58,58,.05);border:1px dashed var(--a);border-radius:6px;font-size:.68rem;color:var(--t2);line-height:1.6}
+.callout strong{color:var(--a)}
+
+.row{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;margin:10px 0}
+.col2{flex:1;min-width:320px}.col3{flex:1;min-width:200px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:14px 18px;margin:6px 0;text-align:center;box-shadow:var(--shadow)}
+.card h4{font-size:.76rem;margin-bottom:4px;color:var(--text)}
+.card p{font-size:.65rem;color:var(--t2);line-height:1.5}
+
+.feature-row{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.feature-card{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:16px;width:220px;box-shadow:var(--shadow);text-align:center}
+.feature-card .f-icon{font-size:1.2rem;margin-bottom:6px}
+.feature-card .f-name{font-weight:700;font-size:.76rem;color:var(--text);margin-bottom:2px}
+.feature-card .f-desc{font-size:.62rem;color:var(--t2);line-height:1.5}
+.feature-card .f-visual{background:var(--code-bg);border-radius:4px;padding:8px;font-size:.58rem;color:var(--t2);line-height:1.4;margin-top:8px;border:1px solid var(--border)}
+
+.dual-panel{display:flex;gap:0;background:var(--surface);border:1px solid var(--border);border-radius:10px;overflow:hidden;box-shadow:var(--shadow);margin:14px 0}
+.dual-panel .panel-left{flex:1;padding:20px;border-right:1px solid var(--border)}
+.dual-panel .panel-right{flex:1;padding:20px}
+.dual-panel .panel-title{font-weight:600;font-size:.74rem;color:var(--text);margin-bottom:12px;padding-bottom:8px;border-bottom:1px solid var(--border)}
+
+.pill{display:inline-block;padding:2px 8px;border-radius:4px;font-size:.58rem;font-weight:600;margin:1px}
+.pill.a{background:var(--a);color:#fff}.pill.g{background:var(--g);color:#fff}.pill.o{background:var(--o);color:#fff}
+
+.note{background:rgba(139,58,58,.05);border-left:3px solid var(--a);border-radius:0 6px 6px 0;padding:10px 14px;margin:10px 0;font-size:.7rem;color:var(--t2);line-height:1.6}
+.note strong{color:var(--a)}
+</style>
+</head>
+<body>
+<div class="w">
+
+<h1><span>PROJECT</span> · 生成示意图</h1>
+<p class="sub">UI 布局 · 关键交互 · 标注说明</p>
+
+<h2>一、主界面布局</h2>
+
+<div class="page-frame">
+<div class="pf-top"> PROJECT · 页面标题 · v1.0</div>
+<div class="pf-body">
+<div class="sidebar">
+<div class="wf w4 accent" style="height:4px;margin-bottom:10px"></div>
+<div class="wf w5"></div><div class="wf w4"></div><div class="wf w3"></div>
+<div class="wf" style="margin-top:12px;height:1px;background:var(--border)"></div>
+<div class="wf w4 accent"></div><div class="wf w5"></div>
+</div>
+<div class="main">
+<div class="wf w3 accent" style="height:4px;margin-bottom:12px"></div>
+<div class="wf w2"></div><div class="wf w3"></div><div class="wf w4"></div><div class="wf w2"></div>
+<div class="wf" style="margin-top:10px;height:1px;background:var(--border)"></div>
+<div class="row" style="justify-content:flex-start;margin-top:8px">
+<span class="pill a">标签A</span><span class="pill g">标签B</span><span class="pill o">标签C</span>
+</div>
+</div>
+<div class="panel">
+<div class="wf w4 accent" style="height:4px;margin-bottom:10px"></div>
+<div class="wf w5"></div><div class="wf w4"></div><div class="wf w3"></div>
+</div>
+</div>
+</div>
+
+<div class="callout"><strong>标注 1 · 侧边导航：</strong> 固定 180px。响应式 &lt;768px 折叠。</div>
+<div class="callout"><strong>标注 2 · 主内容区：</strong> 弹性宽度，承载核心交互。过渡 300ms。</div>
+<div class="callout"><strong>标注 3 · 详情面板：</strong> 点击实体弹出，右滑入 300ms。</div>
+
+<h2>二、核心功能模块</h2>
+
+<div class="feature-row">
+<div class="feature-card"><div class="f-icon">A</div><div class="f-name">模块一</div><div class="f-desc">功能描述。交互方式说明。</div><div class="f-visual"><span class="pill a">参数</span> <span class="pill g">状态</span></div></div>
+<div class="feature-card"><div class="f-icon">B</div><div class="f-name">模块二</div><div class="f-desc">功能描述。交互方式说明。</div><div class="f-visual"><div class="wf w2"></div><div class="wf w3"></div></div></div>
+<div class="feature-card"><div class="f-icon">C</div><div class="f-name">模块三</div><div class="f-desc">功能描述。交互方式说明。</div><div class="f-visual"><span class="pill o">配置</span></div></div>
+<div class="feature-card"><div class="f-icon">D</div><div class="f-name">模块四</div><div class="f-desc">功能描述。交互方式说明。</div><div class="f-visual"><span class="pill g">导出</span></div></div>
+</div>
+
+<h2>三、关键交互：双栏对比模式</h2>
+
+<div class="dual-panel">
+<div class="panel-left"><div class="panel-title">Input</div>
+<div class="wf w2" style="height:4px;margin-bottom:8px"></div>
+<div class="wf w3"></div><div class="wf w2"></div><div class="wf w4"></div>
+<div style="margin-top:10px;height:1px;background:var(--border)"></div>
+<div class="wf w5" style="background:var(--a);opacity:.3;height:4px;margin-top:10px"></div>
+</div>
+<div class="panel-right"><div class="panel-title">Output</div>
+<div class="wf w2" style="background:var(--g);opacity:.3;height:4px;margin-bottom:8px"></div>
+<div class="wf w3"></div><div class="wf w5"></div><div class="wf w2"></div>
+<div style="margin-top:10px;height:1px;background:var(--border)"></div>
+<div class="wf w4" style="background:var(--g);opacity:.3;height:4px;margin-top:10px"></div>
+</div>
+</div>
+
+<div class="note"><strong>交互说明：</strong> 左栏输入 → 实时处理 → 右栏输出。拖拽调整分栏比例（默认 50:50），最小宽度 280px。</div>
+
+<h2>四、响应式适配</h2>
+
+<div class="row">
+<div class="col3"><div class="card"><h4>Desktop</h4><p>三栏：侧边栏+主内容+面板</p></div></div>
+<div class="col3"><div class="card"><h4>Tablet</h4><p>双栏：主内容+面板。侧边栏折叠</p></div></div>
+<div class="col3"><div class="card"><h4>Mobile</h4><p>单栏堆叠。关键操作在底部</p></div></div>
+</div>
+
+</div>
+</body>
+</html>

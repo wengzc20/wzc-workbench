@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>PROJECT · 项目总结</title>
+<style>
+:root{
+  --bg:#f8f7f5;--surface:#fff;--border:#e0ded8;--text:#1a1814;
+  --t2:#5c5648;--t3:#8a8474;--a:#1e5bd6;--g:#0d7d4a;--o:#c2410c;--r:#dc2626;
+  --shadow:0 1px 3px rgba(0,0,0,.06);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:-apple-system,'Noto Sans SC','Noto Serif SC',sans-serif;
+  background:var(--bg);color:var(--text);padding:48px 24px;
+  background-image:
+    linear-gradient(0deg,transparent 24px,rgba(0,0,0,.02) 25px),
+    linear-gradient(90deg,transparent 24px,rgba(0,0,0,.01) 25px);
+  background-size:25px 25px;
+}
+.w{max-width:1000px;margin:0 auto}
+h1{text-align:center;font-size:1.5rem;font-weight:700;margin-bottom:6px;font-family:'Noto Serif SC','Songti SC',serif}
+h1 span{color:var(--a)}
+.sub{text-align:center;font-size:.82rem;color:var(--t2);margin-bottom:40px}
+h2{font-size:1rem;padding-left:12px;border-left:3px solid var(--a);margin:40px 0 16px;font-family:'Noto Serif SC','Songti SC',serif}
+h3{font-size:.82rem;color:var(--a);margin:18px 0 8px}
+p{font-size:.76rem;color:var(--t2);line-height:1.8;margin-bottom:8px}
+
+/* ─── Scorecard ─── */
+.scorecard{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:14px 0}
+.scorecard .sc{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:14px 20px;text-align:center;min-width:100px;box-shadow:var(--shadow)}
+.scorecard .sc .sc-val{font-size:1.3rem;font-weight:700}
+.scorecard .sc .sc-label{font-size:.6rem;color:var(--t2);margin-top:2px}
+.scorecard .sc.g .sc-val{color:var(--g)}.scorecard .sc.y .sc-val{color:var(--o)}.scorecard .sc.r .sc-val{color:var(--r)}
+
+/* ─── VS table ─── */
+table{width:100%;border-collapse:collapse;font-size:.72rem;margin:12px 0}
+th{background:var(--surface);padding:8px 10px;text-align:left;border:1px solid var(--border);font-weight:600}
+td{padding:7px 10px;border:1px solid var(--border);color:var(--t2);vertical-align:top}
+td:first-child{color:var(--text);font-weight:600;white-space:nowrap}
+td.hit{color:var(--g)}td.miss{color:var(--r)}td.partial{color:var(--o)}
+
+/* ─── Cards ─── */
+.row{display:flex;gap:14px;flex-wrap:wrap;margin:10px 0}
+.col2{flex:1;min-width:320px}.col3{flex:1;min-width:200px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:16px 20px;margin:6px 0;text-align:center;box-shadow:var(--shadow)}
+.card h4{font-size:.76rem;margin-bottom:6px;color:var(--text)}
+.card p{font-size:.66rem;color:var(--t2);line-height:1.5;text-indent:0}
+.card.accent{border-left:3px solid var(--a)}.card.g{border-left:3px solid var(--g)}
+
+/* ─── Milestones ─── */
+.milestones{display:flex;align-items:center;gap:10px;justify-content:center;flex-wrap:wrap;margin:16px 0}
+.milestones .ms{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:10px 14px;font-size:.68rem;text-align:center;min-width:90px;box-shadow:var(--shadow)}
+.milestones .ms .ms-date{font-size:.56rem;color:var(--t3);margin-bottom:2px}
+.milestones .ms .ms-name{font-weight:600;color:var(--text)}
+.milestones .ms.done{border-color:var(--g)}.milestones .ms.active{border-color:var(--a)}
+.milestones .ms.next{border-style:dashed}
+.milestones .arr{color:var(--a);font-size:.9rem}
+
+.pill{display:inline-block;padding:2px 8px;border-radius:4px;font-size:.6rem;font-weight:600;margin:1px}
+.pill.g{background:var(--g);color:#fff}.pill.o{background:var(--o);color:#fff}.pill.a{background:var(--a);color:#fff}.pill.r{background:var(--r);color:#fff}
+
+.note{background:rgba(30,91,214,.04);border-left:3px solid var(--a);border-radius:0 6px 6px 0;padding:10px 14px;margin:10px 0;font-size:.7rem;color:var(--t2);line-height:1.6}
+.note strong{color:var(--a)}
+</style>
+</head>
+<body>
+<div class="w">
+
+<h1><span>PROJECT</span> · 项目总结</h1>
+<p class="sub">阶段回顾 · 目标达成 · 关键决策 · 下阶段规划</p>
+
+<!-- ═══ 1. Scorecard ═══ -->
+<h2>一、目标达成</h2>
+
+<div class="scorecard">
+<div class="sc g"><div class="sc-val">N/N</div><div class="sc-label">核心目标</div></div>
+<div class="sc g"><div class="sc-val">M</div><div class="sc-label">功能模块</div></div>
+<div class="sc y"><div class="sc-val">K</div><div class="sc-label">已知遗留</div></div>
+<div class="sc g"><div class="sc-val">D 天</div><div class="sc-label">开发周期</div></div>
+</div>
+
+<!-- ═══ 2. Goal vs Actual ═══ -->
+<h2>二、目标 vs 实际</h2>
+
+<table>
+<tr><th>目标（设计阶段）</th><th>实际交付</th><th>对齐度</th><th>偏差说明</th></tr>
+<tr>
+<td>目标一：具体可衡量的设计目标</td>
+<td>实际完成情况描述</td>
+<td class="hit">✓ 达成</td>
+<td>—</td>
+</tr>
+<tr>
+<td>目标二：具体可衡量的设计目标</td>
+<td>完成了核心功能，但边缘场景未覆盖</td>
+<td class="partial">△ 部分</td>
+<td>原因：时间约束。下阶段补充。</td>
+</tr>
+<tr>
+<td>目标三：具体可衡量的设计目标</td>
+<td>未实现</td>
+<td class="miss">✗ 未达</td>
+<td>原因：依赖未就绪。推迟至 Phase 2。</td>
+</tr>
+</table>
+
+<!-- ═══ 3. Key Decisions ═══ -->
+<h2>三、关键决策回顾</h2>
+
+<div class="row">
+<div class="col2"><div class="card accent">
+<h4>决策 1：技术选型</h4><p>选择了 X 而非 Y。<br>原因：团队熟悉度 + 生态。<br>结果：验证正确 / 有代价。</p>
+</div></div>
+<div class="col2"><div class="card">
+<h4>决策 2：架构调整</h4><p>从 A 方案切换到 B 方案。<br>原因：需求变更驱动。<br>结果：短期成本 + 长期收益。</p>
+</div></div>
+<div class="col2"><div class="card">
+<h4>决策 3：范围裁剪</h4><p>将 Z 功能推迟到 Phase 2。<br>原因：优先级排序。<br>结果：核心交付准时。</p>
+</div></div>
+</div>
+
+<!-- ═══ 4. Milestones ═══ -->
+<h2>四、里程碑</h2>
+
+<div class="milestones">
+<div class="ms done"><div class="ms-date">D1</div><div class="ms-name">设计定稿</div></div>
+<div class="arr">→</div>
+<div class="ms done"><div class="ms-date">D2</div><div class="ms-name">核心功能</div></div>
+<div class="arr">→</div>
+<div class="ms done"><div class="ms-date">D3</div><div class="ms-name">集成测试</div></div>
+<div class="arr">→</div>
+<div class="ms active"><div class="ms-date">现在</div><div class="ms-name">v1 交付</div></div>
+<div class="arr">→</div>
+<div class="ms next"><div class="ms-date">Phase 2</div><div class="ms-name">增强功能</div></div>
+</div>
+
+<!-- ═══ 5. Next Phase ═══ -->
+<h2>五、下阶段规划</h2>
+
+<div class="row">
+<div class="col2"><div class="card g"><h4>P0 · 本周</h4><p>待修复的阻塞性问题。<br>预计投入：Xh</p></div></div>
+<div class="col2"><div class="card accent"><h4>P1 · 下周</h4><p>重要增强功能描述。<br>预计投入：Yh</p></div></div>
+<div class="col2"><div class="card"><h4>P2 · Phase 2</h4><p>长期优化项描述。<br>预计投入：Zh</p></div></div>
+</div>
+
+<div class="note"><strong>数据快照：</strong> N 实体 · M 关系 · K 文件 · 静态导出 file://可用 &nbsp;|&nbsp; <strong>文档版本：</strong> YYYY-MM-DD v1</div>
+
+</div>
+</body>
+</html>

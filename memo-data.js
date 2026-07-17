@@ -1,0 +1,1 @@
+var MEMO_DATA = [];

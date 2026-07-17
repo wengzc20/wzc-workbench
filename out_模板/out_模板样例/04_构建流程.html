@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>交互课坊 · 构建流程详解</title>
+<style>
+:root{--bg:#0d1117;--surface:#161b22;--border:#30363d;--text:#e6edf3;--t2:#8b949e;--t3:#6e7681;--a:#539bf5;--g:#3fb950;--o:#d29922;--code:#1a1a2e}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans SC',sans-serif;background:var(--bg);color:var(--text);padding:40px 24px}
+.w{max-width:1000px;margin:0 auto}
+h1{text-align:center;font-size:1.5rem;margin-bottom:6px}h1 span{color:var(--a)}
+.sub{text-align:center;color:var(--t2);font-size:.8rem;margin-bottom:40px}
+h2{font-size:1rem;padding-left:12px;border-left:3px solid var(--a);margin:40px 0 16px}
+h3{font-size:.85rem;color:var(--a);margin:16px 0 8px}
+p{font-size:.78rem;color:var(--t2);line-height:1.7;margin-bottom:8px}
+.pill{display:inline-block;padding:2px 8px;border-radius:4px;font-size:.65rem;font-weight:600}
+.pill.g{background:var(--g);color:#000}.pill.o{background:var(--o);color:#000}
+
+.step{display:flex;gap:14px;align-items:flex-start;margin:10px 0}
+.step .n{flex-shrink:0;width:36px;height:36px;background:var(--a);color:#000;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.8rem;font-weight:700}
+.step .b{flex:1;background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:12px 16px}
+.step .b h4{font-size:.78rem;margin-bottom:4px}
+.step .b p{font-size:.7rem;color:var(--t2);line-height:1.6;margin:0}
+.step .b code{background:var(--code);padding:1px 5px;border-radius:3px;font-size:.66rem;color:var(--g)}
+.step.g .n{background:var(--g)}.step.o .n{background:var(--o)}
+
+.flow{display:flex;align-items:center;gap:8px;justify-content:center;flex-wrap:wrap;margin:12px 0}
+.flow .b{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:8px 12px;font-size:.68rem;text-align:center}
+.flow .b.a{border-color:var(--a)}.flow .b.g{border-color:var(--g)}.flow .b.o{border-color:var(--o)}
+.flow .arr{color:var(--a);font-size:.8rem}
+.flow .v{color:var(--t3);font-size:.8rem;text-align:center;width:100%}
+
+table{width:100%;border-collapse:collapse;font-size:.72rem;margin:10px 0}
+th{background:var(--surface);padding:7px 10px;text-align:left;border:1px solid var(--border);font-weight:600;font-size:.68rem}
+td{padding:6px 10px;border:1px solid var(--border);color:var(--t2);vertical-align:top}
+td strong{color:var(--text)}
+
+.note{background:rgba(210,153,34,.06);border-left:3px solid var(--o);border-radius:0 6px 6px 0;padding:10px 14px;margin:10px 0;font-size:.72rem;color:var(--t2)}
+.note strong{color:var(--o)}
+
+pre{background:var(--code);border:1px solid var(--border);border-radius:8px;padding:12px 16px;font-size:.68rem;line-height:1.6;overflow-x:auto;margin:8px 0;color:var(--t2)}
+pre .c{color:var(--t3)}pre .k{color:var(--a)}pre .v{color:var(--g)}
+</style>
+</head>
+<body>
+<div class="w">
+
+<h1><span>交互课坊</span> · 构建流程详解</h1>
+<p class="sub">范式A (Slide引擎式) vs 范式B (JSON驱动式) — 从原材料到standalone的完整路径</p>
+
+<!-- ====== 范式A ====== -->
+<h2>一、范式A：Slide引擎式 <span class="pill g">算法类</span><span class="pill g">流程类</span></h2>
+
+<div class="step">
+  <div class="n">1</div>
+  <div class="b"><h4>原材料准备</h4><p>PPT (.pptx) → python-pptx 提取文字/图片 · 教案 (.docx) → python-docx 解析章节/类比/板书 · Jupyter Notebook (.ipynb) → 解析练习/思考题/代码</p></div>
+</div>
+<div class="step">
+  <div class="n">2</div>
+  <div class="b"><h4>Skill 内容提取 + 设计</h4><p>AI 分析 PPT 内容 → 匹配4种 Slide 类型 → 生成 Slide 数据结构 · 提取公式(KaTeX) · 修复代码 · 创建动画配置</p></div>
+</div>
+<div class="step">
+  <div class="n">3</div>
+  <div class="b"><h4>生成 shared/chX-config.js</h4><p>每章一个 JS 文件，导出 Slide 数组。每个 Slide 包含 type / title / theory / canvas / code / think 等字段</p></div>
+</div>
+<div class="step">
+  <div class="n">4</div>
+  <div class="b"><h4>slide-engine.js 运行时渲染</h4><p>分页导航 · Canvas动画初始化 · 代码高亮 · KaTeX渲染 · 键盘控制 · 目录浮层</p></div>
+</div>
+<div class="step g">
+  <div class="n">5</div>
+  <div class="b"><h4>独立导出</h4><p><code>node build_course_standalone.js {slug}</code> → 内联CSS/JS → 拷贝img/ → 输出 standalone/{slug}/index.html</p></div>
+</div>
+
+<div class="flow">
+  <div class="b">PPT+教案+NB</div><span class="arr">→</span><div class="b a">Skill</div><span class="arr">→</span>
+  <div class="b">chX-config.js</div><span class="arr">→</span><div class="b a">slide-engine</div><span class="arr">→</span>
+  <div class="b g">standalone/</div>
+</div>
+
+<!-- ====== 范式B ====== -->
+<h2>二、范式B：JSON驱动式 <span class="pill o">方法类</span><span class="pill o">业务类</span></h2>
+
+<div class="step">
+  <div class="n">1</div>
+  <div class="b"><h4>原材料准备</h4><p>教案 (.docx) → python-docx 提取知识点/案例/讨论/延伸阅读 · PPT → LibreOffice转PNG(1920×1080) · 教材PDF → 参考</p></div>
+</div>
+<div class="step">
+  <div class="n">2</div>
+  <div class="b"><h4>编写 content.json</h4><p>每个知识点一个对象：title / knowledge(HTML) / case(HTML) / q / a(HTML) / ext_reading[{tag,title,url}]。key用ASCII，值可用中文。</p></div>
+</div>
+<div class="step">
+  <div class="n">3</div>
+  <div class="b"><h4>编写 config.json</h4><p>课程元数据：page_title / course_name / chapter / badge / title / subtitle / theme(配色) / hub_url(返回链接) / modules(模块划分)</p></div>
+</div>
+<div class="step">
+  <div class="n">4</div>
+  <div class="b"><h4>准备 template.html</h4><p>通用课件壳，全部参数化。15个 __PLACEHOLDER__ 覆盖CSS变量/封面/顶栏/JS数据。模板不随课程变化。</p></div>
+</div>
+<div class="step g">
+  <div class="n">5</div>
+  <div class="b"><h4><code>python build.py</code> → standalone/</h4><p>json.dumps(kps) → 15次 replace → course.html · cp → standalone/ + ppt_slides/ · 去掉返回链接</p></div>
+</div>
+
+<div class="flow">
+  <div class="b">教案.docx</div><span class="arr">→</span><div class="b o">content.json</div><span class="arr">→</span>
+  <div class="b o">config.json</div><span class="arr">→</span><div class="b o">build.py</div><span class="arr">→</span>
+  <div class="b g">course.html</div><span class="arr">→</span><div class="b g">standalone/</div>
+</div>
+
+<!-- ====== 3. 差异对比 ====== -->
+<h2>三、两个范式差异对比</h2>
+
+<table>
+<tr><th style="width:18%">维度</th><th style="width:41%">范式A · Slide引擎式</th><th style="width:41%">范式B · JSON驱动式</th></tr>
+<tr><td><strong>适用内容</strong></td><td>需要交互演示的内容（算法可视化、流程动画、代码运行）</td><td>以文字+表格为主的静态内容（案例分析、概念讲解、对比讨论）</td></tr>
+<tr><td><strong>Slide类型</strong></td><td>4种 (theory/animation/code/think)</td><td>1种 (双栏知识+案例)</td></tr>
+<tr><td><strong>渲染方式</strong></td><td>运行时JS渲染（slide-engine.js）</td><td>构建时静态生成（Python模板替换）</td></tr>
+<tr><td><strong>内容修改</strong></td><td>编辑 chX-config.js → 刷新浏览器</td><td>编辑 content.json → python build.py → 刷新浏览器</td></tr>
+<tr><td><strong>页面数/章</strong></td><td>18-25张 Web Slide</td><td>8-12个知识点 (KP)</td></tr>
+<tr><td><strong>交互组件</strong></td><td>Canvas动画、参数滑块、Toggle开关、Loss曲线、代码编辑器</td><td>表格、折叠答案、PDF查看器、投影展示</td></tr>
+<tr><td><strong>构建依赖</strong></td><td>Node.js + npm (KaTeX, Prism等)</td><td>Python 3.10+ (仅标准库)</td></tr>
+<tr><td><strong>独立导出</strong></td><td>Node.js 脚本内联打包 (ES Module → IIFE)</td><td>cp course.html + ppt_slides/ → standalone/</td></tr>
+<tr><td><strong>热更新</strong></td><td>有（修改config.js后刷新）</td><td>需重新运行build.py（<1秒）</td></tr>
+<tr><td><strong>代表项目</strong></td><td>CoursewareAlgorithm · CoursewareAnimationFlow</td><td>CoursewareCase · CoursewareCaseSlide</td></tr>
+</table>
+
+<!-- ====== 4. 统一出口 ====== -->
+<h2>四、统一输出：standalone 文件夹</h2>
+
+<div class="flow">
+  <div class="b">范式A<br>Node.js打包</div><span class="arr" style="font-size:1.4rem">↘</span>
+  <div class="b g" style="min-width:200px;padding:16px">
+    <strong>📁 standalone/</strong><br>
+    <span style="font-size:.65rem;color:var(--t2)">index.html (单文件)<br>img/ 或 ppt_slides/<br>零依赖 · 双击即用</span>
+  </div>
+  <span class="arr" style="font-size:1.4rem">↗</span><div class="b">范式B<br>cp + 去链接</div>
+</div>
+
+<div class="note">
+<strong>standalone 验证清单：</strong>
+• 双击 index.html 能直接打开（无需服务器）<br>
+• 所有图片引用为相对路径<br>
+• 无返回链接（独立运行无父页面）<br>
+• 无 import() / fetch() 等运行时依赖<br>
+• JS 无报错（打开浏览器控制台检查）
+</div>
+
+<div style="text-align:center;margin-top:48px;font-size:.68rem;color:var(--t3)">
+交互课坊 · 构建流程详解 · v1.0
+</div>
+
+</div>
+</body>
+</html>

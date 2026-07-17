@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# Build artifacts (deployment packages)
+*.zip
+
+# Logs
+logs/
+
+# Internal tools
+.gstack/
+.claude/
+
+# Secrets
+.env
+credentials.*
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Temp
+tmp/
+temp/
+*.bak

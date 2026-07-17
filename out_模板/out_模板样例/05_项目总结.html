@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>外高桥造船数智化演进 · 项目总结</title>
+<style>
+:root{--bg:#0d1117;--surface:#161b22;--border:#30363d;--text:#e6edf3;--t2:#8b949e;--t3:#6e7681;--a:#539bf5;--g:#3fb950;--o:#d29922;--r:#f85149;--code:#1a1a2e}
+:root{--c1:#4A8AC9;--c2:#5A9ABF;--c3:#6A8AAF;--c4:#C94C2C;--c5:#8B4CC9;--gold:#C9A84C}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans SC',sans-serif;background:var(--bg);color:var(--text);padding:40px 24px}
+.w{max-width:1100px;margin:0 auto}
+h1{text-align:center;font-size:1.5rem;margin-bottom:6px}h1 span{color:var(--gold)}
+.sub{text-align:center;color:var(--t2);font-size:.82rem;margin-bottom:40px}
+h2{font-size:1rem;padding-left:12px;border-left:3px solid var(--gold);margin:44px 0 18px}
+h3{font-size:.85rem;color:var(--gold);margin:20px 0 10px}
+p{font-size:.78rem;color:var(--t2);line-height:1.8;margin-bottom:10px;text-indent:2em}
+
+.row{display:flex;gap:14px;flex-wrap:wrap;margin:10px 0}
+.col2{flex:1;min-width:300px}
+.col3{flex:1;min-width:200px}
+
+.card{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:16px 20px;margin:6px 0}
+.card h4{font-size:.8rem;margin-bottom:6px}
+.card p{font-size:.7rem;color:var(--t2);line-height:1.6;text-indent:0}
+.card.c1{border-left:3px solid var(--c1)}.card.c2{border-left:3px solid var(--c2)}
+.card.c3{border-left:3px solid var(--c3)}.card.c4{border-left:3px solid var(--c4)}
+.card.c5{border-left:3px solid var(--c5)}.card.accent{border-left:3px solid var(--gold)}
+
+.flow{display:flex;align-items:center;gap:8px;justify-content:center;flex-wrap:wrap;margin:14px 0}
+.flow .b{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:10px 14px;font-size:.7rem;text-align:center;min-width:80px}
+.flow .b.accent{border-color:var(--gold)}.flow .b.g{border-color:var(--g)}
+.flow .b.c1{border-color:var(--c1)}.flow .b.c2{border-color:var(--c2)}
+.flow .b.c3{border-color:var(--c3)}.flow .b.c4{border-color:var(--c4)}.flow .b.c5{border-color:var(--c5)}
+.flow .arr{color:var(--gold);font-size:.9rem}
+
+table{width:100%;border-collapse:collapse;font-size:.72rem;margin:12px 0}
+th{background:var(--surface);padding:8px 10px;text-align:left;border:1px solid var(--border);font-weight:600;font-size:.7rem}
+td{padding:7px 10px;border:1px solid var(--border);color:var(--t2);vertical-align:top;line-height:1.6}
+td strong{color:var(--text)}
+
+.pill{display:inline-block;padding:2px 8px;border-radius:4px;font-size:.62rem;font-weight:600;margin:1px}
+.pill.c1{background:var(--c1);color:#fff}.pill.c2{background:var(--c2);color:#fff}
+.pill.c3{background:var(--c3);color:#fff}.pill.c4{background:var(--c4);color:#fff}
+.pill.c5{background:var(--c5);color:#fff}.pill.gold{background:var(--gold);color:#000}
+
+.num{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:var(--gold);color:#000;font-size:.7rem;font-weight:700;flex-shrink:0;margin-right:8px}
+
+.box{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:16px 20px;margin:10px 0}
+.box.accent{border-color:var(--gold)}.box p{text-indent:0}
+
+pre{background:var(--code);border:1px solid var(--border);border-radius:8px;padding:12px 16px;font-size:.68rem;line-height:1.6;overflow-x:auto;margin:8px 0;color:var(--t2)}
+pre .c{color:var(--t3)}pre .k{color:var(--a)}pre .v{color:var(--g)}
+
+.stage-bar{display:flex;height:8px;border-radius:4px;overflow:hidden;margin:8px 0}
+.stage-bar div{flex:1}
+.stage-bar .s1{background:var(--c1)}.stage-bar .s2{background:var(--c2)}
+.stage-bar .s3{background:var(--c3)}.stage-bar .s4{background:var(--c4)}.stage-bar .s5{background:var(--c5)}
+
+.note{background:rgba(201,168,76,.06);border-left:3px solid var(--gold);border-radius:0 6px 6px 0;padding:10px 14px;margin:10px 0;font-size:.72rem;color:var(--t2)}
+.note strong{color:var(--gold)}
+</style>
+</head>
+<body>
+<div class="w">
+
+<h1><span>外高桥造船</span> · 数智化演进历程项目总结</h1>
+<p class="sub">基于扎根理论的企业数字化转型叙事研究 — 从思路到产出的完整路径 · 2026-05</p>
+
+<!-- ====== 一、项目背景 ====== -->
+<h2>一、项目缘起与核心问题</h2>
+
+<p>上海外高桥造船有限公司（SWS）是中国船舶制造业的标杆企业，1999年在一片荒滩涂上奠基，至2025年已发展为全球最大的民船制造基地之一。其26年发展历程恰好与中国制造业信息化→数字化→智能化的宏观进程同步，构成了一个极具研究价值的<strong style="color:var(--text)">纵向单案例</strong>。</p>
+
+<p>本项目的核心研究问题是：<strong style="color:var(--gold)">一个传统制造企业如何在26年间完成从"信息化空白"到"自主数字生态"的跃迁？其各阶段的动因、行为与结果之间存在怎样的因果链路？</strong></p>
+
+<div class="box accent">
+<h3>项目定位</h3>
+<p>本项目同时是一个<strong>方法论实验</strong>：探索如何将传统质性研究方法（扎根理论）与数字叙事技术（Web交互呈现）结合，创造出一种新的学术表达范式——既能支撑学术论文的严谨性，又能提供面向公众的叙事感染力。</p>
+</div>
+
+<!-- ====== 二、研究设计 ====== -->
+<h2>二、研究设计：为什么选扎根理论</h2>
+
+<h3>2.1 方法论选择</h3>
+
+<p>企业数字化转型是一个高度<strong style="color:var(--text)">情境化</strong>的过程，不同行业、不同规模、不同起点的企业遵循着截然不同的转型路径。传统的"假设—验证"量化范式难以捕捉这种异质性。扎根理论（Grounded Theory）的<strong style="color:var(--text)">自下而上</strong>归纳逻辑天然适合"从数据中建构理论"的探索性研究。</p>
+
+<p>我们采用<strong style="color:var(--gold)">Strauss & Corbin</strong>的程序化扎根理论，遵循其严格的<strong style="color:var(--text)">三级编码</strong>程序：</p>
+
+<div class="flow">
+  <div class="b c1">开放编码<br><span style="font-size:.6rem;color:var(--t3)">从原始文本<br>提取概念标签</span></div><span class="arr">→</span>
+  <div class="b c2">主轴编码<br><span style="font-size:.6rem;color:var(--t3)">六要素范式<br>动因→行为→结果</span></div><span class="arr">→</span>
+  <div class="b c5">选择性编码<br><span style="font-size:.6rem;color:var(--t3)">提炼核心范畴<br>编织故事线</span></div>
+</div>
+
+<h3>2.2 数据来源（597万+字 · 六类来源）</h3>
+
+<table>
+<tr><th>编码</th><th>来源</th><th>规模</th><th>特点</th></tr>
+<tr><td><strong>N1</strong></td><td>内部档案</td><td>242.9万字</td><td>信息化规划、项目验收报告、内部纪要，最核心的一手数据</td></tr>
+<tr><td><strong>S1</strong></td><td>公司公告/年报</td><td>2011-2024年</td><td>上市公司正式披露，权威性高但细节有限</td></tr>
+<tr><td><strong>S2</strong></td><td>官网新闻</td><td>47.86万字</td><td>里程碑事件、高层讲话、项目动态</td></tr>
+<tr><td><strong>S3</strong></td><td>行业媒体</td><td>251.90万字</td><td>《中国船舶报》等行业刊物，提供第三方视角和行业语境</td></tr>
+<tr><td><strong>S4</strong></td><td>政府/政策</td><td>56.02万字</td><td>工信部智能制造示范项目、两化融合贯标等政策语境</td></tr>
+<tr><td><strong>S5</strong></td><td>学术文献</td><td>2.1万字</td><td>船舶数字化转型相关学术论文，提供理论对话基础</td></tr>
+</table>
+
+<div class="note">
+<strong>数据三角验证：</strong>六类来源覆盖内部视角（N1/S1/S2）、外部视角（S3）、制度视角（S4）和理论视角（S5），形成多源交叉验证机制。每一句中观命题均可追溯到至少两类来源。
+</div>
+
+<!-- ====== 三、五阶段划分 ====== -->
+<h2>三、五阶段演进模型</h2>
+
+<p>经过对597万字资料的开放式编码，我们识别出外高桥造船数字化转型的<strong style="color:var(--text)">五个质性相异的阶段</strong>，每一阶段在动因、关键行为和组织结果三个维度上展现出独特模式：</p>
+
+<div class="stage-bar"><div class="s1"></div><div class="s2"></div><div class="s3"></div><div class="s4"></div><div class="s5"></div></div>
+
+<div class="row">
+  <div class="col2">
+    <div class="card c1">
+      <h4><span class="pill c1">01</span> 萌发奠基 · 1999-2003</h4>
+      <p><strong>动因：</strong>新厂建设、"在一张白纸上画图"<br>
+      <strong>行为：</strong>引入韩国HANA造船ERP、CAD/CAM软件、Tribon三维设计<br>
+      <strong>结果：</strong>基础办公网络建成，设计/制造独立信息化工具就位<br>
+      <strong>核心特征：</strong>外部技术导入、单点应用、无系统整合意识</p>
+    </div>
+  </div>
+  <div class="col2">
+    <div class="card c2">
+      <h4><span class="pill c2">02</span> 内化标准 · 2004-2008</h4>
+      <p><strong>动因：</strong>总装化造船模式确立，需配套管理信息化<br>
+      <strong>行为：</strong>SEM系统上线、OA系统部署、标准工时体系建立<br>
+      <strong>结果：</strong>管理流程从纸质迁移到系统，数据采集规范化<br>
+      <strong>核心特征：</strong>制度驱动、管理信息化为主、系统间孤立</p>
+    </div>
+  </div>
+</div>
+<div class="row">
+  <div class="col2">
+    <div class="card c3">
+      <h4><span class="pill c3">03</span> 调适构建 · 2009-2014</h4>
+      <p><strong>动因：</strong>产能压力、多型船并行建造的管理挑战<br>
+      <strong>行为：</strong>二次开发SEM、自主实施中间件、引入韩国CIX系统<br>
+      <strong>结果：</strong>自主开发能力形成，但系统集成度仍低<br>
+      <strong>核心特征：</strong>由"用系统"转向"改系统"，自主意识萌芽</p>
+    </div>
+  </div>
+  <div class="col2">
+    <div class="card c4">
+      <h4><span class="pill c4">04</span> 两化融合 · 2015-2019</h4>
+      <p><strong>动因：</strong>国家两化融合政策、"中国制造2025"战略<br>
+      <strong>行为：</strong>工信部智能制造示范、工业互联网平台、"智造"工程<br>
+      <strong>结果：</strong>信息化与工业化深度融合，数字化成为核心竞争力<br>
+      <strong>核心特征：</strong>系统集成、数据驱动、制度合法性获取</p>
+    </div>
+  </div>
+</div>
+<div class="row">
+  <div class="col2">
+    <div class="card c5">
+      <h4><span class="pill c5">05</span> 自主生态 · 2020-2025</h4>
+      <p><strong>动因：</strong>自主可控战略需求、国产化替代浪潮<br>
+      <strong>行为：</strong>自主研发SWS-TIME平台、供应链协同、省级工业互联网<br>
+      <strong>结果：</strong>从"跟跑"到"领跑"，构建自主可控的数字生态系统<br>
+      <strong>核心特征：</strong>技术自主、生态外溢、从企业数字化到产业链数字化</p>
+    </div>
+  </div>
+</div>
+
+<div class="note">
+<strong>阶段跃迁的逻辑：</strong>注意到第3→4阶段之间存在<strong style="color:var(--c4)">范式跃迁</strong>——从"内聚"（企业内部的IT能力建设）转向"外溢"（面向产业链的数字生态构建）。这一拐点与2015年国家两化融合政策窗口高度吻合，体现了制度压力与组织响应的互动。
+</div>
+
+<!-- ====== 四、技术架构 ====== -->
+<h2>四、技术实现：从数据到交互叙事</h2>
+
+<h3>4.1 总体架构</h3>
+
+<div class="flow">
+  <div class="b accent">597万字<br>原始资料</div><span class="arr">→</span>
+  <div class="b accent">三级编码<br>5阶段JSON</div><span class="arr">→</span>
+  <div class="b accent">Next.js 14<br>SSG预渲染</div><span class="arr">→</span>
+  <div class="b g">交互式<br>叙事网站</div><span class="arr">→</span>
+  <div class="b g">静态导出<br>file:// 可用</div>
+</div>
+
+<h3>4.2 技术选型</h3>
+
+<table>
+<tr><th style="width:16%">层级</th><th style="width:28%">选型</th><th>理由</th></tr>
+<tr><td><strong>框架</strong></td><td>Next.js 14 + Static Export</td><td>SSG预渲染保证学术内容的长期可访问性；file:// 协议直接打开，不依赖服务器</td></tr>
+<tr><td><strong>语言</strong></td><td>TypeScript</td><td>类型安全保证五阶段JSON数据结构的一致性，防止编码数据格式错误</td></tr>
+<tr><td><strong>样式</strong></td><td>Tailwind CSS</td><td>组件级样式隔离，工业蓝灰主题体系通过CSS变量实现</td></tr>
+<tr><td><strong>动画</strong></td><td>GSAP + Canvas 2D</td><td>粒子背景（Canvas 2D）、滚动驱动动画（GSAP ScrollTrigger）</td></tr>
+<tr><td><strong>数据层</strong></td><td>JSON文件（public/data/）</td><td>数据与代码分离，非技术人员可直接编辑JSON更新内容</td></tr>
+<tr><td><strong>字体</strong></td><td>思源宋体/思源黑体/JetBrains Mono</td><td>标题庄重（宋体）、正文清晰（黑体）、编码专业（等宽）</td></tr>
+</table>
+
+<h3>4.3 "内容与代码分离"原则</h3>
+
+<div class="box accent">
+<p><strong>核心设计决策：</strong>所有叙事内容和编码数据存储在<code>public/data/</code>目录的JSON文件中，React组件是纯粹的"渲染器"。一个不懂编程的研究者可以直接编辑JSON来修改叙事文本、调整编码标签或增加数据来源——无需接触任何TypeScript代码。</p>
+</div>
+
+<table>
+<tr><th>JSON文件</th><th>内容</th><th>编辑者</th></tr>
+<tr><td><code>site-config.json</code></td><td>项目名称、品牌色、阶段列表、方法论信息</td><td>项目负责人</td></tr>
+<tr><td><code>stages/stage-N.json</code></td><td>每阶段的叙事文本、编码数据、事件时间线</td><td>编码研究者</td></tr>
+<tr><td><code>glossary.json</code></td><td>专业名词全称/简称/首次出现规则</td><td>学术编辑</td></tr>
+<tr><td><code>data-sources.json</code></td><td>编码来源清单及外部链接</td><td>数据管理员</td></tr>
+</table>
+
+<!-- ====== 五、双模式体系 ====== -->
+<h2>五、叙事/学术双模式：一个数据，两种阅读</h2>
+
+<p>项目最大的设计创新在于<strong style="color:var(--text)">一个数据源同时支撑两种呈现模式</strong>——这是传统学术论文和普通HTML叙事页面都无法做到的。</p>
+
+<div class="row">
+  <div class="col2">
+    <div class="card accent">
+      <h4>📖 叙事模式（史诗导览）</h4>
+      <p>面向公众和决策者。强调故事性、时间线和宏观逻辑：两端对齐的段落摘要、因果链图、竖版时间线、分类系统演进模块。每个阶段以场景化开头引入，数据来源自动追溯。GSAP驱动的滚动动画营造沉浸式阅读体验。</p>
+    </div>
+  </div>
+  <div class="col2">
+    <div class="card accent">
+      <h4>🔬 学术模式（学术证据）</h4>
+      <p>面向研究者。展示编码证据链：Strauss & Corbin六要素范式模型（动因→现象→脉络→中介条件→行动策略→结果）、编码矩阵（逐条概念带来源追溯）、贝塞尔曲线节点连线图、来源面板。每一句话都可以追溯到编码表中对应的行。</p>
+    </div>
+  </div>
+</div>
+
+<div class="flow">
+  <div class="b accent">同一份<br>stage-N.json</div><span class="arr">→</span>
+  <div class="b">narrative字段<br>→ 叙事视图</div><span class="arr">↘</span>
+  <div class="b g">ViewToggle<br>一键切换</div>
+  <span class="arr">↗</span><div class="b">groundedTheory字段<br>→ 学术视图</div>
+</div>
+
+<h3>5.1 叙事模式的关键设计</h3>
+
+<table>
+<tr><th>组件</th><th>功能</th><th>数据来源</th></tr>
+<tr><td><strong>段落摘要</strong></td><td>两端对齐、首字下沉的文学化排版；150-250字精确归纳</td><td><code>narrative.summary</code></td></tr>
+<tr><td><strong>因果链图</strong></td><td>动因→行为→结果的水平连线，标注"驱动""达成"逻辑标签</td><td><code>narrative.causalChains[]</code></td></tr>
+<tr><td><strong>竖版时间线</strong></td><td>按年份排列的关键事件，含年份标签和事件描述</td><td><code>stages.events[]</code></td></tr>
+<tr><td><strong>系统演进模块</strong></td><td>展示该阶段新增/继承/废弃的信息系统模块</td><td><code>stages.systemEvolution</code></td></tr>
+</table>
+
+<h3>5.2 学术模式的关键设计</h3>
+
+<table>
+<tr><th>组件</th><th>功能</th><th>数据来源</th></tr>
+<tr><td><strong>范式模型</strong></td><td>S1阶段展示完整六要素盒子+贝塞尔连线，驱动关系可视化</td><td><code>groundedTheory.paradigmModel</code></td></tr>
+<tr><td><strong>六要素展开</strong></td><td>每个要素展示其包含的概念列表和编码来源</td><td><code>groundedTheory.elements[]</code></td></tr>
+<tr><td><strong>编码矩阵</strong></td><td>开放编码→主轴编码→选择性编码的逐条映射表</td><td><code>groundedTheory.codingMatrix[]</code></td></tr>
+<tr><td><strong>来源面板</strong></td><td>可点击的来源链接，区分内部（无URL）和外部（带URL）来源</td><td><code>data-sources.json</code></td></tr>
+</table>
+
+<!-- ====== 六、设计系统 ====== -->
+<h2>六、设计系统：工业学术美学的探索</h2>
+
+<div class="row">
+  <div class="col3">
+    <div class="card">
+      <h4>🎨 色彩体系</h4>
+      <p><strong>背景：</strong>#0A1628 深海蓝黑 — 暗处蕴藏能量<br>
+      <strong>主文字：</strong>#E8E0D0 羊皮纸暖白 — 减弱冷感<br>
+      <strong>金色点缀：</strong>#C9A84C — 船厂的金属质感<br>
+      <strong>红色警示：</strong>#C94C2C — 关键转折点<br>
+      <strong>五阶段色：</strong>蓝→蓝灰→灰蓝→橙红→紫</p>
+    </div>
+  </div>
+  <div class="col3">
+    <div class="card">
+      <h4>📝 字体层级</h4>
+      <p><strong>标题：</strong>思源宋体 CN Heavy — 学术庄重<br>
+      <strong>正文：</strong>思源黑体 CN Regular — 清晰易读<br>
+      <strong>编码/数据：</strong>JetBrains Mono — 等宽专业<br>
+      <strong>字号梯度：</strong>4级从Hero(48px)到注释(9px)</p>
+    </div>
+  </div>
+  <div class="col3">
+    <div class="card">
+      <h4>⚡ 动效策略</h4>
+      <p><strong>Hero：</strong>Canvas 2D 500粒子系统，实时演算<br>
+      <strong>滚动：</strong>GSAP ScrollTrigger 渐入+位移<br>
+      <strong>过渡：</strong>阶段间梯度文字桥接<br>
+      <strong>原则：</strong>动效服务叙事，不喧宾夺主</p>
+    </div>
+  </div>
+</div>
+
+<!-- ====== 七、组件全景 ====== -->
+<h2>七、组件全景图</h2>
+
+<table>
+<tr><th>层级</th><th>组件</th><th>职责</th><th>技术</th></tr>
+<tr><td rowspan="3" style="vertical-align:middle"><strong>Layout</strong></td>
+  <td><code>Hero</code></td><td>粒子Canvas动画背景 + 项目标题</td><td>Canvas 2D</td></tr>
+<tr><td><code>NavBar</code></td><td>五阶段锚点导航 + 当前阶段高亮 + 周期标注</td><td>IntersectionObserver</td></tr>
+<tr><td><code>Footer</code></td><td>数据来源链接 + 研究团队署名 + 总数据量</td><td>—</td></tr>
+<tr><td rowspan="5" style="vertical-align:middle"><strong>阶段</strong></td>
+  <td><code>StageSection</code></td><td>双模式容器：根据ViewToggle状态渲染NarrativeView或AcademicView</td><td>条件渲染</td></tr>
+<tr><td><code>NarrativeView</code></td><td>段落摘要 + 因果链 + 时间线 + 系统演进</td><td>GSAP</td></tr>
+<tr><td><code>AcademicView</code></td><td>范式模型 + 六要素 + 编码矩阵 + 来源面板</td><td>SVG</td></tr>
+<tr><td><code>CausalChain</code></td><td>动因→行为→结果水平连线图</td><td>贝塞尔曲线</td></tr>
+<tr><td><code>EventTimeline</code></td><td>左侧年份轴 + 右侧事件条</td><td>CSS Grid</td></tr>
+<tr><td rowspan="4" style="vertical-align:middle"><strong>图表</strong></td>
+  <td><code>Fig0Panorama</code></td><td>横版五阶段全景对比总览</td><td>SVG</td></tr>
+<tr><td><code>OverviewDiagram</code></td><td>竖版时间线总图，含模块徽章和事件芯片</td><td>SVG</td></tr>
+<tr><td><code>FigAParadigmShift</code></td><td>范式跃迁前后对比图（内聚→外溢）</td><td>SVG</td></tr>
+<tr><td><code>ParadigmModel</code></td><td>Strauss & Corbin六要素盒子模型（仅S1）</td><td>贝塞尔曲线</td></tr>
+<tr><td rowspan="5" style="vertical-align:middle"><strong>UI</strong></td>
+  <td><code>ViewToggle</code></td><td>叙事/学术模式切换按钮</td><td>Tailwind</td></tr>
+<tr><td><code>ScrollReveal</code></td><td>滚动渐入动画包装器</td><td>GSAP ScrollTrigger</td></tr>
+<tr><td><code>ImageSlot</code></td><td>图片占位框（src为null时自动渲染虚线框）</td><td>—</td></tr>
+<tr><td><code>TransitionBridge</code></td><td>阶段间过渡：梯度文字 + 前3/后2双栏预览</td><td>GSAP</td></tr>
+<tr><td><code>ProgressBar</code></td><td>页面阅读进度条</td><td>CSS</td></tr>
+</table>
+
+<!-- ====== 八、SKILL体系 ====== -->
+<h2>八、SKILL体系：从项目到方法论的可复用化</h2>
+
+<p>本项目不仅仅是一个网站，更是一套<strong style="color:var(--text)">可复用的方法论</strong>。我们将项目经验提炼为三个渐进的SKILL：</p>
+
+<div class="flow">
+  <div class="b accent">数字化叙事<br>SKILL</div><span class="arr">→</span>
+  <div class="b accent">扎根理论<br>SKILL</div><span class="arr">→</span>
+  <div class="b c5">知识图谱<br>SKILL（未来）</div>
+</div>
+
+<div class="row">
+  <div class="col2">
+    <div class="card accent">
+      <h4>SKILL 1 · 数字化叙事</h4>
+      <p><strong>输入：</strong>2个JSON文件（site-config + stage-N）<br>
+      <strong>输出：</strong>带深色主题、滚动动画、粒子背景的史诗叙事网站<br>
+      <strong>适用场景：</strong>品牌展示、历程汇报、企业叙事<br>
+      <strong>技术：</strong>Next.js + Tailwind + GSAP<br>
+      <strong>数据要求：</strong>仅需narrative字段，不需要学术编码</p>
+    </div>
+  </div>
+  <div class="col2">
+    <div class="card accent">
+      <h4>SKILL 2 · 扎根理论</h4>
+      <p><strong>输入：</strong>含groundedTheory字段的完整JSON<br>
+      <strong>输出：</strong>叙事/学术双模式网站 + 三级编码可视化<br>
+      <strong>适用场景：</strong>学术研究、论文支撑、理论建构<br>
+      <strong>核心能力：</strong>六要素范式模型、编码矩阵、来源追溯<br>
+      <strong>数据要求：</strong>完成Strauss & Corbin三级编码</p>
+    </div>
+  </div>
+</div>
+
+<div class="note">
+<strong>SKILL 3 · 知识图谱（规划中）：</strong>在扎根编码基础上，通过实体识别和关系抽取，自动构建企业数字化转型知识图谱。将定性编码结果转化为结构化图数据库，支持SPARQL查询和图神经网络分析。
+</div>
+
+<!-- ====== 九、导出与长期保存 ====== -->
+<h2>九、静态导出范式：学术内容的长期可访问性</h2>
+
+<p>学术研究的一个核心痛点是：网站依赖服务器运行，一旦服务器关闭或框架升级，研究内容也随之消失。我们设计了一套<strong style="color:var(--text)">静态导出方案</strong>解决此问题：</p>
+
+<div class="box">
+<pre><span class="c">// next.config.mjs</span>
+<span class="k">const</span> nextConfig = {
+  <span class="v">output</span>: <span class="v">"export"</span>,          <span class="c">// 静态导出模式</span>
+  <span class="v">images</span>: { <span class="v">unoptimized</span>: <span class="k">true</span> },  <span class="c">// file:// 协议不支持图片优化</span>
+  <span class="v">assetPrefix</span>: <span class="v">"./"</span>,          <span class="c">// 相对路径引用</span>
+};</pre>
+</div>
+
+<div class="flow">
+  <div class="b">npm run build</div><span class="arr">→</span>
+  <div class="b accent">Next.js SSG<br>全页面预渲染</div><span class="arr">→</span>
+  <div class="b g">out/<br>静态文件包</div><span class="arr">→</span>
+  <div class="b g">双击 index.html<br>浏览器直接打开</div>
+</div>
+
+<p><strong>关键约束：</strong>所有图片使用相对路径（<code>images/xxx.jpg</code>而非<code>/images/xxx.jpg</code>）· 数据通过静态import加载（不使用fetch()）· 无API路由，无服务端依赖。</p>
+
+<!-- ====== 十、设计决策总结 ====== -->
+<h2>十、关键设计决策与依据</h2>
+
+<table>
+<tr><th style="width:4%">#</th><th style="width:26%">决策</th><th style="width:40%">依据</th><th style="width:30%">后果</th></tr>
+<tr><td><strong>1</strong></td><td><strong>JSON驱动，非数据库</strong></td><td>学术研究的长期存档需求。JSON是纯文本格式，50年后仍可读取；数据库schema会演变</td><td>无需后端，降低了部署复杂度</td></tr>
+<tr><td><strong>2</strong></td><td><strong>静态导出，非SSR</strong></td><td>file:// 协议支持确保内容在无服务器环境下永久可访问</td><td>放弃ISR/动态路由等Next.js高级特性</td></tr>
+<tr><td><strong>3</strong></td><td><strong>贝塞尔连线，非粗箭头</strong></td><td>节点间逻辑关系（"驱动""达成""制约"）比粗箭头更有学术表达力</td><td>实现复杂度高于简单箭头</td></tr>
+<tr><td><strong>4</strong></td><td><strong>叙事/学术分离而非混合</strong></td><td>两种模式面向不同读者：公众需要故事，研究者需要证据。混合两套内容会降低阅读效率</td><td>每个阶段需维护双份结构化文本</td></tr>
+<tr><td><strong>5</strong></td><td><strong>首次全称+缩写规则写入glossary</strong></td><td>学术文本中名词规范化的需求。每个阶段独立计数，确保跨阶段引用一致</td><td>需要额外的glossary维护工作</td></tr>
+<tr><td><strong>6</strong></td><td><strong>图片src=null自动渲染虚线占位框</strong></td><td>允许在图片素材未齐备时先行发布文本内容</td><td>占位框可能有损视觉完整性</td></tr>
+<tr><td><strong>7</strong></td><td><strong>三SKILL渐进架构</strong></td><td>从轻量（仅叙事）到重量（编码+图谱）的梯度设计，降低学习曲线</td><td>三个SKILL间存在功能重叠，需维护一致性</td></tr>
+</table>
+
+<!-- ====== 十一、局限与改进 ====== -->
+<h2>十一、当前局限与改进方向</h2>
+
+<table>
+<tr><th>#</th><th>局限</th><th>严重程度</th><th>计划方案</th></tr>
+<tr><td><strong>1</strong></td><td><strong>阶段模型图连线逻辑不够精细</strong>：S1-S5的SVG连线目前基于固定坐标计算，当编码数据变更时需要手动调整布局</td><td><span class="pill c4">中</span></td><td>引入力导向布局算法，根据编码节点数量自动计算最优连线位置</td></tr>
+<tr><td><strong>2</strong></td><td><strong>图片素材缺失</strong>：所有imageSlots目前均为null，使用虚线占位框渲染</td><td><span class="pill c4">中</span></td><td>从源档案中提取相关图片，按阶段匹配到对应slot</td></tr>
+<tr><td><strong>3</strong></td><td><strong>编码数据待验证</strong>：groundedTheory字段内容需对照原始编码表（！！全阶段编码表完善0424.xlsx）逐条核对</td><td><span class="pill r">高</span></td><td>制定编码验证SOP，交叉核对+第三方审核</td></tr>
+<tr><td><strong>4</strong></td><td><strong>移动端适配不完整</strong>：复杂SVG图表在手机上显示过小，范式模型在小屏几乎不可读</td><td><span class="pill c3">低</span></td><td>针对性优化关键图表的响应式布局</td></tr>
+<tr><td><strong>5</strong></td><td><strong>缺少搜索功能</strong>：597万字数据缺乏全文检索入口</td><td><span class="pill c3">低</span></td><td>构建时生成静态搜索索引（lunr.js或flexsearch）</td></tr>
+</table>
+
+<!-- ====== 十二、方法论映射 ====== -->
+<h2>十二、方法论映射：本项目在交互课坊框架中的位置</h2>
+
+<p>回顾交互课坊的四类型体系，本项目属于<strong style="color:var(--gold)">业务案例类 + 方法案例类的复合型</strong>——兼具"怎么分析商业逻辑"和"怎么做系统"的特征：</p>
+
+<table>
+<tr><th>维度</th><th>交互课坊·业务案例类</th><th>本项目·数智化演进</th></tr>
+<tr><td><strong>构建范式</strong></td><td>JSON驱动式</td><td>Next.js Static Export（范式升级版）</td></tr>
+<tr><td><strong>数据层</strong></td><td>config.json + content.json</td><td>site-config.json + stage-N.json</td></tr>
+<tr><td><strong>交互方式</strong></td><td>双栏对照 + 折叠讨论</td><td>双模式切换 + 滚动驱动</td></tr>
+<tr><td><strong>内容类型</strong></td><td>商业模式分析</td><td>企业数字化转型历程</td></tr>
+<tr><td><strong>学术支撑</strong></td><td>延伸阅读URL + 讨论题</td><td>三级编码证据链 + 来源追溯</td></tr>
+<tr><td><strong>输出形式</strong></td><td>单文件HTML</td><td>多页面静态站（可单文件导出）</td></tr>
+<tr><td><strong>可复用性</strong></td><td>高（JSON模板化）</td><td>极高（提炼为2个SKILL）</td></tr>
+</table>
+
+<div class="note">
+<strong>范式进化：</strong>本项目将业务案例类的"JSON驱动"思路提升到了一个新层次——不仅是内容与模板分离，更是<strong style="color:var(--gold)">叙事层与证据层</strong>的分离。同一个StageData对象同时服务于"好看的叙事"和"严谨的证据"两套渲染器。这是交互课坊框架中迄今最复杂的单案例应用。
+</div>
+
+<!-- ====== 十三、总结 ====== -->
+<h2>十三、总结：学术数字叙事的可能性</h2>
+
+<div class="box accent">
+<p>本项目证明了<strong style="color:var(--gold)">质性研究方法与前端交互技术之间存在深度整合的可能性</strong>。传统上，扎根理论研究的成果是一篇PDF论文；交互式课件将同样的编码数据转化为可探索、可验证、可体验的叙事空间。两者的关系不是替代而是互补——论文提供权威性认证，网站提供沉浸式证据展示。</p>
+<br>
+<p>更重要的，<strong style="color:var(--gold)">将项目提炼为可复用的SKILL</strong>，意味着下一项类似研究（如"宝钢数字化转型历程"或"江南造船数字演进"）可以在数天内——而非数周——复现同等的交互叙事质量。这降低了质性研究成果的数字化呈现门槛，有望推动"数字人文"在管理学研究中的更广泛应用。</p>
+</div>
+
+<div style="text-align:center;margin-top:48px;font-size:.68rem;color:var(--t3)">
+外高桥造船数智化演进历程 · 项目总结 · v1.0 · 2026-05<br>
+研究团队：江苏科技大学 · 关联SKILL：digitization-narrative / digitization-grounded-theory
+</div>
+
+</div>
+</body>
+</html>

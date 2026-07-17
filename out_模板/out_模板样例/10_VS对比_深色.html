@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>VS对比 · PROJECT</title>
+<style>
+/* ═══════════════════════════════════════════════════════ */
+/*  THEME: Deep Dark + Gold   (copy :root block to reuse) */
+/* ═══════════════════════════════════════════════════════ */
+:root{--bg:#0d1117;--surface:#161b22;--border:#30363d;--text:#e6edf3;--t2:#8b949e;--t3:#6e7681;--a:#539bf5;--g:#3fb950;--o:#d29922;--r:#f85149;--gold:#C9A84C}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans SC',sans-serif;background:var(--bg);color:var(--text);padding:40px 24px}
+.w{max-width:1100px;margin:0 auto}
+h1{text-align:center;font-size:1.5rem;margin-bottom:4px}h1 span{color:var(--gold)}
+.sub{text-align:center;color:var(--t2);font-size:.82rem;margin-bottom:40px}
+h2{font-size:1rem;padding-left:12px;border-left:3px solid var(--gold);margin:44px 0 18px}
+h3{font-size:.85rem;color:var(--gold);margin:20px 0 10px}
+p{font-size:.78rem;color:var(--t2);line-height:1.8;margin-bottom:10px}
+
+.row{display:flex;gap:14px;flex-wrap:wrap;margin:10px 0}
+.col2{flex:1;min-width:320px}.col3{flex:1;min-width:200px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:16px 20px;margin:6px 0;text-align:center}
+.card h4{font-size:.76rem;margin-bottom:6px}
+.card p{font-size:.66rem;color:var(--t2);line-height:1.5;text-indent:0}
+.card.accent{border-left:3px solid var(--gold)}.card.g{border-left:3px solid var(--g)}
+
+.vs-box{display:grid;grid-template-columns:1fr 50px 1fr;gap:10px;align-items:start;margin:14px 0}
+.vs-box .vs{text-align:center;font-size:.9rem;font-weight:700;color:var(--r);padding-top:30px}
+.vs-box .left{background:rgba(248,81,73,.05);border:1px solid rgba(248,81,73,.2);border-radius:10px;padding:14px}
+.vs-box .right{background:rgba(63,185,80,.05);border:1px solid rgba(63,185,80,.2);border-radius:10px;padding:14px}
+.vs-box h4{font-size:.74rem;margin-bottom:8px}
+.vs-box ul{list-style:none;padding:0}
+.vs-box li{font-size:.64rem;color:var(--t2);padding:4px 0;line-height:1.6}
+.vs-box li::before{content:"· ";font-weight:700}
+.vs-box .left li::before{color:var(--r)}.vs-box .right li::before{color:var(--g)}
+
+table{width:100%;border-collapse:collapse;font-size:.7rem;margin:12px 0}
+th{background:var(--surface);padding:8px 10px;text-align:left;border:1px solid var(--border);font-weight:600;font-size:.68rem}
+td{padding:7px 10px;border:1px solid var(--border);color:var(--t2);vertical-align:top;line-height:1.6}
+td:first-child{color:var(--text);font-weight:600;white-space:nowrap}
+td.yes{color:var(--g)}td.mid{color:var(--o)}td.no{color:var(--r)}
+
+.bar{display:flex;height:6px;border-radius:3px;overflow:hidden;margin:6px 0;background:rgba(255,255,255,.03)}
+.bar .fill{height:100%;border-radius:3px}
+.bar .f1{width:30%;background:var(--r)}.bar .f2{width:65%;background:var(--o)}.bar .f3{width:100%;background:var(--g)}
+.metric{display:flex;align-items:center;gap:10px;margin:8px 0}
+.metric .label{font-size:.66rem;color:var(--t2);min-width:110px}
+.metric .bar-area{flex:1}
+
+.pill{display:inline-block;padding:2px 8px;border-radius:4px;font-size:.62rem;font-weight:600;margin:1px}
+.pill.g{background:var(--g);color:#000}.pill.r{background:var(--r);color:#fff}.pill.gold{background:var(--gold);color:#000}.pill.w{background:var(--t3);color:#fff}
+
+.note{background:rgba(201,168,76,.06);border-left:3px solid var(--gold);border-radius:0 6px 6px 0;padding:10px 14px;margin:10px 0;font-size:.68rem;color:var(--t2);line-height:1.6}
+.note strong{color:var(--gold)}
+</style>
+</head>
+<body>
+<div class="w">
+
+<h1><span>PROJECT_A</span> VS <span style="color:var(--g)">PROJECT_B</span> · 对比分析</h1>
+<p class="sub">多维度量化比较 · 逐项差异追踪</p>
+
+<h2>一、概览对比</h2>
+
+<div class="vs-box">
+<div class="left">
+<h4 style="color:var(--r)">方案 A / 传统方案</h4>
+<ul>
+<li>痛点一：传统方案的局限和具体数据</li>
+<li>痛点二：为什么不满足当前需求</li>
+<li>痛点三：量化差距（耗时/成本/效果）</li>
+<li>痛点四：可维护性/可扩展性问题</li>
+</ul>
+</div>
+<div class="vs">VS</div>
+<div class="right">
+<h4 style="color:var(--g)">方案 B / 新方案</h4>
+<ul>
+<li>改进一：新方案的做法和优势</li>
+<li>改进二：技术或方法创新点</li>
+<li>改进三：数据支持的效果提升</li>
+<li>改进四：量化收益（提升X倍/降低Y%）</li>
+</ul>
+</div>
+</div>
+
+<h2>二、逐项对比矩阵</h2>
+
+<table>
+<tr><th>对比维度</th><th>方案 A（传统/旧方案）</th><th>方案 B（新方案）</th></tr>
+<tr><td>维度一</td><td class="no">旧方案的具体表现</td><td class="yes">新方案的具体改进</td></tr>
+<tr><td>维度二</td><td class="mid">勉强可用但存在缺陷</td><td class="yes">完全覆盖且更优</td></tr>
+<tr><td>维度三</td><td class="no">不支持</td><td class="yes">原生支持</td></tr>
+<tr><td>维度四</td><td class="mid">需要外部工具辅助</td><td class="yes">内置一体化方案</td></tr>
+<tr><td>维度五</td><td class="no">不可解决的核心问题</td><td class="yes">系统性解决</td></tr>
+</table>
+
+<h2>三、效率量化对比</h2>
+
+<div class="metric"><span class="label">指标一</span><div class="bar-area"><div class="bar"><div class="fill f1"></div></div><span style="font-size:.56rem;color:var(--r)">方案A：低效 &mdash; 说明</span></div></div>
+<div class="metric"><span class="label">指标二</span><div class="bar-area"><div class="bar"><div class="fill f2"></div></div><span style="font-size:.56rem;color:var(--o)">方案A：中等 &mdash; 说明</span></div></div>
+<div class="metric"><span class="label">指标三</span><div class="bar-area"><div class="bar"><div class="fill f3"></div></div><span style="font-size:.56rem;color:var(--g)">方案B：全覆盖 &mdash; 说明</span></div></div>
+
+<h2>四、量化结论</h2>
+
+<div class="row">
+<div class="col2"><div class="card accent"><h4>方案 A</h4><p>总耗时/成本/资源：XXX<br>关键瓶颈：XXX</p></div></div>
+<div class="col2"><div class="card g"><h4>方案 B</h4><p>总耗时/成本/资源：XXX<br>提升倍数：X 倍 &nbsp; <span class="pill g">效率提升 XX%</span></p></div></div>
+</div>
+
+<div class="note"><strong>结论：</strong> 方案B在[关键维度]上显著优于方案A，建议[具体决策]。数据来源：[引用/测试条件]。</div>
+
+</div>
+</body>
+</html>

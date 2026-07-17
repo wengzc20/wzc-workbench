@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>决策矩阵 · PROJECT</title>
+<style>
+:root{--bg:#0d1117;--surface:#161b22;--border:#30363d;--text:#e6edf3;--t2:#8b949e;--t3:#6e7681;--a:#539bf5;--g:#3fb950;--o:#d29922;--r:#f85149;--gold:#C9A84C}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans SC',sans-serif;background:var(--bg);color:var(--text);padding:40px 24px}
+.w{max-width:1100px;margin:0 auto}
+h1{text-align:center;font-size:1.5rem;margin-bottom:4px}h1 span{color:var(--a)}
+.sub{text-align:center;color:var(--t2);font-size:.82rem;margin-bottom:40px}
+h2{font-size:1rem;padding-left:12px;border-left:3px solid var(--a);margin:44px 0 18px}
+h3{font-size:.85rem;color:var(--gold);margin:20px 0 10px}
+p{font-size:.78rem;color:var(--t2);line-height:1.8;margin-bottom:10px}
+
+table{width:100%;border-collapse:collapse;font-size:.7rem;margin:12px 0}
+th{background:var(--surface);padding:8px 10px;text-align:center;border:1px solid var(--border);font-weight:600;font-size:.68rem}
+th:first-child{text-align:left;width:25%}
+td{padding:7px 10px;border:1px solid var(--border);color:var(--t2);vertical-align:top;line-height:1.6;text-align:center}
+td:first-child{text-align:left;color:var(--text);font-weight:600}
+td.yes{color:var(--g)}td.partial{color:var(--o)}td.no{color:var(--r)}td.best{background:rgba(63,185,80,.06)}
+.sym{font-size:1rem}.sym.y{color:var(--g)}.sym.n{color:var(--r)}.sym.p{color:var(--o)}
+
+.flow{display:flex;align-items:center;gap:10px;justify-content:center;flex-wrap:wrap;margin:16px 0}
+.flow .q{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:10px 14px;font-size:.7rem;text-align:center;min-width:120px}
+.flow .q.accent{border-color:var(--a)}.flow .q.green{border-color:var(--g)}
+.flow .ans{font-size:.62rem;color:var(--t3);margin:0 6px}
+.flow-v{display:flex;flex-direction:column;align-items:center;gap:6px}
+.flow-v .v-arr{color:var(--t3);font-size:.9rem}
+
+.row{display:flex;gap:14px;flex-wrap:wrap;margin:10px 0}
+.col2{flex:1;min-width:320px}.col3{flex:1;min-width:200px}.col4{flex:1;min-width:180px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:16px 20px;margin:6px 0;text-align:center}
+.card h4{font-size:.76rem;margin-bottom:6px}
+.card p{font-size:.66rem;color:var(--t2);line-height:1.5;text-indent:0}
+.card.accent{border-left:3px solid var(--a)}.card.g{border-left:3px solid var(--g)}
+.card.best{border:2px solid var(--g)}
+
+.rec{background:rgba(83,155,245,.06);border:1px solid rgba(83,155,245,.2);border-radius:10px;padding:16px 20px;margin:10px 0}
+.rec h4{font-size:.78rem;color:var(--a);margin-bottom:6px}
+.rec p{font-size:.68rem;color:var(--t2);line-height:1.6}
+
+.pill{display:inline-block;padding:2px 8px;border-radius:4px;font-size:.62rem;font-weight:600;margin:1px}
+.pill.g{background:var(--g);color:#000}.pill.o{background:var(--o);color:#000}.pill.r{background:var(--r);color:#fff}
+.pill.a{background:var(--a);color:#fff}.pill.w{background:var(--t3);color:#fff}
+
+.note{background:rgba(83,155,245,.06);border-left:3px solid var(--a);border-radius:0 6px 6px 0;padding:10px 14px;margin:10px 0;font-size:.68rem;color:var(--t2);line-height:1.6}
+.note strong{color:var(--a)}
+</style>
+</head>
+<body>
+<div class="w">
+
+<h1><span>PROJECT</span> · 多方案决策矩阵</h1>
+<p class="sub">N 个候选方案 × M 个评估维度 &mdash; 加权评分选优</p>
+
+<h2>一、决策流程</h2>
+
+<div class="flow-v">
+<div class="flow">
+<div class="q accent">需求一<br><span style="font-size:.6rem">需要 X 能力？</span></div>
+<span class="ans">Y →</span><div class="q green">方案 A</div>
+<span class="ans">N →</span><div class="q">继续判断</div>
+</div>
+<div class="v-arr">↓</div>
+<div class="flow">
+<div class="q accent">需求二<br><span style="font-size:.6rem">需要 Y 能力？</span></div>
+<span class="ans">Y →</span><div class="q green">方案 B</div>
+<span class="ans">N →</span><div class="q green">方案 C</div>
+</div>
+</div>
+
+<h2>二、多维评估矩阵</h2>
+
+<table>
+<tr><th>评估维度</th><th style="background:rgba(83,155,245,.06)">方案 A</th><th style="background:rgba(83,155,245,.06)">方案 B</th><th style="background:rgba(83,155,245,.06)">方案 C</th><th>权重</th></tr>
+<tr><td>维度一：功能完整度</td><td class="yes best"><span class="sym y">&#10003;</span> 全部</td><td class="partial"><span class="sym p">&#9651;</span> 80%</td><td class="yes"><span class="sym y">&#10003;</span> 全部</td><td>30%</td></tr>
+<tr><td>维度二：技术复杂度</td><td class="no"><span class="sym n">&#10007;</span> 高</td><td class="yes best"><span class="sym y">&#10003;</span> 低</td><td class="partial"><span class="sym p">&#9651;</span> 中</td><td>25%</td></tr>
+<tr><td>维度三：团队熟悉度</td><td class="yes best"><span class="sym y">&#10003;</span> 熟悉</td><td class="yes"><span class="sym y">&#10003;</span> 熟悉</td><td class="no"><span class="sym n">&#10007;</span> 需学习</td><td>15%</td></tr>
+<tr><td>维度四：生态/社区</td><td class="yes best"><span class="sym y">&#10003;</span> 活跃</td><td class="partial"><span class="sym p">&#9651;</span> 一般</td><td class="partial"><span class="sym p">&#9651;</span> 小众</td><td>15%</td></tr>
+<tr><td>维度五：许可/成本</td><td class="yes"><span class="sym y">&#10003;</span> MIT</td><td class="yes best"><span class="sym y">&#10003;</span> Apache2</td><td class="no"><span class="sym n">&#10007;</span> 商业许可</td><td>15%</td></tr>
+<tr style="font-weight:700;color:var(--text)"><td>加权总分</td><td class="best">82</td><td>71</td><td>55</td><td>100%</td></tr>
+</table>
+
+<h2>三、各方案详解</h2>
+
+<div class="row">
+<div class="col3"><div class="card best">
+<h4>&#129351; 方案 A（推荐）</h4>
+<p>功能最完整，团队熟悉，生态活跃。适合作为主要方案。<br><span class="pill g">推荐</span></p>
+</div></div>
+<div class="col3"><div class="card">
+<h4>&#129352; 方案 B</h4>
+<p>技术门槛最低，成本最优。适合快速原型阶段。<br><span class="pill o">备选</span></p>
+</div></div>
+<div class="col3"><div class="card">
+<h4>&#129353; 方案 C</h4>
+<p>功能完整但商业许可成本高，团队需学习期。不适合当前阶段。</p>
+</div></div>
+</div>
+
+<h2>四、建议与约束</h2>
+
+<div class="rec">
+<h4>&#128203; 推荐决策</h4>
+<p>首选 <strong>方案 A</strong>，核心模块采用后如遇复杂度瓶颈可局部替换为方案 B 的对应模块。方案 C 在预算充足且团队完成学习后作为长期演进选项。</p>
+</div>
+
+<div class="note"><strong>决策日期：</strong> YYYY-MM-DD &nbsp;|&nbsp; <strong>参与人：</strong> XXX &nbsp;|&nbsp; <strong>下次复审：</strong> 条件变化时</div>
+
+</div>
+</body>
+</html>

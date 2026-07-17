@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>计算扎根平台 · 创新对比</title>
+<style>
+:root{--bg:#0d1117;--surface:#161b22;--border:#30363d;--text:#e6edf3;--t2:#8b949e;--t3:#6e7681;--a:#539bf5;--g:#3fb950;--o:#d29922;--r:#f85149;--gold:#C9A84C;--c1:#4A8AC9;--c4:#C94C2C}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans SC',sans-serif;background:var(--bg);color:var(--text);padding:40px 24px}
+.w{max-width:1100px;margin:0 auto}
+h1{text-align:center;font-size:1.5rem;margin-bottom:6px}h1 span{color:var(--g)}
+.sub{text-align:center;color:var(--t2);font-size:.82rem;margin-bottom:40px}
+h2{font-size:1rem;padding-left:12px;border-left:3px solid var(--g);margin:44px 0 18px}
+h3{font-size:.85rem;color:var(--gold);margin:20px 0 10px}
+p{font-size:.78rem;color:var(--t2);line-height:1.8;margin-bottom:10px}
+.row{display:flex;gap:14px;flex-wrap:wrap;margin:10px 0}
+.col2{flex:1;min-width:320px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:16px 20px;margin:6px 0}
+.card h4{font-size:.76rem;margin-bottom:8px}
+.card p{font-size:.68rem;color:var(--t2);line-height:1.6;text-indent:0}
+.card.accent{border-left:3px solid var(--gold)}.card.g{border-left:3px solid var(--g)}
+table{width:100%;border-collapse:collapse;font-size:.7rem;margin:12px 0}
+th{background:var(--surface);padding:8px 10px;text-align:left;border:1px solid var(--border);font-weight:600;font-size:.68rem}
+td{padding:7px 10px;border:1px solid var(--border);color:var(--t2);vertical-align:top;line-height:1.6}
+td:first-child{color:var(--text);font-weight:600;white-space:nowrap}
+td.yes{color:var(--g)}td.mid{color:var(--o)}td.no{color:var(--r)}
+.pill{display:inline-block;padding:2px 8px;border-radius:4px;font-size:.62rem;font-weight:600;margin:1px}
+.pill.g{background:var(--g);color:#000}.pill.r{background:var(--r);color:#fff}.pill.gold{background:var(--gold);color:#000}
+.inn-box{background:rgba(63,185,80,.05);border:1px solid rgba(63,185,80,.2);border-radius:10px;padding:16px;margin:10px 0}
+.inn-box h4{font-size:.76rem;color:var(--g);margin-bottom:8px}
+.inn-box p{font-size:.68rem;color:var(--t2);line-height:1.6;text-indent:0}
+.note{background:rgba(63,185,80,.06);border-left:3px solid var(--g);border-radius:0 6px 6px 0;padding:10px 14px;margin:10px 0;font-size:.68rem;color:var(--t2);line-height:1.6}
+.note strong{color:var(--g)}
+.bar{display:flex;height:6px;border-radius:3px;overflow:hidden;margin:6px 0;background:rgba(255,255,255,.03)}
+.bar .fill{height:100%;border-radius:3px}.bar .f1{width:30%;background:var(--r)}.bar .f2{width:80%;background:var(--o)}.bar .f3{width:100%;background:var(--g)}
+.metric{display:flex;align-items:center;gap:10px;margin:8px 0}
+.metric .label{font-size:.66rem;color:var(--t2);min-width:100px}
+.metric .bar-area{flex:1}
+</style>
+</head>
+<body>
+<div class="w">
+
+<h1><span>创新对比</span> · 传统扎根 vs 计算扎根</h1>
+<p class="sub">方法论创新 · 技术创新 · 工具链创新 — 量化对比</p>
+
+<h2>核心创新点</h2>
+
+<div class="row">
+<div class="col2">
+<div class="card g"><h4>创新一：三阶段操作化流程</h4><p>首次将"计算模式发现→人工编码细化→计算验证确认"确立为标准 CGT 流程，填补了从 NLP 工具到 GT 方法论之间的操作化空白。</p></div>
+<div class="card g"><h4>创新二：HITL 人机分工规范</h4><p>明确界定 LLM 角色为"编码建议生成器"，人保持最终决策权，解决了 AI 辅助质性研究中"效率 vs 严谨"的两难。</p></div>
+</div>
+<div class="col2">
+<div class="card g"><h4>创新三：计算辅助质量保障</h4><p>嵌入去重（≥0.6 相似度提示合并）+ 信度检验（K-Alpha）+ 计算验证（TextCNN）+ 理论饱和度自动评估，构建完整质量闭环。</p></div>
+<div class="card g"><h4>创新四：开源可复现工具链</h4><p>全功能开源平台 + 参数预设机制 + 编码本版本管理，解决了质性研究工具碎片化、方法不可复现的长期痛点。</p></div>
+</div>
+</div>
+
+<h2>功能对比矩阵</h2>
+
+<table>
+<tr><th>维度</th><th>传统 GT（Atlas.ti / NVivo）</th><th>计算扎根平台（本平台）</th></tr>
+<tr><td>主题建模</td><td class="no">手动归纳，依赖研究者经验</td><td class="yes">BERTopic/LDA/QDTM 三引擎自动发现</td></tr>
+<tr><td>聚类</td><td class="no">无计算聚类</td><td class="yes">UMAP + HDBSCAN 密度聚类</td></tr>
+<tr><td>LLM 辅助</td><td class="mid">部分工具开始集成（但非 GT 专用）</td><td class="yes">DeepSeek/OpenAI/Ollama 统一适配，人审确认</td></tr>
+<tr><td>编码去重</td><td class="no">人工比对</td><td class="yes">Sentence-BERT 嵌入 + 余弦相似度自动提示</td></tr>
+<tr><td>信度检验</td><td class="mid">需外部工具</td><td class="yes">内置 K-Alpha / Kappa 计算 + 分歧可视化</td></tr>
+<tr><td>计算验证</td><td class="no">无</td><td class="yes">TextCNN 分类验证 + 交叉验证报告</td></tr>
+<tr><td>时序分析</td><td class="mid">手动标注</td><td class="yes">自动年份推定 + 发展阶段划分</td></tr>
+<tr><td>可复现性</td><td class="no">低（依赖个人操作）</td><td class="yes">参数预设 + 编码本版本管理</td></tr>
+<tr><td>开源</td><td class="no">商业软件（付费）</td><td class="yes">完全开源（MIT 协议）</td></tr>
+</table>
+
+<h2>效率量化对比（同等规模语料）</h2>
+
+<div class="metric"><span class="label">初始编码引导</span><div class="bar-area"><div class="bar"><div class="fill f1"></div></div><span style="font-size:.56rem;color:var(--r)">传统：无引导，从零开始</span></div></div>
+<div class="metric"><span class="label">编码去重</span><div class="bar-area"><div class="bar"><div class="fill f1"></div></div><span style="font-size:.56rem;color:var(--r)">传统：人工逐个比对</span></div></div>
+<div class="metric"><span class="label">信度报告</span><div class="bar-area"><div class="bar"><div class="fill f2"></div></div><span style="font-size:.56rem;color:var(--o)">传统：需额外的统计工具</span></div></div>
+<div class="row" style="margin-top:16px">
+<div class="col2"><div class="card accent"><h4>传统 GT（N=500 条语料）</h4><p>初始编码：~40h · 去重：~20h · 信度：~10h · 总计 ~70h+</p></div></div>
+<div class="col2"><div class="card g"><h4>CGT 平台（N=500 条语料）</h4><p>模式发现：~2h · 编码：~15h · 去重+信度：~3h · 总计 ~20h<br><span class="pill g">效率提升 3-4 倍</span></p></div></div>
+</div>
+
+<h2>理论贡献定位</h2>
+
+<div class="row">
+<div class="col2"><div class="inn-box"><h4>方法论贡献</h4><p>确立 CGT 三阶段操作化流程 + HITL 人机分工规范，为后续计算质性研究提供可参考的标准范式。</p></div></div>
+<div class="col2"><div class="inn-box"><h4>技术贡献</h4><p>开源全功能 CGT 平台，整合 NLP/LLM/ML 多技术栈，降低质性研究计算化门槛。</p></div></div>
+<div class="col2"><div class="inn-box"><h4>应用贡献</h4><p>企业数字化历程分析的可复制工具包，支持万级语料的系统性质性研究。</p></div></div>
+</div>
+
+<div class="note"><strong>论文投稿建议方向：</strong> 计算社会科学 · 信息管理 · 质性研究方法论 · 自然语言处理应用 · 教育/管理/社会学领域期刊</div>
+
+</div>
+</body>
+</html>
